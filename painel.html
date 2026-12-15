@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Chamador - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=KsucB-uuIDbL8W_Oz0ziucPVjul2W6RwTiuzc_WTLGVcuSPjouXXJlgS4PGNoc7TXx3NhDj2pDq3Tp8Lhh-4iurBSjlxdIQjuY-c-Qfg1RsDQIeOR57pslKthkf9mK5fgL_KK0nKzqlXE6Bn3htSCY-Ryycb4oD1IhafOdJAJLyatS8PWAZTpQE336rdJf6nyGj9hquELIcf5fwgAy2r1i51flkeVD7F18VugOsRItCPA1DucoV7g3BF5vyoIuHIgBwYKQyP-d56y33wRj4v6gofnjhztnXxNixjZ7AbQpoyjlvcASpE9mk-IGJrsmDMcAUT_e8OGUCTH56VMtstTL0LSrmHFZNoPr53eHyJfD4" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=kf3c0vSV_Ym0x53aC6yUKHo0CrKfoaTDhkwuzXYmprFtwv-TO4m1WJU-6WDXFFufbL8Yfp3ft7rc10DsZG-GpnJETMcgkRe6r4_B5gX2VWmFK4c8OE5_vR77VL-PXwWRz19veNh0yjVGe4Aduh_0CB4uXzhwHTbWYQ2GIZuF5i5VNWnIS6_qdJw62vGIslI3HCr9m3aq5UKFxJ8i_kwRe-YyZlbY5veOkCHvTB4ozVtYzHzTZ677D_mfX7wX26Wa-NbhAehE-mpBAKatWmQrtAP0vvARb7gzFdtNDUrnPBKsHbe0YDxCAJJvLplj6XAjKCsroJrqmSOAhgtnxbyX0nHJ9FEd66MdOoJlfgOR04U" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
     <style>
         :root {
@@ -315,6 +315,8 @@
                 <option value="medico">🩺 MÉDICO (01, 02, 03 e 05)</option>
                 <option value="enfermagem">💉 ENFERMAGEM (Cons. 04, Vacina, Coleta, Curativo, Triagem)</option>
                 <option value="odonto">🦷 ODONTOLOGIA</option>
+                <option value="servico_social">🤝 SERVIÇO SOCIAL</option>
+                <option value="auditorio">🎤 AUDITÓRIO</option>
                 <option value="gerencia">⚙️ GERÊNCIA</option>
             </select>
         </div>
@@ -440,6 +442,8 @@
             medico: { salas: ["Consultório Médico 01", "Consultório Médico 02", "Consultório Médico 03", "Consultório Médico 05"], tipo: 'nome' },
             enfermagem: { salas: ["Consultório 04", "Sala de Vacina", "Sala de Coleta", "Sala de Curativo", "Triagem"], tipo: 'nome' },
             odonto: { salas: ["Odontologia"], tipo: 'nome' },
+            servico_social: { salas: ["Serviço Social"], tipo: 'nome' },
+            auditorio: { salas: ["Auditório"], tipo: 'nome' },
             gerencia: { salas: ["Gerência"], tipo: 'nome' }
         };
 
@@ -471,6 +475,7 @@
             const lbl = document.getElementById('labelNome');
             const inp = document.getElementById('nomePaciente');
             if(cat === 'gerencia') { lbl.innerText = "Nome do Colaborador"; inp.placeholder = "Digite o nome do colaborador..."; }
+            else if(cat === 'auditorio') { lbl.innerText = "Nome / Grupo / Palestra"; inp.placeholder = "Digite o nome ou grupo..."; }
             else { lbl.innerText = "Nome do Paciente"; inp.placeholder = "Digite o nome..."; }
             configurarTela();
         }
