@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Chamador - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=y8qdEHUxx1Lgz51oq1HkTk9LAQl6nenbfScxNQRUG1_LgObrxBM83zC1n18UAaD5RMZ3hRx_N5FyQcSBPWLb36JqYZy7XHvacoaggN6q_DXZyCTw718XStOuLDOhYupJ6o9BJ7qY2bKycjvfaNbX5ZVaKNy9l43lWjqxaYLeneBurIvbENtBQTG30Kt40av6d_EYBKZvn7jUPmYhNxtDVCwDC4RwmFushK8zf8T_jwuWonn6xRikw1BTNT0oraygbMwbV24jfOgbDmZYfU9DESTK_2YMtLwSH-CIoMlQkx3vD2-nXGJDe3b1cObrWPVlTwOr3OXkds9dLYEy8OV2CF-PBUgdxS6Hc3WC871bm4M" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=KsucB-uuIDbL8W_Oz0ziucPVjul2W6RwTiuzc_WTLGVcuSPjouXXJlgS4PGNoc7TXx3NhDj2pDq3Tp8Lhh-4iurBSjlxdIQjuY-c-Qfg1RsDQIeOR57pslKthkf9mK5fgL_KK0nKzqlXE6Bn3htSCY-Ryycb4oD1IhafOdJAJLyatS8PWAZTpQE336rdJf6nyGj9hquELIcf5fwgAy2r1i51flkeVD7F18VugOsRItCPA1DucoV7g3BF5vyoIuHIgBwYKQyP-d56y33wRj4v6gofnjhztnXxNixjZ7AbQpoyjlvcASpE9mk-IGJrsmDMcAUT_e8OGUCTH56VMtstTL0LSrmHFZNoPr53eHyJfD4" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
     <style>
         :root {
@@ -17,9 +17,12 @@
         }
         body { font-family: 'Segoe UI', sans-serif; background: #eef2f7; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; min-height: 100vh; position: relative; }
         .container { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 480px; border-top: 10px solid var(--primary); }
-        .header-unidade { text-align: center; margin-bottom: 22px; }
+        .header-unidade { text-align: center; margin-bottom: 14px; }
         .header-unidade h2 { color: var(--primary); margin: 0; font-size: 1.6rem; text-transform: uppercase; font-weight: 800; }
         .header-unidade p { color: var(--danger); margin: 2px 0 0 0; font-weight: bold; font-size: 1rem; }
+        .nav-topo { display: flex; justify-content: center; gap: 16px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+        .nav-topo a { color: var(--secondary); text-decoration: none; font-weight: 700; font-size: 0.88rem; }
+        .nav-topo a:hover { text-decoration: underline; }
         .card-setor { background: var(--light); padding: 18px; border-radius: 12px; margin-bottom: 18px; border: 1px solid #dee2e6; }
         label { font-weight: bold; display: block; margin-bottom: 8px; font-size: 0.85rem; color: var(--primary); text-transform: uppercase; }
         select, input { width: 100%; padding: 13px; border-radius: 10px; border: 2px solid #ddd; box-sizing: border-box; font-size: 1rem; margin-bottom: 10px; background: white; }
@@ -39,6 +42,46 @@
         .hist-container { margin-top: 22px; border-top: 2px dashed #ddd; padding-top: 18px; }
         .hist-item { background: #fff; border: 1px solid #eee; padding: 12px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
         .btn-rechamada { background: #f1f3f5; border: none; padding: 8px 12px; border-radius: 6px; font-weight: bold; color: var(--secondary); cursor: pointer; }
+
+        /* --- LISTAS SUSPENSAS (DETAILS/SUMMARY) --- */
+        .secao-suspensa {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            margin-top: 14px;
+            overflow: hidden;
+        }
+        .secao-suspensa summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 13px 16px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary);
+            background: #eef2f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+        .secao-suspensa summary::-webkit-details-marker { display: none; }
+        .secao-suspensa summary::after {
+            content: "▾";
+            font-size: 1rem;
+            color: var(--primary);
+            transition: transform 0.2s;
+        }
+        .secao-suspensa[open] summary::after {
+            transform: rotate(180deg);
+        }
+        .secao-suspensa-conteudo {
+            padding: 14px 16px;
+            background: #fff;
+        }
+
+        .aviso-item-gerencia { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #eee; background: #fafafa; border-radius: 8px; margin-top: 6px; }
+        .aviso-acoes { display: flex; gap: 6px; flex-shrink: 0; }
+        .aviso-acoes button { border: none; border-radius: 6px; padding: 5px 8px; cursor: pointer; font-weight: bold; }
         #toast { visibility: hidden; min-width: 250px; background: #333; color: #fff; text-align: center; border-radius: 30px; padding: 16px; position: fixed; z-index: 100; top: 30px; left: 50%; transform: translateX(-50%); opacity: 0; transition: 0.5s; }
         #toast.show { visibility: visible; opacity: 1; top: 50px; }
         .footer-creditos { margin-top: 30px; text-align: center; font-size: 0.75rem; color: #777; line-height: 1.4; border-top: 1px solid #ddd; padding-top: 15px; width: 100%; max-width: 480px; }
@@ -257,6 +300,12 @@
             <p>Dr. Elizabeth Wanderle Tobaru</p>
         </div>
 
+        <div class="nav-topo">
+            <a href="index.html">🏠 Início</a>
+            <a href="gerencia.html">⚙️ Gerência</a>
+            <a href="tv.html" target="_blank">📺 TV</a>
+        </div>
+
         <div class="card-setor">
             <label>Selecione seu Setor</label>
             <select id="categoria" onchange="trocouCategoria()">
@@ -271,25 +320,32 @@
         </div>
 
         <div id="areaChamada" style="display:none">
-            <div id="painelStatus" class="status-grid" style="display:none">
-                <div class="status-item">Normal: <b id="stNormal">0</b></div>
-                <div class="status-item">Pref: <b id="stPref">0</b></div>
-                <div class="status-item">Coleta: <b id="stColeta">0</b></div>
-                <div class="status-item">Odonto: <b id="stOdonto">0</b></div>
-            </div>
-
-            <div id="interfaceAcolhimento" style="display:none">
-                <label>Sincronizar Senhas Entregues (Acolhimento)</label>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                    <input type="number" id="inputNormal" placeholder="Normal">
-                    <input type="number" id="inputPref" placeholder="Pref">
-                    <input type="number" id="inputColeta" placeholder="Coleta">
-                    <input type="number" id="inputOdonto" placeholder="Odonto">
+            <details id="painelStatus" class="secao-suspensa" style="display:none">
+                <summary>📊 Senhas Entregues (Acolhimento)</summary>
+                <div class="secao-suspensa-conteudo">
+                    <div class="status-grid" style="margin-bottom:0;">
+                        <div class="status-item">Normal: <b id="stNormal">0</b></div>
+                        <div class="status-item">Pref: <b id="stPref">0</b></div>
+                        <div class="status-item">Coleta: <b id="stColeta">0</b></div>
+                        <div class="status-item">Odonto: <b id="stOdonto">0</b></div>
+                    </div>
                 </div>
-                <button class="btn btn-green" onclick="atualizarEntregues()">✅ Sincronizar Tudo</button>
-            </div>
+            </details>
 
-            <div id="selecaoSala">
+            <details id="interfaceAcolhimento" class="secao-suspensa" style="display:none" open>
+                <summary>🎫 Sincronizar Senhas Entregues</summary>
+                <div class="secao-suspensa-conteudo">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <input type="number" id="inputNormal" placeholder="Normal">
+                        <input type="number" id="inputPref" placeholder="Pref">
+                        <input type="number" id="inputColeta" placeholder="Coleta">
+                        <input type="number" id="inputOdonto" placeholder="Odonto">
+                    </div>
+                    <button class="btn btn-green" style="margin-bottom:0;" onclick="atualizarEntregues()">✅ Sincronizar Tudo</button>
+                </div>
+            </details>
+
+            <div id="selecaoSala" style="margin-top: 12px;">
                 <label>Sua Sala / Recepção</label>
                 <select id="minhaSala" onchange="configurarTela()"></select>
             </div>
@@ -312,25 +368,47 @@
                 <button class="btn btn-green" onclick="enviarChamadaNome()">📣 CHAMAR NA TV</button>
             </div>
 
-            <div id="interfaceAvisos" style="display:none; margin-top: 20px;">
-                <label>Mensagem para TV</label>
-                <input type="text" id="inputAvisoUnidade" placeholder="O que vai aparecer na TV...">
-                <label>Cor do Card</label>
-                <input type="color" id="corAviso" value="#007bff">
-                <input type="hidden" id="editAvisoKey">
-                <button id="btnSalvarAviso" class="btn btn-blue" onclick="salvarAvisoTV()">💾 SALVAR AVISO</button>
+            <div id="interfaceAvisos" style="display:none; margin-top: 14px;">
+                <details class="secao-suspensa" open>
+                    <summary>📢 Avisos na TV e Saguão</summary>
+                    <div class="secao-suspensa-conteudo">
+                        <label>Mensagem para TV</label>
+                        <input type="text" id="inputAvisoUnidade" placeholder="O que vai aparecer na TV...">
+                        <label>Cor do Card</label>
+                        <input type="color" id="corAviso" value="#007bff">
+                        <input type="hidden" id="editAvisoKey">
+                        <button id="btnSalvarAviso" class="btn btn-blue" onclick="salvarAvisoTV()">💾 SALVAR AVISO</button>
 
-                <button class="btn" style="background-color: #ffcc00; color: #002b5c; margin-top: 15px;" onclick="enviarAlertaSilencio()">🤫 SOLICITAR SILÊNCIO NO SAGUÃO</button>
+                        <button class="btn" style="background-color: #ffcc00; color: #002b5c; margin-top: 8px; margin-bottom: 0;" onclick="enviarAlertaSilencio()">🤫 SOLICITAR SILÊNCIO NO SAGUÃO</button>
+                    </div>
+                </details>
 
-                <div id="listaAvisosGerencia" style="margin-top:15px;"></div>
+                <details class="secao-suspensa">
+                    <summary>📋 Avisos Ativos na TV</summary>
+                    <div class="secao-suspensa-conteudo">
+                        <div id="listaAvisosGerencia" style="margin-top:0;"></div>
+                    </div>
+                </details>
+
+                <details class="secao-suspensa">
+                    <summary>🛠️ Manutenção e Controles da Gerência</summary>
+                    <div class="secao-suspensa-conteudo">
+                        <div class="flex-row" style="margin-bottom:0;">
+                            <button type="button" class="btn btn-info" style="font-size:0.85rem; padding:11px; margin-bottom:0;" onclick="limparHistoricoTV()">🧹 LIMPAR HIST. TV</button>
+                            <button type="button" class="btn btn-danger" style="font-size:0.85rem; padding:11px; margin-bottom:0;" onclick="resetContadores()">🔄 ZERAR SENHAS</button>
+                        </div>
+                    </div>
+                </details>
             </div>
 
-            <div class="hist-container" id="sessaoHistorico" style="display:none">
-                <label>Últimos de: <span id="nomeSalaHistorico" style="color:var(--secondary)"></span></label>
-                <div id="listaHistorico"></div>
-            </div>
+            <details class="secao-suspensa" id="sessaoHistorico" style="display:none">
+                <summary>🕒 Últimos de: <span id="nomeSalaHistorico" style="color:var(--secondary); margin-left:4px;"></span></summary>
+                <div class="secao-suspensa-conteudo">
+                    <div id="listaHistorico"></div>
+                </div>
+            </details>
 
-            <p style="text-align:center; color:#ccc; font-size:0.7rem; cursor:pointer; margin-top:30px;" onclick="resetContadores()">Reiniciar Sistema</p>
+            <p style="text-align:center; color:#999; font-size:0.75rem; cursor:pointer; margin-top:24px;" onclick="resetContadores()">Reiniciar Sistema</p>
         </div>
     </div>
 
@@ -348,7 +426,9 @@
             appId: "1:954783963372:web:090d7f02e3a1b2f84cedc9",
             measurementId: "G-MF8CTL43FD"
         };
-        firebase.initializeApp(firebaseConfig);
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
         const database = firebase.database();
         let historicosPorSala = {};
         let chatAberto = false;
@@ -364,6 +444,15 @@
         };
 
         function mostrarToast(msg) { const t = document.getElementById("toast"); t.innerText = msg; t.className = "show"; setTimeout(() => { t.className = ""; }, 3000); }
+
+        function escaparHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
 
         database.ref('acolhimento').on('value', snap => {
             const d = snap.val() || {normal:0, pref:0, coleta:0, odonto:0};
@@ -456,7 +545,25 @@
             document.getElementById('nomeSalaHistorico').innerText = sala;
             if (historicosPorSala[sala]) {
                 historicosPorSala[sala].forEach(item => {
-                    lista.innerHTML += `<div class="hist-item"><div><b>${item.texto}</b> <small>(${item.hora})</small></div><button class="btn-rechamada" onclick="enviarParaFirebase('${item.texto}')">RECHAMAR</button></div>`;
+                    const divItem = document.createElement('div');
+                    divItem.className = 'hist-item';
+
+                    const infoDiv = document.createElement('div');
+                    const b = document.createElement('b');
+                    b.textContent = item.texto;
+                    const small = document.createElement('small');
+                    small.textContent = ` (${item.hora})`;
+                    infoDiv.appendChild(b);
+                    infoDiv.appendChild(small);
+
+                    const btn = document.createElement('button');
+                    btn.className = 'btn-rechamada';
+                    btn.textContent = 'RECHAMAR';
+                    btn.onclick = () => enviarParaFirebase(item.texto);
+
+                    divItem.appendChild(infoDiv);
+                    divItem.appendChild(btn);
+                    lista.appendChild(divItem);
                 });
             }
         }
@@ -483,22 +590,61 @@
                     mostrarToast("Alterado!");
                 });
             } else {
-                database.ref('avisos_unidade').push({msg, cor}).then(() => mostrarToast("Criado!"));
+                database.ref('avisos_unidade').push({msg, cor, ativo: true}).then(() => mostrarToast("Criado!"));
             }
             document.getElementById('inputAvisoUnidade').value = "";
         }
 
         function atualizarListaAvisos() {
             database.ref('avisos_unidade').on('value', snap => {
-                const container = document.getElementById('listaAvisosGerencia'); container.innerHTML = "<b>Avisos Ativos:</b><br>";
+                const container = document.getElementById('listaAvisosGerencia');
+                container.innerHTML = "";
+                let count = 0;
                 snap.forEach(child => {
-                    const data = child.val();
-                    container.innerHTML += `<div style="display:flex; justify-content:space-between; padding:5px; border-bottom:1px solid #eee;"><div><span style="color:${data.cor}">●</span> ${data.msg}</div><div><button onclick="prepararEdicao('${child.key}', '${data.msg}', '${data.cor}')">✏️</button><button onclick="excluirAviso('${child.key}')">❌</button></div></div>`;
+                    count++;
+                    const data = child.val() || {};
+                    const corVal = data.cor || "#007bff";
+                    const msgVal = data.msg || "";
+                    const key = child.key;
+
+                    const row = document.createElement('div');
+                    row.className = 'aviso-item-gerencia';
+
+                    const left = document.createElement('div');
+                    const dot = document.createElement('span');
+                    dot.style.color = corVal;
+                    dot.textContent = "● ";
+                    const txt = document.createElement('span');
+                    txt.textContent = msgVal;
+                    left.appendChild(dot);
+                    left.appendChild(txt);
+
+                    const acoes = document.createElement('div');
+                    acoes.className = 'aviso-acoes';
+
+                    const btnEdit = document.createElement('button');
+                    btnEdit.textContent = "✏️";
+                    btnEdit.onclick = () => prepararEdicao(key, msgVal, corVal);
+
+                    const btnDel = document.createElement('button');
+                    btnDel.textContent = "❌";
+                    btnDel.onclick = () => excluirAviso(key);
+
+                    acoes.appendChild(btnEdit);
+                    acoes.appendChild(btnDel);
+
+                    row.appendChild(left);
+                    row.appendChild(acoes);
+                    container.appendChild(row);
                 });
+                if (count === 0) {
+                    container.innerHTML = "<small style='color:#777;'>Nenhum aviso ativo no momento.</small>";
+                }
             });
         }
         function prepararEdicao(key, msg, cor) { document.getElementById('inputAvisoUnidade').value = msg; document.getElementById('corAviso').value = cor; document.getElementById('editAvisoKey').value = key; document.getElementById('btnSalvarAviso').innerText = "💾 SALVAR ALTERAÇÃO"; }
         function excluirAviso(key) { if(confirm("Excluir?")) database.ref('avisos_unidade/'+key).remove(); }
+        function limparHistoricoTV() { database.ref('config_unidade/limpar_historico').set(Date.now()).then(() => mostrarToast("Histórico da TV limpo!")); }
         function resetContadores() { if(confirm("Zerar?")) { const pass = prompt("Senha:"); if(btoa(pass) === "amFyZGltYm90YWZvZ28=") { database.ref('contador').set({ NORMAL: 0, PREFERENCIAL: 0, COLETA: 0, ODONTO: 0 }); database.ref('acolhimento').set({ normal: 0, pref: 0, coleta: 0, odonto: 0 }); mostrarToast("Resetado!"); } } }
 
         function obterIdentificacaoSetor() {
@@ -615,7 +761,7 @@
 
             if (msg.tipo === 'alerta') {
                 msgDiv.className = 'msg-bubble msg-alerta-box';
-                msgDiv.innerHTML = `<div class="msg-remetente">🚨 ${msg.remetente}</div>${msg.texto}<div class="msg-hora">${msg.hora}</div>`;
+                msgDiv.innerHTML = `<div class="msg-remetente">🚨 ${escaparHtml(msg.remetente)}</div>${escaparHtml(msg.texto)}<div class="msg-hora">${escaparHtml(msg.hora)}</div>`;
 
                 if (eAutorizado) {
                     document.getElementById('txtAlertaOrigem').innerText = `LOCAL: ${msg.remetente.toUpperCase()}`;
@@ -625,7 +771,7 @@
                 }
             } else {
                 msgDiv.className = `msg-bubble ${eMinha ? 'msg-minha' : ''}`;
-                msgDiv.innerHTML = `<div class="msg-remetente">${msg.remetente}</div>${msg.texto}<div class="msg-hora">${msg.hora}</div>`;
+                msgDiv.innerHTML = `<div class="msg-remetente">${escaparHtml(msg.remetente)}</div>${escaparHtml(msg.texto)}<div class="msg-hora">${escaparHtml(msg.hora)}</div>`;
 
                 if (eAutorizado && !chatAberto && !eMinha) {
                     mensagensNaoLidas++;
