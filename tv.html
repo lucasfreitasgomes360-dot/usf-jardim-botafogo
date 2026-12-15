@@ -53,7 +53,7 @@
 </head>
 <body id="corpo-tv">
     <div class="assinatura-tv">
-        Desenvolvido por <b>Lucas Freitas Gomes</b> &copy; 2026<br>USF Jardim Botafogo
+        Desenvolvido por <b>Lucas Freitas Gomes</b> © 2026<br>USF Jardim Botafogo
     </div>
 
     <div id="aviso-inicial" onclick="this.style.display='none'" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:999; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer;">
@@ -211,6 +211,39 @@
             setTimeout(iniciarFila, 4000);
         }
 
+        function formatarDestinoFala(local) {
+            const limpo = (local || "").trim();
+            const matchConsultorio = limpo.match(/^consult[óo]rio\s*(.+)$/i);
+            if (matchConsultorio) {
+                const numero = matchConsultorio[1].trim();
+                return {
+                    prep: "ao",
+                    destino: `consultório ${numero}`
+                };
+            }
+
+            const locLower = limpo.toLowerCase();
+            let prep = "ao";
+            if (
+                locLower.includes("recepção") ||
+                locLower.includes("triagem") ||
+                locLower.includes("vacina") ||
+                locLower.includes("coleta") ||
+                locLower.includes("sala") ||
+                locLower.includes("mesa") ||
+                locLower.includes("gerência") ||
+                locLower.includes("odontologia") ||
+                locLower.includes("acolhimento")
+            ) {
+                prep = "à";
+            }
+
+            return {
+                prep,
+                destino: limpo
+            };
+        }
+
         function falarTexto(nome, local) {
             return new Promise((resolve) => {
                 window.speechSynthesis.cancel();
@@ -220,23 +253,19 @@
                 if (local === "SILENCIO_CMD") {
                     textoFinal = "Atenção a todos. Solicitamos educadamente que mantenham o volume das conversas e dos aparelhos celulares reduzidos, para podermos garantir a qualidade do seu atendimento. Agradecemos a compreensão.";
                 } else {
-                    let loc = local.toLowerCase();
-                    let prep = "ao";
-                    if (loc.includes("recepção") || loc.includes("triagem") || loc.includes("vacina") || loc.includes("coleta") || loc.includes("sala") || loc.includes("mesa") || loc.includes("gerência") || loc.includes("odontologia") || loc.includes("acolhimento")) {
-                        prep = "à";
-                    }
+                    const { prep, destino } = formatarDestinoFala(local);
                     let nomeUpper = nome.toUpperCase();
                     let textoParaFalar = nome;
 
                     textoParaFalar = textoParaFalar.replace(/PREF\./gi, "PREFERENCIAL");
 
                     if (nomeUpper.includes("SENHA")) {
-                        textoFinal = `Atenção. ${textoParaFalar}. Dirija-se ${prep} ${local}`;
+                        textoFinal = `Atenção. ${textoParaFalar}. Dirija-se ${prep} ${destino}`;
                     } else if (nomeUpper.includes("COLABORADOR:")) {
                         let nomeLimpo = textoParaFalar.replace(/COLABORADOR: /gi, "");
-                        textoFinal = `Atenção. Colaborador ${nomeLimpo}. Dirija-se ${prep} ${local}`;
+                        textoFinal = `Atenção. Colaborador ${nomeLimpo}. Dirija-se ${prep} ${destino}`;
                     } else {
-                        textoFinal = `Atenção. Paciente ${textoParaFalar}. Dirija-se ${prep} ${local}`;
+                        textoFinal = `Atenção. Paciente ${textoParaFalar}. Dirija-se ${prep} ${destino}`;
                     }
                 }
 
