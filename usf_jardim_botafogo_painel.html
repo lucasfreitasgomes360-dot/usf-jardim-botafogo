@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel de Chamada - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
+  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=GKh5XvzLGGcp2fF39NxNVeXq3Tp4uetJBiAHssVcAMsrwM5sOYI_hSwXYD1eLRRPEJsUrlx1HLxB__oEBd_oQeZOKpQqaE0RFmqiQCxOlyky7nSO-Pq0HAoM3wP0rvz262nUM8Z506ANcXcah1P29khMIYVlVe_O3G4Ix2YJ9x3p-mLtZRtX63X8OL3kGQWuSDx6lt_ylVc1fGgzxAAJ3mICv6Czoq7CrLhC1IFPcmvmU8UlqwG1lnAs8saO4XrC8JEzQopvzeyauuaPdxpsFS7V4CSapB-RrfCcKD4ML8OrRl-cxBlJTgHegKrv1RZg6gerhr5j9bLPqc0ICePj7Q" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+    .topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #002b5c;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+    .topo h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #002b5c;
+    }
+    .topo a {
+      color: #0056b3;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .campo {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    .acoes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    button {
+      cursor: pointer;
+      font-weight: bold;
+      border: none;
+      color: #ffffff;
+      background: #0056b3;
+    }
+    button.pref {
+      background: #b45309;
+    }
+    button:hover {
+      opacity: 0.92;
+    }
+    .status {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      color: #065f46;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .rodape {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topo">
+      <h1>Painel • USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</h1>
+      <a href="index.html">Início</a>
+    </div>
+
+    <div class="campo">
+      <label for="nomePaciente">Nome do Paciente ou Senha</label>
+      <input type="text" id="nomePaciente" placeholder="Ex: Maria da Silva ou Senha Normal 01" />
+    </div>
+
+    <div class="campo">
+      <label for="setorDestino">Setor / Local de Atendimento</label>
+      <select id="setorDestino">
+        <option value="Recepção">Recepção</option>
+        <option value="Acolhimento / Triagem">Acolhimento / Triagem</option>
+        <option value="Consultório Médico 01">Consultório Médico 01</option>
+        <option value="Consultório Médico 02">Consultório Médico 02</option>
+        <option value="Consultório de Enfermagem">Consultório de Enfermagem</option>
+        <option value="Odontologia">Odontologia</option>
+        <option value="Sala de Vacina">Sala de Vacina</option>
+        <option value="Sala de Curativos">Sala de Curativos</option>
+        <option value="Sala de Procedimentos">Sala de Procedimentos</option>
+        <option value="Farmácia">Farmácia</option>
+      </select>
+    </div>
+
+    <div class="acoes">
+      <button type="button" onclick="enviarChamada(false)">Chamar Normal</button>
+      <button type="button" class="pref" onclick="enviarChamada(true)">Chamar Preferencial</button>
+    </div>
+
+    <div id="msgStatus" class="status"></div>
+
+    <div class="rodape">Desenvolvido por Lucas Freitas Gomes © 2026 USF Aero Rancho IV</div>
+  </div>
+
+  <script>
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const firebaseConfig = {
+      apiKey: "AIzaSyBDQp8Q89Wx4p32EoFk-cVAeBwFZrXbgDg",
+      authDomain: "usf-jardim-botafogo.firebaseapp.com",
+      projectId: "usf-jardim-botafogo",
+      storageBucket: "usf-jardim-botafogo.firebasestorage.app",
+      messagingSenderId: "954783963372",
+      appId: "1:954783963372:web:090d7f02e3a1b2f84cedc9",
+      measurementId: "G-MF8CTL43FD"
+    };
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const database = firebase.database();
+
+    function enviarChamada(preferencial) {
+      const input = document.getElementById("nomePaciente");
+      const local = document.getElementById("setorDestino").value;
+      let valor = input.value.trim();
+
+      if (!valor) {
+        alert("Informe o nome do paciente ou a senha antes de chamar.");
+        input.focus();
+        return;
+      }
+
+      if (preferencial && !valor.toUpperCase().startsWith("PREF.")) {
+        valor = "PREF. " + valor;
+      }
+
+      database.ref("fila_chamadas").push({
+        msg: valor,
+        local: local,
+        preferencial: preferencial,
+        timestamp: Date.now()
+      }).then(() => {
+        const status = document.getElementById("msgStatus");
+        status.style.display = "block";
+        status.textContent = "Chamada enviada para a TV: " + valor + " → " + local;
+        input.value = "";
+        input.focus();
+      }).catch((err) => {
+        alert("Erro ao enviar chamada: " + err.message);
+      });
+    }
+  </script>
+</body>
+</html>

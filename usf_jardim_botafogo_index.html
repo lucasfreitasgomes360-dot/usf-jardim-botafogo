@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Filas - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
+  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=dh7S5qi9GU14F5X662XWpDddaWv8wpby2gUnARafsFWD-M_heVLo5OEYjqcsrPyIj5Mo9EuxTbBm9F00zGgJWV9GzK-2uUek4dBvpQ7xnwuCxtZSOBTEkWFxlBmY5uS_fdLbHbuKHJB6OKVsiptkr7NsIvbTlAE6xZQO88DVV-tXwIliDMAyrC3lm2cbb9CLExRuDJIA78qkXaH-lpX7wZJsID5waT6769ZWEYzIvhjxWcU-dCBA8QjjwWDLOj1L_8kyTfwpjqcgHEphR32aC5VcXeUuAWIdQYrvoT4aGwF2Wa3m_mc0jAaS8AQoICk6YCIwQSIsExrO3JodE0kP0g" charset="UTF-8"></script><style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f0f4f8;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: #002b5c;
+      color: #ffffff;
+      padding: 24px 20px;
+      text-align: center;
+      border-bottom: 5px solid #ffcc00;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.7rem;
+    }
+    header p {
+      margin: 8px 0 0;
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+    main {
+      flex: 1;
+      max-width: 960px;
+      width: 100%;
+      margin: 32px auto;
+      padding: 0 20px;
+      box-sizing: border-box;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 5px solid #0056b3;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      color: #002b5c;
+    }
+    .card p {
+      margin: 0 0 20px;
+      font-size: 0.95rem;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      background: #0056b3;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .btn:hover {
+      background: #003d82;
+    }
+    .aviso-config {
+      margin-top: 28px;
+      background: #ecfdf5;
+      border-left: 5px solid #10b981;
+      padding: 16px 20px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: #065f46;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.85rem;
+      color: #64748b;
+      background: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</h1>
+    <p>Central de Chamadas, Senhas e Avisos • Campo Grande - MS</p>
+  </header>
+
+  <main>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h2>Painel de Chamada</h2>
+          <p>Tela de operação para chamar pacientes por nome ou senha e direcionar aos setores da unidade.</p>
+        </div>
+        <a class="btn" href="painel.html">Abrir Painel</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Tela da TV</h2>
+          <p>Exibição pública com alerta visual, síntese de voz em português, histórico e carrossel de avisos.</p>
+        </div>
+        <a class="btn" href="tv.html">Abrir TV</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Gerência e Avisos</h2>
+          <p>Gerenciamento de avisos exibidos na TV, setores ativos e monitoramento operacional da unidade.</p>
+        </div>
+        <a class="btn" href="gerencia.html">Abrir Gerência</a>
+      </div>
+    </div>
+
+    <div class="aviso-config">
+      <strong>Firebase Configurado:</strong> Os arquivos <code>painel.html</code>, <code>tv.html</code> e <code>gerencia.html</code> já estão conectados ao projeto <code>usf-jardim-botafogo</code>.
+    </div>
+  </main>
+
+  <footer>
+    Desenvolvido por Lucas Freitas Gomes © 2026 USF Aero Rancho IV
+  </footer>
+</body>
+</html>

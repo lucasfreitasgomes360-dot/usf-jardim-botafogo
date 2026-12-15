@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerência e Avisos - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
+  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=X78HT7fYBCxJcd_u_1xEjnCsYsIB_MRiOyjOA_aBWcGZAox06YW5PvYwoeLKefs7IKOdWscTby7-moYIivYknhJV0B9sMuqEY-3TGnVrZGikhSHWozFb-FTgHY1ASQdPDLb2XeqvETDxXI3ytlaMcicXRNjhWhgo2dZaF36PJKrU75rlfBlzLzlQ6d7y-ET7BPWERyMe5AcwxlQRI-F8s47qYkfoocgzMstm4rF9fI4oF4cSOcMjqeRpyTbaKY8kSQNzUlNp9RzwHSUuI8zrqy5zAkqKFuolGxU10-hPBylqo7vukdrlwwARKEpfupgYQDFK0m9WkX9biuhblpbwIoXBDcF487cLUNtMKWz01KM" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+    .topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #002b5c;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+    .topo h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #002b5c;
+    }
+    .topo a {
+      color: #0056b3;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 160px 130px;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    input, select, button {
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+    }
+    button {
+      background: #002b5c;
+      color: #ffffff;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+    button.excluir {
+      background: #dc2626;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid #e2e8f0;
+      border-left: 6px solid #007bff;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    .rodape {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topo">
+      <h1>Gerência de Avisos • USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</h1>
+      <a href="index.html">Início</a>
+    </div>
+
+    <div class="form-row">
+      <input type="text" id="novoAviso" placeholder="Digite um aviso informativo para a TV..." />
+      <select id="corAviso">
+        <option value="#007bff">Azul (Informativo)</option>
+        <option value="#16a34a">Verde (Saúde / Prevenção)</option>
+        <option value="#d97706">Âmbar (Atenção)</option>
+        <option value="#dc2626">Vermelho (Urgente)</option>
+      </select>
+      <button type="button" onclick="adicionarAviso()">Adicionar</button>
+    </div>
+
+    <ul id="listaAvisosUI"></ul>
+
+    <div class="rodape">Desenvolvido por Lucas Freitas Gomes © 2026 USF Aero Rancho IV</div>
+  </div>
+
+  <script>
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const firebaseConfig = {
+      apiKey: "AIzaSyBDQp8Q89Wx4p32EoFk-cVAeBwFZrXbgDg",
+      authDomain: "usf-jardim-botafogo.firebaseapp.com",
+      projectId: "usf-jardim-botafogo",
+      storageBucket: "usf-jardim-botafogo.firebasestorage.app",
+      messagingSenderId: "954783963372",
+      appId: "1:954783963372:web:090d7f02e3a1b2f84cedc9",
+      measurementId: "G-MF8CTL43FD"
+    };
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const database = firebase.database();
+
+    function adicionarAviso() {
+      const input = document.getElementById("novoAviso");
+      const cor = document.getElementById("corAviso").value;
+      const msg = input.value.trim();
+      if (!msg) return;
+
+      database.ref("avisos_unidade").push({ msg, cor }).then(() => {
+        input.value = "";
+        input.focus();
+      });
+    }
+
+    function removerAviso(key) {
+      database.ref("avisos_unidade/" + key).remove();
+    }
+
+    database.ref("avisos_unidade").on("value", (snap) => {
+      const ul = document.getElementById("listaAvisosUI");
+      ul.innerHTML = "";
+      snap.forEach((child) => {
+        const val = child.val();
+        const li = document.createElement("li");
+        li.style.borderLeftColor = val.cor || "#007bff";
+        li.innerHTML = `<span>${val.msg}</span><button class="excluir" onclick="removerAviso('${child.key}')">Remover</button>`;
+        ul.appendChild(li);
+      });
+    });
+  </script>
+</body>
+</html>
