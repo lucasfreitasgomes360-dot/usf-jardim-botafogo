@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <title>TV - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=rab2kPzJKLyMlKm_slO0bR6Hg7rFkQpw8WaAh4gczaa91XmqY6AAVWZkETJVFMbeBy7wP4OAWXxl7Z7Qy309MbbewWg0Yb52ziMEOtLpbHBZvZ-qo1iR7B3OWG2EWfM4yk5Mz2djhMj-ihRre7RFG5T5bYLdSigIyrjETjLMk2W2oiJYJzHXh6QCuvGft0SKYXGoMz1acSQ-NKz67OfPTE2LnDzm2S0q1vvQaFFcHys8F1doxb7iIrxi2-7ynSY228vVVImTgZuZpmNMFDjX66Kjg_2-RNdzHne0WOmBhv-FaiC-Z3H84UJWepFvZa0O40eHXE4SbpvhiVKmGXvEZw" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=plG04YXNm3ZdWQBLFi7YoIWfYGJZIseBQn8UcscSvTunHvdopFDuVUEq90AU9iuvTBH_VUnzMyGUohMZwzjTZUl7Y3OI0lVuRejiL_E9ahttUYUgjB0dH-Jm5WSegO_P66uI1kw43xKJVl5ZhdXrJkw4kJGqT1FXInFRmq7ei9AQTTLP6Rs_39nQwKURW30Te8YJk0l_VTn907Nxu9Oah7g7Q-Gvw9y80uIaZBZuH3oOb4U8iW6jq7W4DmKtNRQnVLJF3pxYQ2wbpP13-MCokUPmqb3ItKncmLlZypxeG6wSahmWdIiYpeyY7qUIR1tw4K0Iuo3ZwsLiCzKAq7le1g" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
   <style>
     body {
@@ -195,7 +195,7 @@
 
   <div id="painel-historico" class="historico-tv"></div>
   <div class="marquee"><marquee id="textoMarquee">Bem-vindo à USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru • Respeite o fluxo de atendimento • Mantenha a atenção para não perder sua chamada.</marquee></div>
-  <div class="credito-tv">Desenvolvido por Lucas Freitas Gomes © 2026 USF Aero Rancho IV</div>
+  <div class="credito-tv">Desenvolvido por Lucas Freitas Gomes © 2026 USF Jardim Botafogo</div>
 
   <script>
     // For Firebase JS SDK v7.20.0 and later, measurementId is optional
@@ -276,7 +276,15 @@
       return new Promise((resolve) => {
         try {
           let localLower = local.toLowerCase();
-          let prep = (localLower.includes("recepção") || localLower.includes("sala") || localLower.includes("triagem") || localLower.includes("mesa") || localLower.includes("farmácia") || localLower.includes("odontologia")) ? "à" : "ao";
+          let prep = (
+            localLower.includes("recepção") ||
+            localLower.includes("sala") ||
+            localLower.includes("triagem") ||
+            localLower.includes("mesa") ||
+            localLower.includes("farmácia") ||
+            localLower.includes("odontologia") ||
+            localLower.includes("acolhimento")
+          ) ? "à" : "ao";
           let nomeParaVoz = nome.replace(/^PREF\.\s*/i, "Preferencial ");
           let texto;
           if (nome.toUpperCase().includes("SENHA")) {

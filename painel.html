@@ -4,103 +4,190 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Painel de Chamada - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=nVSSrHATkk_QVuPKZefPswvDTaxOm8-rP4zq0Kf2lNAyb5Y3R86lLW2Xkq0UvX3J4RTE5YIQ7HOHXrqM0WPbNpXM-zL9M-VWerUY8WAUcpZPSvvVT5V4HwndcWdgStWckYUSFdf__ZkrwQbIAY2CfULRdlsIrrkJWF8pEPyhaf7dashqdY6Mj3-fI1A8Nzlyqffw_H1ql90fDXsB55KDEUslptoZMGRxBIx55cc1dK9kuTAFCaj6r6JfXYUhsQcdFr3SgJ0p8Roh9OkjR3iQZfscLg2vvcRG-xLj139XcNsymQKjayZ_s23QWf2uPulC3BKxHuidQz2Vzgth2gHsRuD6t0Bh9zSFzBCFRSscpZ4" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=0T6ekAYzQLLoHGtNqjj1Di8WjMgXtI3oXcGiwJTaHq3DjK9cCGVa5fxVq6jCM7thEXiJpfRldRTedQc92SszOegKquMH75jvDQsIfVL4c8j6MBscGhuPbVzf64MlU-Ltx3a2xyagp4cFSCR3yK8lvcn-Jn_XkSO62YeTEbNSUAxYR1U9dYXjkTaaqX-LXN1gD_kUJ0yLDBb0YQ2cGuHoAbLzz_oU3KAJRdsWbblSmaGyOlHo717YoWtVZWEiMP2pVmEAeFuPHVOnQfpxFEDNxgCMgHG3Swz4YFaJV76ztZZbWgqM3zVgPmGb2IYaQKcwf5D4mkXKDTE5fkTsPkGxVHWXEqvhXWM_xe45DCub-eY" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
   <style>
-    body {
+    * {
+      box-sizing: border-box;
       font-family: Arial, Helvetica, sans-serif;
-      background: #f1f5f9;
-      color: #0f172a;
+    }
+    body {
       margin: 0;
-      padding: 20px;
+      background: #f0f4f8;
+      color: #1e293b;
     }
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    }
-    .topo {
+    header {
+      background: #002b5c;
+      color: #ffffff;
+      padding: 16px 24px;
+      border-bottom: 4px solid #ffcc00;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 3px solid #002b5c;
-      padding-bottom: 12px;
-      margin-bottom: 20px;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    .topo h1 {
+    header h1 {
       margin: 0;
-      font-size: 1.2rem;
-      color: #002b5c;
+      font-size: 1.3rem;
     }
-    .topo a {
-      color: #0056b3;
+    header .sub {
+      font-size: 0.9rem;
+      color: #ffcc00;
+      font-weight: bold;
+    }
+    header .nav-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    header .nav-links a {
+      color: #ffffff;
       text-decoration: none;
       font-weight: bold;
-      font-size: 0.9rem;
-      white-space: nowrap;
     }
-    .campo {
-      margin-bottom: 16px;
+    header .nav-links a:hover {
+      color: #ffcc00;
     }
-    label {
-      display: block;
-      font-weight: bold;
-      margin-bottom: 6px;
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+    .painel-senha-rapida {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-top: 4px solid #ffcc00;
+    }
+    .painel-senha-rapida h2 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+      color: #002b5c;
+    }
+    .linha-rapida {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .linha-rapida input, .linha-rapida select {
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
       font-size: 0.95rem;
     }
-    input, select, button {
-      width: 100%;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      font-size: 1rem;
-      box-sizing: border-box;
+    .opcoes-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
     }
     .checkbox-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 16px;
       font-size: 0.92rem;
       color: #334155;
+      margin: 0;
     }
     .checkbox-row input {
       width: auto;
       margin: 0;
     }
-    .acoes {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 10px;
-      margin-top: 8px;
+    .abas {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
-    @media (max-width: 600px) {
-      .acoes {
-        grid-template-columns: 1fr;
-      }
-    }
-    button {
-      cursor: pointer;
+    .aba-btn {
+      background: #ffffff;
+      border: 2px solid #002b5c;
+      color: #002b5c;
+      padding: 10px 16px;
+      border-radius: 8px;
       font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .aba-btn.ativa, .aba-btn:hover {
+      background: #002b5c;
+      color: #ffcc00;
+    }
+    .secao { display: none; }
+    .secao.ativa { display: block; }
+    .grid-salas {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .card-sala {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 16px;
+      border-left: 6px solid #002b5c;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .card-sala.enfermagem { border-left-color: #0284c7; }
+    .card-sala.odonto { border-left-color: #0d9488; }
+    .card-sala.acolhimento { border-left-color: #d97706; }
+    .card-sala h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.05rem;
+      color: #002b5c;
+    }
+    .card-sala input, .card-sala select {
+      width: 100%;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .btn-chamar {
+      width: 100%;
+      padding: 10px;
       border: none;
-      color: #ffffff;
-      background: #0056b3;
+      border-radius: 6px;
+      background: #002b5c;
+      color: #ffcc00;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.95rem;
     }
-    button.pref {
+    .btn-chamar:hover { background: #001a38; }
+    .btn-pref {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
       background: #b45309;
+      color: #ffffff;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.85rem;
+      margin-top: 6px;
     }
-    button.repetir {
+    .btn-repetir {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
       background: #0f766e;
-    }
-    button:hover {
-      opacity: 0.92;
+      color: #ffffff;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.9rem;
     }
     .status {
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 10px 14px;
       border-radius: 8px;
       background: #ecfdf5;
@@ -109,9 +196,11 @@
       display: none;
     }
     .historico-box {
-      margin-top: 24px;
-      border-top: 1px solid #e2e8f0;
-      padding-top: 16px;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-top: 10px;
     }
     .historico-box h2 {
       font-size: 1rem;
@@ -127,6 +216,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding: 8px 12px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -135,67 +225,100 @@
       font-size: 0.9rem;
     }
     .btn-mini {
-      width: auto;
       padding: 6px 10px;
       font-size: 0.8rem;
       background: #334155;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
     }
-    .rodape {
-      margin-top: 24px;
+    footer {
       text-align: center;
-      font-size: 0.8rem;
-      color: #64748b;
+      padding: 18px;
+      font-size: 0.85rem;
+      color: #475569;
+      margin-top: 30px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topo">
-      <h1>Painel • USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</h1>
+
+  <header>
+    <div>
+      <h1>USF JARDIM BOTAFOGO - DR. ELIZABETH WANDERLE TOBARU</h1>
+      <div class="sub">Painel de Chamada Organizado por Setor</div>
+    </div>
+    <div class="nav-links">
+      <span id="status-sync">Conectando Firebase...</span>
       <a href="index.html">Início</a>
+      <a href="tv.html" target="_blank">Abrir TV</a>
+      <a href="gerencia.html">Gerência</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="painel-senha-rapida">
+      <h2>Acolhimento (Senhas) &amp; Recepção (Sincronização 01, 02 e 03)</h2>
+      <div class="linha-rapida">
+        <select id="tipoSenha">
+          <option value="SENHA NORMAL">Senha Normal</option>
+          <option value="PREF. SENHA">Senha Preferencial</option>
+        </select>
+        <input type="text" id="numeroSenha" placeholder="Ex: 01, 02, 15..." style="max-width: 150px;" onkeydown="if(event.key==='Enter') chamarSenhaRecepcao()">
+        <select id="recepcaoDestino">
+          <option value="Recepção 01">Recepção 01</option>
+          <option value="Recepção 02">Recepção 02</option>
+          <option value="Recepção 03">Recepção 03</option>
+        </select>
+        <button type="button" class="btn-chamar" style="width:auto; padding:10px 20px;" onclick="chamarSenhaRecepcao()">
+          Chamar na Recepção
+        </button>
+      </div>
+      <div id="msgStatus" class="status"></div>
     </div>
 
-    <div class="campo">
-      <label for="nomePaciente">Nome do Paciente ou Senha</label>
-      <input type="text" id="nomePaciente" placeholder="Ex: Maria da Silva ou Senha Normal 01" onkeydown="if(event.key==='Enter') enviarChamada(false)" />
+    <div class="opcoes-topo">
+      <label class="checkbox-row">
+        <input type="checkbox" id="modoLgpd" checked />
+        Abreviar sobrenomes na TV (LGPD — ex: Maria da S. S.)
+      </label>
+      <button type="button" class="btn-repetir" onclick="repetirUltima()">Repetir Última Chamada</button>
     </div>
 
-    <div class="campo">
-      <label for="setorDestino">Setor / Local de Atendimento</label>
-      <select id="setorDestino">
-        <option value="Recepção">Recepção</option>
-        <option value="Acolhimento / Triagem">Acolhimento / Triagem</option>
-        <option value="Consultório Médico 01">Consultório Médico 01</option>
-        <option value="Consultório Médico 02">Consultório Médico 02</option>
-        <option value="Consultório de Enfermagem">Consultório de Enfermagem</option>
-        <option value="Odontologia">Odontologia</option>
-        <option value="Sala de Vacina">Sala de Vacina</option>
-        <option value="Sala de Curativos">Sala de Curativos</option>
-        <option value="Sala de Procedimentos">Sala de Procedimentos</option>
-        <option value="Farmácia">Farmácia</option>
-      </select>
+    <div class="abas">
+      <button type="button" class="aba-btn ativa" onclick="abrirAba('medicos', this)">Consultórios Médicos (01, 02, 03, 05)</button>
+      <button type="button" class="aba-btn" onclick="abrirAba('enfermagem', this)">Enfermagem (Cons. 04, Vacina, Coleta, Curativo, Triagem)</button>
+      <button type="button" class="aba-btn" onclick="abrirAba('odontologia', this)">Odontologia</button>
+      <button type="button" class="aba-btn" onclick="abrirAba('acolhimento', this)">Acolhimento / Recepções</button>
     </div>
 
-    <label class="checkbox-row">
-      <input type="checkbox" id="modoLgpd" checked />
-      Abreviar sobrenomes na TV (LGPD — ex: Maria da S. S.)
-    </label>
-
-    <div class="acoes">
-      <button type="button" onclick="enviarChamada(false)">Chamar Normal</button>
-      <button type="button" class="pref" onclick="enviarChamada(true)">Chamar Preferencial</button>
-      <button type="button" class="repetir" onclick="repetirUltima()">Repetir Última</button>
+    <div id="medicos" class="secao ativa">
+      <div class="grid-salas" id="grid-medicos"></div>
     </div>
 
-    <div id="msgStatus" class="status"></div>
+    <div id="enfermagem" class="secao">
+      <div class="grid-salas" id="grid-enfermagem"></div>
+    </div>
+
+    <div id="odontologia" class="secao">
+      <div class="grid-salas" id="grid-odontologia"></div>
+    </div>
+
+    <div id="acolhimento" class="secao">
+      <div class="grid-salas" id="grid-acolhimento"></div>
+    </div>
 
     <div class="historico-box">
       <h2>Últimas Chamadas Enviadas</h2>
       <ul id="listaHistoricoPainel" class="hist-lista"></ul>
     </div>
-
-    <div class="rodape">Desenvolvido por Lucas Freitas Gomes © 2026 USF Aero Rancho IV</div>
   </div>
+
+  <footer>
+    Desenvolvido por Lucas Freitas Gomes © 2026 USF Jardim Botafogo
+  </footer>
 
   <script>
     // For Firebase JS SDK v7.20.0 and later, measurementId is optional
@@ -208,10 +331,53 @@
       appId: "1:954783963372:web:090d7f02e3a1b2f84cedc9",
       measurementId: "G-MF8CTL43FD"
     };
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
+    let database = null;
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      database = firebase.database();
+      document.getElementById("status-sync").innerText = "Firebase: usf-jardim-botafogo";
+    } catch (e) {
+      document.getElementById("status-sync").innerText = "Firebase: erro de conexão";
     }
-    const database = firebase.database();
+
+    const setores = {
+      medicos: {
+        classe: "",
+        locais: [
+          "Consultório Médico 01",
+          "Consultório Médico 02",
+          "Consultório Médico 03",
+          "Consultório Médico 05"
+        ]
+      },
+      enfermagem: {
+        classe: "enfermagem",
+        locais: [
+          "Consultório 04",
+          "Sala de Vacina",
+          "Sala de Coleta",
+          "Sala de Curativo",
+          "Triagem"
+        ]
+      },
+      odontologia: {
+        classe: "odonto",
+        locais: [
+          "Odontologia"
+        ]
+      },
+      acolhimento: {
+        classe: "acolhimento",
+        locais: [
+          "Acolhimento",
+          "Recepção 01",
+          "Recepção 02",
+          "Recepção 03"
+        ]
+      }
+    };
 
     let ultimaChamada = null;
     let historicoLocal = [];
@@ -241,38 +407,78 @@
       return prefixo + formatadas.join(" ");
     }
 
-    function dispararNoFirebase(msgExibicao, msgVoz, local, preferencial) {
-      const payload = {
-        msg: msgExibicao,
-        voz: msgVoz,
-        local: local,
-        preferencial: preferencial,
-        timestamp: Date.now()
-      };
+    function renderizarSetores() {
+      Object.keys(setores).forEach((chave) => {
+        const grid = document.getElementById("grid-" + chave);
+        const { classe, locais } = setores[chave];
+        grid.innerHTML = "";
 
-      database.ref("fila_chamadas").push(payload).then(() => {
-        ultimaChamada = payload;
-        const status = document.getElementById("msgStatus");
-        status.style.display = "block";
-        status.textContent = "Chamada enviada para a TV: " + msgExibicao + " → " + local;
-
-        historicoLocal.unshift(payload);
-        if (historicoLocal.length > 6) historicoLocal.pop();
-        renderHistorico();
-      }).catch((err) => {
-        alert("Erro ao enviar chamada: " + err.message);
+        locais.forEach((local, idx) => {
+          const inputId = `pac-${chave}-${idx}`;
+          const card = document.createElement("div");
+          card.className = `card-sala ${classe}`;
+          card.innerHTML = `
+            <h3>${local}</h3>
+            <input type="text" id="${inputId}" placeholder="Nome ou senha do paciente" onkeydown="if(event.key==='Enter') enviarChamada('${inputId}', '${local}', false)">
+            <button type="button" class="btn-chamar" onclick="enviarChamada('${inputId}', '${local}', false)">
+              Chamar para ${local}
+            </button>
+            <button type="button" class="btn-pref" onclick="enviarChamada('${inputId}', '${local}', true)">
+              Chamar Preferencial
+            </button>
+          `;
+          grid.appendChild(card);
+        });
       });
     }
 
-    function enviarChamada(preferencial) {
-      const input = document.getElementById("nomePaciente");
-      const local = document.getElementById("setorDestino").value;
+    function abrirAba(idSecao, botao) {
+      document.querySelectorAll(".secao").forEach((s) => s.classList.remove("ativa"));
+      document.querySelectorAll(".aba-btn").forEach((b) => b.classList.remove("ativa"));
+      document.getElementById(idSecao).classList.add("ativa");
+      botao.classList.add("ativa");
+    }
+
+    function pushFilaTV(msgExibicao, msgVoz, local, preferencial) {
+      const payload = {
+        msg: msgExibicao,
+        voz: msgVoz,
+        local: local.trim(),
+        preferencial: Boolean(preferencial),
+        unidade: "USF JARDIM BOTAFOGO - DR. ELIZABETH WANDERLE TOBARU",
+        timestamp: Date.now()
+      };
+
+      if (database) {
+        database.ref("fila_chamadas").push(payload).then(() => {
+          registrarEnvio(payload);
+        }).catch((err) => {
+          alert("Erro ao enviar chamada ao Firebase: " + err.message);
+        });
+      } else {
+        registrarEnvio(payload);
+      }
+    }
+
+    function registrarEnvio(payload) {
+      ultimaChamada = payload;
+      const status = document.getElementById("msgStatus");
+      status.style.display = "block";
+      status.textContent = `Chamada enviada para a TV: ${payload.msg} → ${payload.local}`;
+
+      historicoLocal.unshift(payload);
+      if (historicoLocal.length > 6) historicoLocal.pop();
+      renderHistorico();
+    }
+
+    function enviarChamada(inputId, local, preferencial) {
+      const campo = document.getElementById(inputId);
       const lgpd = document.getElementById("modoLgpd").checked;
-      let valor = input.value.trim();
+      let valor = campo.value.trim();
 
       if (!valor) {
-        alert("Informe o nome do paciente ou a senha antes de chamar.");
-        input.focus();
+        alert("Digite o nome do paciente ou a senha antes de chamar.");
+        campo.focus();
         return;
       }
 
@@ -281,9 +487,27 @@
       }
 
       const msgExibicao = formatarNomeLGPD(valor, lgpd);
-      dispararNoFirebase(msgExibicao, valor, local, preferencial);
-      input.value = "";
-      input.focus();
+      pushFilaTV(msgExibicao, valor, local, preferencial);
+      campo.value = "";
+      campo.focus();
+    }
+
+    function chamarSenhaRecepcao() {
+      const tipo = document.getElementById("tipoSenha").value;
+      const num = document.getElementById("numeroSenha").value.trim();
+      const rec = document.getElementById("recepcaoDestino").value;
+      const preferencial = tipo.toUpperCase().includes("PREF.");
+
+      if (!num) {
+        alert("Informe o número da senha.");
+        document.getElementById("numeroSenha").focus();
+        return;
+      }
+
+      const textoCompleto = `${tipo} ${num}`;
+      pushFilaTV(textoCompleto, textoCompleto, rec, preferencial);
+      document.getElementById("numeroSenha").value = "";
+      document.getElementById("numeroSenha").focus();
     }
 
     function repetirUltima() {
@@ -291,7 +515,7 @@
         alert("Nenhuma chamada realizada nesta sessão ainda.");
         return;
       }
-      dispararNoFirebase(
+      pushFilaTV(
         ultimaChamada.msg,
         ultimaChamada.voz || ultimaChamada.msg,
         ultimaChamada.local,
@@ -302,7 +526,7 @@
     function chamarNovamente(idx) {
       const item = historicoLocal[idx];
       if (!item) return;
-      dispararNoFirebase(item.msg, item.voz || item.msg, item.local, item.preferencial);
+      pushFilaTV(item.msg, item.voz || item.msg, item.local, item.preferencial);
     }
 
     function renderHistorico() {
@@ -314,6 +538,8 @@
         ul.appendChild(li);
       });
     }
+
+    renderizarSetores();
   </script>
 </body>
 </html>
