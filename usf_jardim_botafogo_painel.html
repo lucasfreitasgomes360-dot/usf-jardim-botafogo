@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Painel de Chamada - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=GKh5XvzLGGcp2fF39NxNVeXq3Tp4uetJBiAHssVcAMsrwM5sOYI_hSwXYD1eLRRPEJsUrlx1HLxB__oEBd_oQeZOKpQqaE0RFmqiQCxOlyky7nSO-Pq0HAoM3wP0rvz262nUM8Z506ANcXcah1P29khMIYVlVe_O3G4Ix2YJ9x3p-mLtZRtX63X8OL3kGQWuSDx6lt_ylVc1fGgzxAAJ3mICv6Czoq7CrLhC1IFPcmvmU8UlqwG1lnAs8saO4XrC8JEzQopvzeyauuaPdxpsFS7V4CSapB-RrfCcKD4ML8OrRl-cxBlJTgHegKrv1RZg6gerhr5j9bLPqc0ICePj7Q" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=nVSSrHATkk_QVuPKZefPswvDTaxOm8-rP4zq0Kf2lNAyb5Y3R86lLW2Xkq0UvX3J4RTE5YIQ7HOHXrqM0WPbNpXM-zL9M-VWerUY8WAUcpZPSvvVT5V4HwndcWdgStWckYUSFdf__ZkrwQbIAY2CfULRdlsIrrkJWF8pEPyhaf7dashqdY6Mj3-fI1A8Nzlyqffw_H1ql90fDXsB55KDEUslptoZMGRxBIx55cc1dK9kuTAFCaj6r6JfXYUhsQcdFr3SgJ0p8Roh9OkjR3iQZfscLg2vvcRG-xLj139XcNsymQKjayZ_s23QWf2uPulC3BKxHuidQz2Vzgth2gHsRuD6t0Bh9zSFzBCFRSscpZ4" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
   <style>
     body {
@@ -15,7 +15,7 @@
       padding: 20px;
     }
     .container {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: 12px;
@@ -33,7 +33,7 @@
     }
     .topo h1 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: #002b5c;
     }
     .topo a {
@@ -60,11 +60,28 @@
       font-size: 1rem;
       box-sizing: border-box;
     }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    .checkbox-row input {
+      width: auto;
+      margin: 0;
+    }
     .acoes {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
       margin-top: 8px;
+    }
+    @media (max-width: 600px) {
+      .acoes {
+        grid-template-columns: 1fr;
+      }
     }
     button {
       cursor: pointer;
@@ -75,6 +92,9 @@
     }
     button.pref {
       background: #b45309;
+    }
+    button.repetir {
+      background: #0f766e;
     }
     button:hover {
       opacity: 0.92;
@@ -87,6 +107,38 @@
       color: #065f46;
       font-size: 0.9rem;
       display: none;
+    }
+    .historico-box {
+      margin-top: 24px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 16px;
+    }
+    .historico-box h2 {
+      font-size: 1rem;
+      color: #002b5c;
+      margin: 0 0 10px;
+    }
+    .hist-lista {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .hist-lista li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .btn-mini {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      background: #334155;
     }
     .rodape {
       margin-top: 24px;
@@ -105,7 +157,7 @@
 
     <div class="campo">
       <label for="nomePaciente">Nome do Paciente ou Senha</label>
-      <input type="text" id="nomePaciente" placeholder="Ex: Maria da Silva ou Senha Normal 01" />
+      <input type="text" id="nomePaciente" placeholder="Ex: Maria da Silva ou Senha Normal 01" onkeydown="if(event.key==='Enter') enviarChamada(false)" />
     </div>
 
     <div class="campo">
@@ -124,12 +176,23 @@
       </select>
     </div>
 
+    <label class="checkbox-row">
+      <input type="checkbox" id="modoLgpd" checked />
+      Abreviar sobrenomes na TV (LGPD — ex: Maria da S. S.)
+    </label>
+
     <div class="acoes">
       <button type="button" onclick="enviarChamada(false)">Chamar Normal</button>
       <button type="button" class="pref" onclick="enviarChamada(true)">Chamar Preferencial</button>
+      <button type="button" class="repetir" onclick="repetirUltima()">Repetir Última</button>
     </div>
 
     <div id="msgStatus" class="status"></div>
+
+    <div class="historico-box">
+      <h2>Últimas Chamadas Enviadas</h2>
+      <ul id="listaHistoricoPainel" class="hist-lista"></ul>
+    </div>
 
     <div class="rodape">Desenvolvido por Lucas Freitas Gomes © 2026 USF Aero Rancho IV</div>
   </div>
@@ -150,9 +213,61 @@
     }
     const database = firebase.database();
 
+    let ultimaChamada = null;
+    let historicoLocal = [];
+
+    function formatarNomeLGPD(texto, ativar) {
+      if (!ativar) return texto;
+      const upper = texto.toUpperCase();
+      if (upper.includes("SENHA")) return texto;
+
+      let prefixo = "";
+      let corpo = texto;
+      if (upper.startsWith("PREF. ")) {
+        prefixo = "PREF. ";
+        corpo = texto.slice(6).trim();
+      }
+
+      const partes = corpo.split(/\s+/);
+      if (partes.length <= 1) return texto;
+
+      const conectivos = ["DA", "DE", "DO", "DAS", "DOS", "E"];
+      const formatadas = partes.map((parte, idx) => {
+        if (idx === 0) return parte;
+        if (conectivos.includes(parte.toUpperCase())) return parte.toLowerCase();
+        return parte.charAt(0).toUpperCase() + ".";
+      });
+
+      return prefixo + formatadas.join(" ");
+    }
+
+    function dispararNoFirebase(msgExibicao, msgVoz, local, preferencial) {
+      const payload = {
+        msg: msgExibicao,
+        voz: msgVoz,
+        local: local,
+        preferencial: preferencial,
+        timestamp: Date.now()
+      };
+
+      database.ref("fila_chamadas").push(payload).then(() => {
+        ultimaChamada = payload;
+        const status = document.getElementById("msgStatus");
+        status.style.display = "block";
+        status.textContent = "Chamada enviada para a TV: " + msgExibicao + " → " + local;
+
+        historicoLocal.unshift(payload);
+        if (historicoLocal.length > 6) historicoLocal.pop();
+        renderHistorico();
+      }).catch((err) => {
+        alert("Erro ao enviar chamada: " + err.message);
+      });
+    }
+
     function enviarChamada(preferencial) {
       const input = document.getElementById("nomePaciente");
       const local = document.getElementById("setorDestino").value;
+      const lgpd = document.getElementById("modoLgpd").checked;
       let valor = input.value.trim();
 
       if (!valor) {
@@ -165,19 +280,38 @@
         valor = "PREF. " + valor;
       }
 
-      database.ref("fila_chamadas").push({
-        msg: valor,
-        local: local,
-        preferencial: preferencial,
-        timestamp: Date.now()
-      }).then(() => {
-        const status = document.getElementById("msgStatus");
-        status.style.display = "block";
-        status.textContent = "Chamada enviada para a TV: " + valor + " → " + local;
-        input.value = "";
-        input.focus();
-      }).catch((err) => {
-        alert("Erro ao enviar chamada: " + err.message);
+      const msgExibicao = formatarNomeLGPD(valor, lgpd);
+      dispararNoFirebase(msgExibicao, valor, local, preferencial);
+      input.value = "";
+      input.focus();
+    }
+
+    function repetirUltima() {
+      if (!ultimaChamada) {
+        alert("Nenhuma chamada realizada nesta sessão ainda.");
+        return;
+      }
+      dispararNoFirebase(
+        ultimaChamada.msg,
+        ultimaChamada.voz || ultimaChamada.msg,
+        ultimaChamada.local,
+        ultimaChamada.preferencial
+      );
+    }
+
+    function chamarNovamente(idx) {
+      const item = historicoLocal[idx];
+      if (!item) return;
+      dispararNoFirebase(item.msg, item.voz || item.msg, item.local, item.preferencial);
+    }
+
+    function renderHistorico() {
+      const ul = document.getElementById("listaHistoricoPainel");
+      ul.innerHTML = "";
+      historicoLocal.forEach((item, idx) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<span><strong>${item.msg}</strong> • ${item.local}</span><button type="button" class="btn-mini" onclick="chamarNovamente(${idx})">Chamar de novo</button>`;
+        ul.appendChild(li);
       });
     }
   </script>

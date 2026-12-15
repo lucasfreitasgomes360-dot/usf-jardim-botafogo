@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gerência e Avisos - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=X78HT7fYBCxJcd_u_1xEjnCsYsIB_MRiOyjOA_aBWcGZAox06YW5PvYwoeLKefs7IKOdWscTby7-moYIivYknhJV0B9sMuqEY-3TGnVrZGikhSHWozFb-FTgHY1ASQdPDLb2XeqvETDxXI3ytlaMcicXRNjhWhgo2dZaF36PJKrU75rlfBlzLzlQ6d7y-ET7BPWERyMe5AcwxlQRI-F8s47qYkfoocgzMstm4rF9fI4oF4cSOcMjqeRpyTbaKY8kSQNzUlNp9RzwHSUuI8zrqy5zAkqKFuolGxU10-hPBylqo7vukdrlwwARKEpfupgYQDFK0m9WkX9biuhblpbwIoXBDcF487cLUNtMKWz01KM" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=gkRKy-4nhYX-a-BUwWThTb63WwJc0pZsTp_BTTq4XiWa9fPhYtIYAJI6zeWPDaoNqcK8mUAqT7Ff6r6MRlGyC_3b1Xba4tlozGSoagybx9rhCjDY4jVS4_Db_inJFUl3-tAXgt5jYu_WIDj69d1kUNG5PZPxvkW2SZvGKNrdAA7eGlHCsTK65k9smy7wlQ8WVejDUYgK-dZM7F7R4pHRE7XOeY2oU_M68grUQWbVhYzbEXPCPFrwSK_U7gKpL0ytSD_ItJt4OlpMffC6Z_0341YOoasHcImuHv_LPTj87LcPGHRm9jSpUuYkS3R5nP_8IKVDPOorYwYRhOx56yY0AI4iveqol03hoB_WtaraDac" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
   <style>
     body {
@@ -15,7 +15,7 @@
       padding: 20px;
     }
     .container {
-      max-width: 780px;
+      max-width: 840px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: 12px;
@@ -33,7 +33,7 @@
     }
     .topo h1 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: #002b5c;
     }
     .topo a {
@@ -43,17 +43,34 @@
       font-size: 0.9rem;
       white-space: nowrap;
     }
-    .form-row {
+    h2 {
+      font-size: 1.05rem;
+      color: #002b5c;
+      margin: 22px 0 10px;
+    }
+    .form-grid {
       display: grid;
-      grid-template-columns: 1fr 160px 130px;
+      grid-template-columns: 180px 1fr 170px 120px;
       gap: 10px;
       margin-bottom: 20px;
+    }
+    .letreiro-row {
+      display: grid;
+      grid-template-columns: 1fr 160px 170px;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 720px) {
+      .form-grid, .letreiro-row {
+        grid-template-columns: 1fr;
+      }
     }
     input, select, button {
       padding: 11px;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
       font-size: 0.95rem;
+      box-sizing: border-box;
     }
     button {
       background: #002b5c;
@@ -62,10 +79,23 @@
       border: none;
       cursor: pointer;
     }
+    button.secundario {
+      background: #475569;
+    }
+    button.pausar {
+      background: #d97706;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    button.ativar {
+      background: #16a34a;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
     button.excluir {
       background: #dc2626;
-      padding: 6px 12px;
-      font-size: 0.85rem;
+      padding: 6px 10px;
+      font-size: 0.82rem;
     }
     ul {
       list-style: none;
@@ -76,12 +106,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       padding: 12px 14px;
       border: 1px solid #e2e8f0;
       border-left: 6px solid #007bff;
       border-radius: 8px;
       margin-bottom: 10px;
       background: #f8fafc;
+    }
+    li.inativo {
+      opacity: 0.55;
+    }
+    .item-acoes {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
     }
     .rodape {
       margin-top: 24px;
@@ -98,8 +137,10 @@
       <a href="index.html">Início</a>
     </div>
 
-    <div class="form-row">
-      <input type="text" id="novoAviso" placeholder="Digite um aviso informativo para a TV..." />
+    <h2>Novo Aviso no Carrossel da TV</h2>
+    <div class="form-grid">
+      <input type="text" id="tituloAviso" placeholder="Título (ex: VACINAÇÃO)" />
+      <input type="text" id="novoAviso" placeholder="Mensagem completa exibida na TV..." />
       <select id="corAviso">
         <option value="#007bff">Azul (Informativo)</option>
         <option value="#16a34a">Verde (Saúde / Prevenção)</option>
@@ -110,6 +151,13 @@
     </div>
 
     <ul id="listaAvisosUI"></ul>
+
+    <h2>Letreiro Rodapé e Controles da TV</h2>
+    <div class="letreiro-row">
+      <input type="text" id="inputLetreiro" placeholder="Texto rolante no rodapé da TV..." />
+      <button type="button" onclick="salvarLetreiro()">Salvar Letreiro</button>
+      <button type="button" class="secundario" onclick="limparHistoricoTV()">Limpar Histórico TV</button>
+    </div>
 
     <div class="rodape">Desenvolvido por Lucas Freitas Gomes © 2026 USF Aero Rancho IV</div>
   </div>
@@ -131,29 +179,71 @@
     const database = firebase.database();
 
     function adicionarAviso() {
-      const input = document.getElementById("novoAviso");
+      const tituloInput = document.getElementById("tituloAviso");
+      const msgInput = document.getElementById("novoAviso");
       const cor = document.getElementById("corAviso").value;
-      const msg = input.value.trim();
+      const titulo = tituloInput.value.trim() || "INFORMATIVO";
+      const msg = msgInput.value.trim();
       if (!msg) return;
 
-      database.ref("avisos_unidade").push({ msg, cor }).then(() => {
-        input.value = "";
-        input.focus();
+      database.ref("avisos_unidade").push({
+        titulo,
+        msg,
+        cor,
+        ativo: true
+      }).then(() => {
+        tituloInput.value = "";
+        msgInput.value = "";
+        msgInput.focus();
       });
+    }
+
+    function alternarAviso(key, estadoAtual) {
+      database.ref("avisos_unidade/" + key + "/ativo").set(!estadoAtual);
     }
 
     function removerAviso(key) {
       database.ref("avisos_unidade/" + key).remove();
     }
 
+    function salvarLetreiro() {
+      const texto = document.getElementById("inputLetreiro").value.trim();
+      if (!texto) return;
+      database.ref("config_unidade/letreiro").set(texto).then(() => {
+        alert("Letreiro atualizado na TV!");
+      });
+    }
+
+    function limparHistoricoTV() {
+      database.ref("config_unidade/limpar_historico").set(Date.now()).then(() => {
+        alert("Comando enviado para limpar o histórico da TV.");
+      });
+    }
+
+    database.ref("config_unidade/letreiro").once("value").then((snap) => {
+      if (snap.val()) {
+        document.getElementById("inputLetreiro").value = snap.val();
+      }
+    });
+
     database.ref("avisos_unidade").on("value", (snap) => {
       const ul = document.getElementById("listaAvisosUI");
       ul.innerHTML = "";
       snap.forEach((child) => {
         const val = child.val();
+        const ativo = val.ativo !== false;
         const li = document.createElement("li");
+        if (!ativo) li.classList.add("inativo");
         li.style.borderLeftColor = val.cor || "#007bff";
-        li.innerHTML = `<span>${val.msg}</span><button class="excluir" onclick="removerAviso('${child.key}')">Remover</button>`;
+        li.innerHTML = `
+          <div>
+            <strong>[${val.titulo || "INFORMATIVO"}]</strong> ${val.msg}
+          </div>
+          <div class="item-acoes">
+            <button type="button" class="${ativo ? "pausar" : "ativar"}" onclick="alternarAviso('${child.key}', ${ativo})">${ativo ? "Pausar" : "Ativar"}</button>
+            <button type="button" class="excluir" onclick="removerAviso('${child.key}')">Remover</button>
+          </div>
+        `;
         ul.appendChild(li);
       });
     });

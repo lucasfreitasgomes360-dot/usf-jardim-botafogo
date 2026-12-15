@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <title>TV - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=CQ4OT41rAU1BMi6Bv7ZeYmlDWPXa04dCdCWThpw3Wyw0jpyHVLjx7L8L-CDnVj00ysKaOZF0Y7wcY78aZEWIoIPK_hrC7s2mRaVghoDwiDykSikSfgzUPt2PT1b7SC9vgZSdyHrSoKA58CyT3AxZUyI-7CUDQRa1WHf5ByIfbaaIN29TxMHQ-NVLmLfszzHEpIf-K2M8q_ToYlKiEOpUIunGDL-oPALO0ryndIUrC1EHHDS4j06MLqcqTaSJWyaaoARuVTGwb5JqCeD0wVNL5P8INeF1EKIUeUA319NTRCaUqAAV8fAuxh46AU--S2QEaGY--BlC9FX3cYar3mdzWw" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=rab2kPzJKLyMlKm_slO0bR6Hg7rFkQpw8WaAh4gczaa91XmqY6AAVWZkETJVFMbeBy7wP4OAWXxl7Z7Qy309MbbewWg0Yb52ziMEOtLpbHBZvZ-qo1iR7B3OWG2EWfM4yk5Mz2djhMj-ihRre7RFG5T5bYLdSigIyrjETjLMk2W2oiJYJzHXh6QCuvGft0SKYXGoMz1acSQ-NKz67OfPTE2LnDzm2S0q1vvQaFFcHys8F1doxb7iIrxi2-7ynSY228vVVImTgZuZpmNMFDjX66Kjg_2-RNdzHne0WOmBhv-FaiC-Z3H84UJWepFvZa0O40eHXE4SbpvhiVKmGXvEZw" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
   <style>
     body {
@@ -26,7 +26,7 @@
       border-bottom: 5px solid #ffcc00;
     }
     .unidade-nome {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: bold;
       text-align: left;
     }
@@ -44,8 +44,19 @@
     #area-chamada {
       display: none;
     }
+    .badge-pref {
+      display: none;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 1.6rem;
+      font-weight: bold;
+      padding: 6px 26px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
     .paciente {
-      font-size: 7rem;
+      font-size: 6.5rem;
       font-weight: bold;
       color: #ffcc00;
       text-transform: uppercase;
@@ -54,7 +65,7 @@
       text-shadow: 4px 4px 10px rgba(0,0,0,0.5);
     }
     .sala {
-      font-size: 4.5rem;
+      font-size: 4.2rem;
       background: white;
       color: #002b5c;
       padding: 10px 60px;
@@ -86,7 +97,7 @@
       text-transform: uppercase;
     }
     #texto-info {
-      font-size: 3.8rem;
+      font-size: 3.6rem;
       margin: 25px 0;
       font-weight: bold;
       line-height: 1.2;
@@ -117,6 +128,7 @@
       display: flex;
       justify-content: center;
       gap: 40px;
+      min-height: 44px;
     }
     .hist-item-tv {
       border-left: 4px solid #ffcc00;
@@ -165,6 +177,7 @@
 
   <div class="conteudo-principal">
     <div id="area-chamada">
+      <div id="badgePref" class="badge-pref">ATENDIMENTO PREFERENCIAL</div>
       <div id="txtPaciente" class="paciente">--</div>
       <div id="txtSala" class="sala">AGUARDE</div>
     </div>
@@ -181,7 +194,7 @@
   </div>
 
   <div id="painel-historico" class="historico-tv"></div>
-  <div class="marquee"><marquee>Bem-vindo à USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru • Respeite o fluxo de atendimento • Mantenha a atenção para não perder sua chamada.</marquee></div>
+  <div class="marquee"><marquee id="textoMarquee">Bem-vindo à USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru • Respeite o fluxo de atendimento • Mantenha a atenção para não perder sua chamada.</marquee></div>
   <div class="credito-tv">Desenvolvido por Lucas Freitas Gomes © 2026 USF Aero Rancho IV</div>
 
   <script>
@@ -215,6 +228,21 @@
       if (!processandoChamada) iniciarProcessamentoFila();
     });
 
+    database.ref("config_unidade/letreiro").on("value", (snap) => {
+      const texto = snap.val();
+      if (texto && texto.trim()) {
+        document.getElementById("textoMarquee").innerText = texto;
+      }
+    });
+
+    database.ref("config_unidade/limpar_historico").on("value", (snap) => {
+      if (snap.val()) {
+        histTv = [];
+        document.getElementById("painel-historico").innerHTML = "";
+        database.ref("config_unidade/limpar_historico").remove();
+      }
+    });
+
     async function iniciarProcessamentoFila() {
       if (filaDeEspera.length === 0) {
         processandoChamada = false;
@@ -231,13 +259,16 @@
       document.getElementById("txtPaciente").innerText = atual.msg;
       document.getElementById("txtSala").innerText = atual.local;
 
+      const isPref = atual.preferencial || (atual.msg && atual.msg.toUpperCase().startsWith("PREF."));
+      document.getElementById("badgePref").style.display = isPref ? "inline-block" : "none";
+
       document.body.classList.remove("piscar-alerta");
       void document.body.offsetWidth;
       document.body.classList.add("piscar-alerta");
 
       somCampainha.play().catch(() => {});
       atualizarHistoricoTV(atual.msg, atual.local);
-      await falarTexto(atual.msg, atual.local);
+      await falarTexto(atual.voz || atual.msg, atual.local);
       setTimeout(iniciarProcessamentoFila, 4000);
     }
 
@@ -245,17 +276,18 @@
       return new Promise((resolve) => {
         try {
           let localLower = local.toLowerCase();
-          let prep = (localLower.includes("recepção") || localLower.includes("sala") || localLower.includes("triagem") || localLower.includes("mesa") || localLower.includes("farmácia")) ? "à" : "ao";
-          let nomeParaVoz = nome.replace("PREF.", "Preferencial");
+          let prep = (localLower.includes("recepção") || localLower.includes("sala") || localLower.includes("triagem") || localLower.includes("mesa") || localLower.includes("farmácia") || localLower.includes("odontologia")) ? "à" : "ao";
+          let nomeParaVoz = nome.replace(/^PREF\.\s*/i, "Preferencial ");
           let texto;
           if (nome.toUpperCase().includes("SENHA")) {
             texto = `Atenção. ${nomeParaVoz}. Comparecer ${prep} ${local}`;
           } else {
             texto = `Atenção. Paciente ${nomeParaVoz}. Dirija-se ${prep} ${local}`;
           }
+          window.speechSynthesis.cancel();
           const fala = new SpeechSynthesisUtterance(texto);
           fala.lang = "pt-BR";
-          fala.rate = 0.9;
+          fala.rate = 0.92;
           fala.onend = () => resolve();
           fala.onerror = () => resolve();
           window.speechSynthesis.speak(fala);
@@ -268,13 +300,20 @@
 
     database.ref("avisos_unidade").on("value", (snap) => {
       listaAvisos = [];
-      snap.forEach((child) => { listaAvisos.push(child.val()); });
+      snap.forEach((child) => {
+        const val = child.val();
+        if (val && val.ativo !== false) {
+          listaAvisos.push(val);
+        }
+      });
+      indiceAviso = 0;
       if (!processandoChamada) iniciarCarrossel();
     });
 
     function iniciarCarrossel() {
       pararCarrossel();
       if (listaAvisos.length === 0) {
+        document.getElementById("titulo-info").innerText = "INFORMATIVO";
         document.getElementById("texto-info").innerText = "USF JARDIM BOTAFOGO - DR. ELIZABETH WANDERLE TOBARU";
         return;
       }
@@ -283,16 +322,18 @@
     }
 
     function rodarFrase() {
-      if (processandoChamada) return;
-      const aviso = listaAvisos[indiceAviso];
+      if (processandoChamada || listaAvisos.length === 0) return;
+      const aviso = listaAvisos[indiceAviso % listaAvisos.length];
       if (!aviso) return;
       const card = document.getElementById("card-cor");
+      const titulo = document.getElementById("titulo-info");
       const txt = document.getElementById("texto-info");
       const fill = document.getElementById("progresso-fill");
       fill.style.transition = "none";
       fill.style.width = "0%";
       fill.style.backgroundColor = aviso.cor || "#007bff";
       card.style.borderLeftColor = aviso.cor || "#007bff";
+      titulo.innerText = aviso.titulo || "INFORMATIVO";
       txt.innerText = aviso.msg;
       setTimeout(() => {
         fill.style.transition = "width 11.5s linear";
