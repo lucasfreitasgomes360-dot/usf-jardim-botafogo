@@ -1,545 +1,641 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel de Chamada - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=0T6ekAYzQLLoHGtNqjj1Di8WjMgXtI3oXcGiwJTaHq3DjK9cCGVa5fxVq6jCM7thEXiJpfRldRTedQc92SszOegKquMH75jvDQsIfVL4c8j6MBscGhuPbVzf64MlU-Ltx3a2xyagp4cFSCR3yK8lvcn-Jn_XkSO62YeTEbNSUAxYR1U9dYXjkTaaqX-LXN1gD_kUJ0yLDBb0YQ2cGuHoAbLzz_oU3KAJRdsWbblSmaGyOlHo717YoWtVZWEiMP2pVmEAeFuPHVOnQfpxFEDNxgCMgHG3Swz4YFaJV76ztZZbWgqM3zVgPmGb2IYaQKcwf5D4mkXKDTE5fkTsPkGxVHWXEqvhXWM_xe45DCub-eY" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    body {
-      margin: 0;
-      background: #f0f4f8;
-      color: #1e293b;
-    }
-    header {
-      background: #002b5c;
-      color: #ffffff;
-      padding: 16px 24px;
-      border-bottom: 4px solid #ffcc00;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 1.3rem;
-    }
-    header .sub {
-      font-size: 0.9rem;
-      color: #ffcc00;
-      font-weight: bold;
-    }
-    header .nav-links {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      font-size: 0.9rem;
-    }
-    header .nav-links a {
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    header .nav-links a:hover {
-      color: #ffcc00;
-    }
-    .container {
-      max-width: 1200px;
-      margin: 20px auto;
-      padding: 0 16px;
-    }
-    .painel-senha-rapida {
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 18px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      border-top: 4px solid #ffcc00;
-    }
-    .painel-senha-rapida h2 {
-      margin-top: 0;
-      margin-bottom: 12px;
-      font-size: 1.1rem;
-      color: #002b5c;
-    }
-    .linha-rapida {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .linha-rapida input, .linha-rapida select {
-      padding: 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 0.95rem;
-    }
-    .opcoes-topo {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.92rem;
-      color: #334155;
-      margin: 0;
-    }
-    .checkbox-row input {
-      width: auto;
-      margin: 0;
-    }
-    .abas {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .aba-btn {
-      background: #ffffff;
-      border: 2px solid #002b5c;
-      color: #002b5c;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .aba-btn.ativa, .aba-btn:hover {
-      background: #002b5c;
-      color: #ffcc00;
-    }
-    .secao { display: none; }
-    .secao.ativa { display: block; }
-    .grid-salas {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .card-sala {
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 16px;
-      border-left: 6px solid #002b5c;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-    .card-sala.enfermagem { border-left-color: #0284c7; }
-    .card-sala.odonto { border-left-color: #0d9488; }
-    .card-sala.acolhimento { border-left-color: #d97706; }
-    .card-sala h3 {
-      margin: 0 0 10px 0;
-      font-size: 1.05rem;
-      color: #002b5c;
-    }
-    .card-sala input, .card-sala select {
-      width: 100%;
-      padding: 9px 10px;
-      margin-bottom: 8px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 0.95rem;
-    }
-    .btn-chamar {
-      width: 100%;
-      padding: 10px;
-      border: none;
-      border-radius: 6px;
-      background: #002b5c;
-      color: #ffcc00;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-    .btn-chamar:hover { background: #001a38; }
-    .btn-pref {
-      width: 100%;
-      padding: 8px;
-      border: none;
-      border-radius: 6px;
-      background: #b45309;
-      color: #ffffff;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 0.85rem;
-      margin-top: 6px;
-    }
-    .btn-repetir {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 8px;
-      background: #0f766e;
-      color: #ffffff;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-    .status {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      background: #ecfdf5;
-      color: #065f46;
-      font-size: 0.9rem;
-      display: none;
-    }
-    .historico-box {
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 16px 18px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      margin-top: 10px;
-    }
-    .historico-box h2 {
-      font-size: 1rem;
-      color: #002b5c;
-      margin: 0 0 10px;
-    }
-    .hist-lista {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .hist-lista li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 12px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      margin-bottom: 8px;
-      font-size: 0.9rem;
-    }
-    .btn-mini {
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      background: #334155;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    footer {
-      text-align: center;
-      padding: 18px;
-      font-size: 0.85rem;
-      color: #475569;
-      margin-top: 30px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <title>Chamador - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
+    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=y8qdEHUxx1Lgz51oq1HkTk9LAQl6nenbfScxNQRUG1_LgObrxBM83zC1n18UAaD5RMZ3hRx_N5FyQcSBPWLb36JqYZy7XHvacoaggN6q_DXZyCTw718XStOuLDOhYupJ6o9BJ7qY2bKycjvfaNbX5ZVaKNy9l43lWjqxaYLeneBurIvbENtBQTG30Kt40av6d_EYBKZvn7jUPmYhNxtDVCwDC4RwmFushK8zf8T_jwuWonn6xRikw1BTNT0oraygbMwbV24jfOgbDmZYfU9DESTK_2YMtLwSH-CIoMlQkx3vD2-nXGJDe3b1cObrWPVlTwOr3OXkds9dLYEy8OV2CF-PBUgdxS6Hc3WC871bm4M" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <style>
+        :root {
+            --primary: #003366;
+            --secondary: #007bff;
+            --success: #28a745;
+            --warning: #ff8c00;
+            --info: #17a2b8;
+            --danger: #d32f2f;
+            --light: #f8f9fa;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background: #eef2f7; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; min-height: 100vh; position: relative; }
+        .container { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 480px; border-top: 10px solid var(--primary); }
+        .header-unidade { text-align: center; margin-bottom: 22px; }
+        .header-unidade h2 { color: var(--primary); margin: 0; font-size: 1.6rem; text-transform: uppercase; font-weight: 800; }
+        .header-unidade p { color: var(--danger); margin: 2px 0 0 0; font-weight: bold; font-size: 1rem; }
+        .card-setor { background: var(--light); padding: 18px; border-radius: 12px; margin-bottom: 18px; border: 1px solid #dee2e6; }
+        label { font-weight: bold; display: block; margin-bottom: 8px; font-size: 0.85rem; color: var(--primary); text-transform: uppercase; }
+        select, input { width: 100%; padding: 13px; border-radius: 10px; border: 2px solid #ddd; box-sizing: border-box; font-size: 1rem; margin-bottom: 10px; background: white; }
+        .btn { border: none; border-radius: 10px; padding: 14px; font-weight: bold; font-size: 0.98rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; color: white; text-transform: uppercase; width: 100%; margin-bottom: 10px; transition: filter 0.2s; }
+        .btn:hover { filter: brightness(1.08); }
+        .btn-blue { background: var(--secondary); }
+        .btn-orange { background: var(--warning); }
+        .btn-green { background: var(--success); }
+        .btn-info { background: var(--info); }
+        .btn-purple { background: #6f42c1; }
+        .btn-danger { background: var(--danger); }
+        .flex-row { display: flex; gap: 10px; }
+        .flex-row .btn { width: 50%; }
+        .status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #fff3cd; padding: 14px; border-radius: 12px; margin-bottom: 18px; border: 1px solid #ffeeba; text-align: center; }
+        .status-item { font-size: 0.85rem; color: #856404; }
+        .status-item b { font-size: 1.1rem; color: #000; }
+        .hist-container { margin-top: 22px; border-top: 2px dashed #ddd; padding-top: 18px; }
+        .hist-item { background: #fff; border: 1px solid #eee; padding: 12px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .btn-rechamada { background: #f1f3f5; border: none; padding: 8px 12px; border-radius: 6px; font-weight: bold; color: var(--secondary); cursor: pointer; }
+        #toast { visibility: hidden; min-width: 250px; background: #333; color: #fff; text-align: center; border-radius: 30px; padding: 16px; position: fixed; z-index: 100; top: 30px; left: 50%; transform: translateX(-50%); opacity: 0; transition: 0.5s; }
+        #toast.show { visibility: visible; opacity: 1; top: 50px; }
+        .footer-creditos { margin-top: 30px; text-align: center; font-size: 0.75rem; color: #777; line-height: 1.4; border-top: 1px solid #ddd; padding-top: 15px; width: 100%; max-width: 480px; }
+
+        /* --- BOTÃO FLUTUANTE DE CHAT (OCULTO POR PADRÃO) --- */
+        #btnAbrirChat {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 14px 22px;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 99;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s;
+        }
+        #btnAbrirChat:hover { transform: scale(1.05); }
+        .badge-chat {
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            padding: 3px 8px;
+            font-size: 0.8rem;
+            display: none;
+        }
+
+        /* --- PAINEL DO CHAT INTERNO --- */
+        #boxChat {
+            display: none;
+            position: fixed;
+            bottom: 85px;
+            right: 25px;
+            width: 360px;
+            height: 520px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 100;
+            flex-direction: column;
+            overflow: hidden;
+            border: 2px solid var(--primary);
+        }
+        .chat-header {
+            background: var(--primary);
+            color: white;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .msg-bubble {
+            background: white;
+            padding: 10px 14px;
+            border-radius: 12px;
+            max-width: 85%;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            align-self: flex-start;
+        }
+        .msg-minha {
+            background: #dcf8c6;
+            align-self: flex-end;
+        }
+        .msg-alerta-box {
+            background: #ffdddd;
+            border: 2px solid var(--danger);
+            color: var(--danger);
+            font-weight: bold;
+            align-self: center;
+            width: 90%;
+            text-align: center;
+        }
+        .msg-remetente {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 3px;
+        }
+        .msg-hora {
+            font-size: 0.65rem;
+            color: #888;
+            text-align: right;
+            margin-top: 4px;
+        }
+        .emoji-bar {
+            display: flex;
+            gap: 5px;
+            padding: 5px 10px;
+            background: #eee;
+            overflow-x: auto;
+        }
+        .emoji-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 2px 5px;
+        }
+        .chat-footer {
+            padding: 10px;
+            background: white;
+            display: flex;
+            gap: 5px;
+            border-top: 1px solid #ddd;
+        }
+        .chat-footer input {
+            margin-bottom: 0;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+        }
+
+        /* --- POPUP DE ALERTA DE EMERGÊNCIA (TELA TODA) --- */
+        #modalAlerta {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(211, 47, 47, 0.95);
+            z-index: 9999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            animation: piscarVermelho 0.6s infinite alternate;
+        }
+        @keyframes piscarVermelho {
+            from { background: rgba(211, 47, 47, 0.95); }
+            to { background: rgba(128, 0, 0, 0.98); }
+        }
+        .alerta-box-inner {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 25px;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .alerta-box-inner h1 { color: var(--danger); margin-top: 0; font-size: 2rem; }
+    </style>
 </head>
 <body>
 
-  <header>
-    <div>
-      <h1>USF JARDIM BOTAFOGO - DR. ELIZABETH WANDERLE TOBARU</h1>
-      <div class="sub">Painel de Chamada Organizado por Setor</div>
-    </div>
-    <div class="nav-links">
-      <span id="status-sync">Conectando Firebase...</span>
-      <a href="index.html">Início</a>
-      <a href="tv.html" target="_blank">Abrir TV</a>
-      <a href="gerencia.html">Gerência</a>
-    </div>
-  </header>
+    <div id="toast">Operação realizada!</div>
 
-  <div class="container">
-    <div class="painel-senha-rapida">
-      <h2>Acolhimento (Senhas) &amp; Recepção (Sincronização 01, 02 e 03)</h2>
-      <div class="linha-rapida">
-        <select id="tipoSenha">
-          <option value="SENHA NORMAL">Senha Normal</option>
-          <option value="PREF. SENHA">Senha Preferencial</option>
-        </select>
-        <input type="text" id="numeroSenha" placeholder="Ex: 01, 02, 15..." style="max-width: 150px;" onkeydown="if(event.key==='Enter') chamarSenhaRecepcao()">
-        <select id="recepcaoDestino">
-          <option value="Recepção 01">Recepção 01</option>
-          <option value="Recepção 02">Recepção 02</option>
-          <option value="Recepção 03">Recepção 03</option>
-        </select>
-        <button type="button" class="btn-chamar" style="width:auto; padding:10px 20px;" onclick="chamarSenhaRecepcao()">
-          Chamar na Recepção
-        </button>
-      </div>
-      <div id="msgStatus" class="status"></div>
+    <!-- POPUP DE EMERGÊNCIA/ALERTA -->
+    <div id="modalAlerta">
+        <div class="alerta-box-inner">
+            <h1>🚨 ALERTA DE SEGURANÇA!</h1>
+            <p style="font-size: 1.3rem; font-weight: bold; margin: 15px 0;" id="txtAlertaOrigem">SOLICITAÇÃO DE AJUDA</p>
+            <p style="font-size: 1.1rem; color: #555;" id="txtAlertaMsg">Verifique a equipe imediatamente!</p>
+            <button class="btn btn-danger" style="margin-top: 20px; font-size: 1.2rem;" onclick="fecharAlertaEmergencia()">OK - ESTOU CIENTE</button>
+        </div>
     </div>
 
-    <div class="opcoes-topo">
-      <label class="checkbox-row">
-        <input type="checkbox" id="modoLgpd" checked />
-        Abreviar sobrenomes na TV (LGPD — ex: Maria da S. S.)
-      </label>
-      <button type="button" class="btn-repetir" onclick="repetirUltima()">Repetir Última Chamada</button>
+    <!-- BOTÃO FLUTUANTE DO CHAT -->
+    <button id="btnAbrirChat" onclick="alternarChat()">
+        💬 CHAT MÉDICO / ENFERMAGEM <span id="badgeUnread" class="badge-chat">0</span>
+    </button>
+
+    <!-- CAIXA DO CHAT FLUTUANTE -->
+    <div id="boxChat">
+        <div class="chat-header">
+            <span>💬 Chat Médico / Enfermagem</span>
+            <div>
+                <button style="background: var(--danger); color: white; border: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.8rem; margin-right: 5px;" onclick="dispararAlertaSeguranca()">🚨 ALERTA</button>
+                <button style="background: transparent; color: white; border: none; font-size: 1.2rem; cursor: pointer;" onclick="alternarChat()">✖</button>
+            </div>
+        </div>
+
+        <div id="chatMensagens" class="chat-messages"></div>
+
+        <div class="emoji-bar">
+            <button class="emoji-btn" onclick="inserirEmoji('👍')">👍</button>
+            <button class="emoji-btn" onclick="inserirEmoji('🆗')">🆗</button>
+            <button class="emoji-btn" onclick="inserirEmoji('⚠️')">⚠️</button>
+            <button class="emoji-btn" onclick="inserirEmoji('🚨')">🚨</button>
+            <button class="emoji-btn" onclick="inserirEmoji('🩺')">🩺</button>
+            <button class="emoji-btn" onclick="inserirEmoji('💉')">💉</button>
+            <button class="emoji-btn" onclick="inserirEmoji('🚪')">🚪</button>
+            <button class="emoji-btn" onclick="inserirEmoji('🔒')">🔒</button>
+            <button class="emoji-btn" onclick="inserirEmoji('😊')">😊</button>
+        </div>
+
+        <div class="chat-footer">
+            <input type="text" id="inputChatMsg" placeholder="Digite uma mensagem..." onkeypress="checarEnter(event)">
+            <button class="btn btn-blue" style="width: auto; padding: 8px 15px; margin-bottom: 0;" onclick="enviarMensagemChat()">Enviar</button>
+        </div>
     </div>
 
-    <div class="abas">
-      <button type="button" class="aba-btn ativa" onclick="abrirAba('medicos', this)">Consultórios Médicos (01, 02, 03, 05)</button>
-      <button type="button" class="aba-btn" onclick="abrirAba('enfermagem', this)">Enfermagem (Cons. 04, Vacina, Coleta, Curativo, Triagem)</button>
-      <button type="button" class="aba-btn" onclick="abrirAba('odontologia', this)">Odontologia</button>
-      <button type="button" class="aba-btn" onclick="abrirAba('acolhimento', this)">Acolhimento / Recepções</button>
+    <div class="container">
+        <div class="header-unidade">
+            <h2>USF JARDIM BOTAFOGO</h2>
+            <p>Dr. Elizabeth Wanderle Tobaru</p>
+        </div>
+
+        <div class="card-setor">
+            <label>Selecione seu Setor</label>
+            <select id="categoria" onchange="trocouCategoria()">
+                <option value="">-- Escolha o Setor --</option>
+                <option value="acolhimento">🎫 ACOLHIMENTO (SENHAS)</option>
+                <option value="recepcao">🏢 RECEPÇÃO (01, 02 e 03)</option>
+                <option value="medico">🩺 MÉDICO (01, 02, 03 e 05)</option>
+                <option value="enfermagem">💉 ENFERMAGEM (Cons. 04, Vacina, Coleta, Curativo, Triagem)</option>
+                <option value="odonto">🦷 ODONTOLOGIA</option>
+                <option value="gerencia">⚙️ GERÊNCIA</option>
+            </select>
+        </div>
+
+        <div id="areaChamada" style="display:none">
+            <div id="painelStatus" class="status-grid" style="display:none">
+                <div class="status-item">Normal: <b id="stNormal">0</b></div>
+                <div class="status-item">Pref: <b id="stPref">0</b></div>
+                <div class="status-item">Coleta: <b id="stColeta">0</b></div>
+                <div class="status-item">Odonto: <b id="stOdonto">0</b></div>
+            </div>
+
+            <div id="interfaceAcolhimento" style="display:none">
+                <label>Sincronizar Senhas Entregues (Acolhimento)</label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <input type="number" id="inputNormal" placeholder="Normal">
+                    <input type="number" id="inputPref" placeholder="Pref">
+                    <input type="number" id="inputColeta" placeholder="Coleta">
+                    <input type="number" id="inputOdonto" placeholder="Odonto">
+                </div>
+                <button class="btn btn-green" onclick="atualizarEntregues()">✅ Sincronizar Tudo</button>
+            </div>
+
+            <div id="selecaoSala">
+                <label>Sua Sala / Recepção</label>
+                <select id="minhaSala" onchange="configurarTela()"></select>
+            </div>
+
+            <div id="interfaceRecepcao" style="display:none; margin-top: 15px;">
+                <div class="flex-row">
+                    <button class="btn btn-blue" onclick="gerarSenha('NORMAL', 'SENHA')">🟦 NORMAL</button>
+                    <button class="btn btn-orange" onclick="gerarSenha('PREFERENCIAL', 'SENHA PREF.')">🟧 PREF.</button>
+                </div>
+                <button class="btn btn-info" onclick="gerarSenha('ODONTO', 'SENHA ODONTO')">🦷 ODONTOLOGIA</button>
+            </div>
+
+            <div id="interfaceColeta" style="display:none; margin-top:15px;">
+                <button class="btn btn-purple" onclick="gerarSenha('COLETA', 'SENHA COLETA')">🧪 CHAMAR COLETA</button>
+            </div>
+
+            <div id="interfaceNome" style="display:none; margin-top: 15px;">
+                <label id="labelNome">Nome do Paciente</label>
+                <input type="text" id="nomePaciente" placeholder="Digite o nome..." onkeypress="if(event.key==='Enter') enviarChamadaNome()">
+                <button class="btn btn-green" onclick="enviarChamadaNome()">📣 CHAMAR NA TV</button>
+            </div>
+
+            <div id="interfaceAvisos" style="display:none; margin-top: 20px;">
+                <label>Mensagem para TV</label>
+                <input type="text" id="inputAvisoUnidade" placeholder="O que vai aparecer na TV...">
+                <label>Cor do Card</label>
+                <input type="color" id="corAviso" value="#007bff">
+                <input type="hidden" id="editAvisoKey">
+                <button id="btnSalvarAviso" class="btn btn-blue" onclick="salvarAvisoTV()">💾 SALVAR AVISO</button>
+
+                <button class="btn" style="background-color: #ffcc00; color: #002b5c; margin-top: 15px;" onclick="enviarAlertaSilencio()">🤫 SOLICITAR SILÊNCIO NO SAGUÃO</button>
+
+                <div id="listaAvisosGerencia" style="margin-top:15px;"></div>
+            </div>
+
+            <div class="hist-container" id="sessaoHistorico" style="display:none">
+                <label>Últimos de: <span id="nomeSalaHistorico" style="color:var(--secondary)"></span></label>
+                <div id="listaHistorico"></div>
+            </div>
+
+            <p style="text-align:center; color:#ccc; font-size:0.7rem; cursor:pointer; margin-top:30px;" onclick="resetContadores()">Reiniciar Sistema</p>
+        </div>
     </div>
 
-    <div id="medicos" class="secao ativa">
-      <div class="grid-salas" id="grid-medicos"></div>
+    <div class="footer-creditos">
+        Desenvolvido por <b>Lucas Freitas Gomes</b> &copy; 2026<br>USF Jardim Botafogo
     </div>
 
-    <div id="enfermagem" class="secao">
-      <div class="grid-salas" id="grid-enfermagem"></div>
-    </div>
-
-    <div id="odontologia" class="secao">
-      <div class="grid-salas" id="grid-odontologia"></div>
-    </div>
-
-    <div id="acolhimento" class="secao">
-      <div class="grid-salas" id="grid-acolhimento"></div>
-    </div>
-
-    <div class="historico-box">
-      <h2>Últimas Chamadas Enviadas</h2>
-      <ul id="listaHistoricoPainel" class="hist-lista"></ul>
-    </div>
-  </div>
-
-  <footer>
-    Desenvolvido por Lucas Freitas Gomes © 2026 USF Jardim Botafogo
-  </footer>
-
-  <script>
-    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-    const firebaseConfig = {
-      apiKey: "AIzaSyBDQp8Q89Wx4p32EoFk-cVAeBwFZrXbgDg",
-      authDomain: "usf-jardim-botafogo.firebaseapp.com",
-      projectId: "usf-jardim-botafogo",
-      storageBucket: "usf-jardim-botafogo.firebasestorage.app",
-      messagingSenderId: "954783963372",
-      appId: "1:954783963372:web:090d7f02e3a1b2f84cedc9",
-      measurementId: "G-MF8CTL43FD"
-    };
-    let database = null;
-    try {
-      if (!firebase.apps.length) {
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBDQp8Q89Wx4p32EoFk-cVAeBwFZrXbgDg",
+            authDomain: "usf-jardim-botafogo.firebaseapp.com",
+            projectId: "usf-jardim-botafogo",
+            storageBucket: "usf-jardim-botafogo.firebasestorage.app",
+            messagingSenderId: "954783963372",
+            appId: "1:954783963372:web:090d7f02e3a1b2f84cedc9",
+            measurementId: "G-MF8CTL43FD"
+        };
         firebase.initializeApp(firebaseConfig);
-      }
-      database = firebase.database();
-      document.getElementById("status-sync").innerText = "Firebase: usf-jardim-botafogo";
-    } catch (e) {
-      document.getElementById("status-sync").innerText = "Firebase: erro de conexão";
-    }
+        const database = firebase.database();
+        let historicosPorSala = {};
+        let chatAberto = false;
+        let mensagensNaoLidas = 0;
 
-    const setores = {
-      medicos: {
-        classe: "",
-        locais: [
-          "Consultório Médico 01",
-          "Consultório Médico 02",
-          "Consultório Médico 03",
-          "Consultório Médico 05"
-        ]
-      },
-      enfermagem: {
-        classe: "enfermagem",
-        locais: [
-          "Consultório 04",
-          "Sala de Vacina",
-          "Sala de Coleta",
-          "Sala de Curativo",
-          "Triagem"
-        ]
-      },
-      odontologia: {
-        classe: "odonto",
-        locais: [
-          "Odontologia"
-        ]
-      },
-      acolhimento: {
-        classe: "acolhimento",
-        locais: [
-          "Acolhimento",
-          "Recepção 01",
-          "Recepção 02",
-          "Recepção 03"
-        ]
-      }
-    };
+        const config = {
+            acolhimento: { salas: ["Acolhimento"], tipo: 'acolhimento' },
+            recepcao: { salas: ["Recepção 01", "Recepção 02", "Recepção 03"], tipo: 'misto' },
+            medico: { salas: ["Consultório Médico 01", "Consultório Médico 02", "Consultório Médico 03", "Consultório Médico 05"], tipo: 'nome' },
+            enfermagem: { salas: ["Consultório 04", "Sala de Vacina", "Sala de Coleta", "Sala de Curativo", "Triagem"], tipo: 'nome' },
+            odonto: { salas: ["Odontologia"], tipo: 'nome' },
+            gerencia: { salas: ["Gerência"], tipo: 'nome' }
+        };
 
-    let ultimaChamada = null;
-    let historicoLocal = [];
+        function mostrarToast(msg) { const t = document.getElementById("toast"); t.innerText = msg; t.className = "show"; setTimeout(() => { t.className = ""; }, 3000); }
 
-    function formatarNomeLGPD(texto, ativar) {
-      if (!ativar) return texto;
-      const upper = texto.toUpperCase();
-      if (upper.includes("SENHA")) return texto;
-
-      let prefixo = "";
-      let corpo = texto;
-      if (upper.startsWith("PREF. ")) {
-        prefixo = "PREF. ";
-        corpo = texto.slice(6).trim();
-      }
-
-      const partes = corpo.split(/\s+/);
-      if (partes.length <= 1) return texto;
-
-      const conectivos = ["DA", "DE", "DO", "DAS", "DOS", "E"];
-      const formatadas = partes.map((parte, idx) => {
-        if (idx === 0) return parte;
-        if (conectivos.includes(parte.toUpperCase())) return parte.toLowerCase();
-        return parte.charAt(0).toUpperCase() + ".";
-      });
-
-      return prefixo + formatadas.join(" ");
-    }
-
-    function renderizarSetores() {
-      Object.keys(setores).forEach((chave) => {
-        const grid = document.getElementById("grid-" + chave);
-        const { classe, locais } = setores[chave];
-        grid.innerHTML = "";
-
-        locais.forEach((local, idx) => {
-          const inputId = `pac-${chave}-${idx}`;
-          const card = document.createElement("div");
-          card.className = `card-sala ${classe}`;
-          card.innerHTML = `
-            <h3>${local}</h3>
-            <input type="text" id="${inputId}" placeholder="Nome ou senha do paciente" onkeydown="if(event.key==='Enter') enviarChamada('${inputId}', '${local}', false)">
-            <button type="button" class="btn-chamar" onclick="enviarChamada('${inputId}', '${local}', false)">
-              Chamar para ${local}
-            </button>
-            <button type="button" class="btn-pref" onclick="enviarChamada('${inputId}', '${local}', true)">
-              Chamar Preferencial
-            </button>
-          `;
-          grid.appendChild(card);
+        database.ref('acolhimento').on('value', snap => {
+            const d = snap.val() || {normal:0, pref:0, coleta:0, odonto:0};
+            document.getElementById('stNormal').innerText = d.normal;
+            document.getElementById('stPref').innerText = d.pref;
+            document.getElementById('stColeta').innerText = d.coleta;
+            document.getElementById('stOdonto').innerText = d.odonto;
         });
-      });
-    }
 
-    function abrirAba(idSecao, botao) {
-      document.querySelectorAll(".secao").forEach((s) => s.classList.remove("ativa"));
-      document.querySelectorAll(".aba-btn").forEach((b) => b.classList.remove("ativa"));
-      document.getElementById(idSecao).classList.add("ativa");
-      botao.classList.add("ativa");
-    }
+        function trocouCategoria() {
+            const cat = document.getElementById('categoria').value;
+            const selSala = document.getElementById('minhaSala');
+            if (!cat) { document.getElementById('areaChamada').style.display="none"; return; }
+            selSala.innerHTML = "";
+            config[cat].salas.forEach(s => { let o = document.createElement('option'); o.value = s; o.innerText = s; selSala.appendChild(o); });
+            const lbl = document.getElementById('labelNome');
+            const inp = document.getElementById('nomePaciente');
+            if(cat === 'gerencia') { lbl.innerText = "Nome do Colaborador"; inp.placeholder = "Digite o nome do colaborador..."; }
+            else { lbl.innerText = "Nome do Paciente"; inp.placeholder = "Digite o nome..."; }
+            configurarTela();
+        }
 
-    function pushFilaTV(msgExibicao, msgVoz, local, preferencial) {
-      const payload = {
-        msg: msgExibicao,
-        voz: msgVoz,
-        local: local.trim(),
-        preferencial: Boolean(preferencial),
-        unidade: "USF JARDIM BOTAFOGO - DR. ELIZABETH WANDERLE TOBARU",
-        timestamp: Date.now()
-      };
+        function configurarTela() {
+            const cat = document.getElementById('categoria').value;
+            const salaAtual = document.getElementById('minhaSala').value;
 
-      if (database) {
-        database.ref("fila_chamadas").push(payload).then(() => {
-          registrarEnvio(payload);
-        }).catch((err) => {
-          alert("Erro ao enviar chamada ao Firebase: " + err.message);
+            const temAcessoChat = (cat === 'medico' || cat === 'enfermagem');
+            const btnChat = document.getElementById('btnAbrirChat');
+            const boxChat = document.getElementById('boxChat');
+
+            if (temAcessoChat) {
+                btnChat.style.display = 'flex';
+            } else {
+                btnChat.style.display = 'none';
+                boxChat.style.display = 'none';
+                chatAberto = false;
+            }
+
+            document.getElementById('interfaceAcolhimento').style.display = (cat === 'acolhimento') ? 'block' : 'none';
+            document.getElementById('interfaceRecepcao').style.display = (cat === 'recepcao') ? 'block' : 'none';
+            document.getElementById('interfaceNome').style.display = (config[cat].tipo === 'nome') ? 'block' : 'none';
+            document.getElementById('interfaceAvisos').style.display = (cat === 'gerencia') ? 'block' : 'none';
+            document.getElementById('interfaceColeta').style.display = (salaAtual === "Sala de Coleta") ? 'block' : 'none';
+            document.getElementById('selecaoSala').style.display = (cat === 'acolhimento') ? 'none' : 'block';
+            document.getElementById('sessaoHistorico').style.display = (cat !== 'acolhimento') ? 'block' : 'none';
+            document.getElementById('painelStatus').style.display = (cat === 'recepcao' || salaAtual === "Sala de Coleta") ? 'block' : 'none';
+            document.getElementById('areaChamada').style.display = "block";
+            renderizarHistorico();
+            if(cat === 'gerencia') atualizarListaAvisos();
+        }
+
+        function gerarSenha(key, prefixo) {
+            database.ref('contador/' + key).transaction(v => (v || 0) + 1, (err, comm, snap) => {
+                if (comm) { enviarParaFirebase(`${prefixo} ${String(snap.val()).padStart(2, '0')}`); mostrarToast("Enviado!"); }
+            });
+        }
+
+        function enviarChamadaNome() {
+            const input = document.getElementById('nomePaciente');
+            const cat = document.getElementById('categoria').value;
+            let texto = input.value.trim();
+            if(texto !== "") {
+                if(cat === 'gerencia') { texto = "COLABORADOR: " + texto; }
+                enviarParaFirebase(texto); input.value = ""; mostrarToast("Enviado!");
+            }
+        }
+
+        function enviarAlertaSilencio() {
+            database.ref('fila_chamadas').push({
+                msg: "AVISO GERAL",
+                local: "SILENCIO",
+                hora: Date.now()
+            });
+            mostrarToast("Alerta de silêncio enviado!");
+        }
+
+        function enviarParaFirebase(texto) {
+            const sala = document.getElementById('minhaSala').value || "Geral";
+            database.ref('fila_chamadas').push({ msg: texto, local: sala, hora: Date.now() });
+            if (!historicosPorSala[sala]) historicosPorSala[sala] = [];
+            historicosPorSala[sala].unshift({ texto: texto, hora: new Date().toLocaleTimeString() });
+            if(historicosPorSala[sala].length > 5) historicosPorSala[sala].pop();
+            renderizarHistorico();
+        }
+
+        function renderizarHistorico() {
+            const sala = document.getElementById('minhaSala').value;
+            const lista = document.getElementById('listaHistorico');
+            if(!lista) return; lista.innerHTML = "";
+            document.getElementById('nomeSalaHistorico').innerText = sala;
+            if (historicosPorSala[sala]) {
+                historicosPorSala[sala].forEach(item => {
+                    lista.innerHTML += `<div class="hist-item"><div><b>${item.texto}</b> <small>(${item.hora})</small></div><button class="btn-rechamada" onclick="enviarParaFirebase('${item.texto}')">RECHAMAR</button></div>`;
+                });
+            }
+        }
+
+        function atualizarEntregues() {
+            const d = {
+                normal: parseInt(document.getElementById('inputNormal').value) || 0,
+                pref: parseInt(document.getElementById('inputPref').value) || 0,
+                coleta: parseInt(document.getElementById('inputColeta').value) || 0,
+                odonto: parseInt(document.getElementById('inputOdonto').value) || 0
+            };
+            database.ref('acolhimento').set(d).then(() => mostrarToast("Sincronizado!"));
+        }
+
+        function salvarAvisoTV() {
+            const msg = document.getElementById('inputAvisoUnidade').value.trim();
+            const cor = document.getElementById('corAviso').value;
+            const key = document.getElementById('editAvisoKey').value;
+            if(!msg) return;
+            if(key) {
+                database.ref('avisos_unidade/' + key).update({msg, cor}).then(() => {
+                    document.getElementById('editAvisoKey').value = "";
+                    document.getElementById('btnSalvarAviso').innerText = "💾 SALVAR AVISO";
+                    mostrarToast("Alterado!");
+                });
+            } else {
+                database.ref('avisos_unidade').push({msg, cor}).then(() => mostrarToast("Criado!"));
+            }
+            document.getElementById('inputAvisoUnidade').value = "";
+        }
+
+        function atualizarListaAvisos() {
+            database.ref('avisos_unidade').on('value', snap => {
+                const container = document.getElementById('listaAvisosGerencia'); container.innerHTML = "<b>Avisos Ativos:</b><br>";
+                snap.forEach(child => {
+                    const data = child.val();
+                    container.innerHTML += `<div style="display:flex; justify-content:space-between; padding:5px; border-bottom:1px solid #eee;"><div><span style="color:${data.cor}">●</span> ${data.msg}</div><div><button onclick="prepararEdicao('${child.key}', '${data.msg}', '${data.cor}')">✏️</button><button onclick="excluirAviso('${child.key}')">❌</button></div></div>`;
+                });
+            });
+        }
+        function prepararEdicao(key, msg, cor) { document.getElementById('inputAvisoUnidade').value = msg; document.getElementById('corAviso').value = cor; document.getElementById('editAvisoKey').value = key; document.getElementById('btnSalvarAviso').innerText = "💾 SALVAR ALTERAÇÃO"; }
+        function excluirAviso(key) { if(confirm("Excluir?")) database.ref('avisos_unidade/'+key).remove(); }
+        function resetContadores() { if(confirm("Zerar?")) { const pass = prompt("Senha:"); if(btoa(pass) === "amFyZGltYm90YWZvZ28=") { database.ref('contador').set({ NORMAL: 0, PREFERENCIAL: 0, COLETA: 0, ODONTO: 0 }); database.ref('acolhimento').set({ normal: 0, pref: 0, coleta: 0, odonto: 0 }); mostrarToast("Resetado!"); } } }
+
+        function obterIdentificacaoSetor() {
+            const cat = document.getElementById('categoria').value;
+            const sala = document.getElementById('minhaSala').value;
+            if (sala) return sala;
+            if (cat) return cat.toUpperCase();
+            return "EQUIPE SAÚDE";
+        }
+
+        function alternarChat() {
+            const cat = document.getElementById('categoria').value;
+            if (cat !== 'medico' && cat !== 'enfermagem') return;
+
+            const box = document.getElementById('boxChat');
+            chatAberto = !chatAberto;
+            box.style.display = chatAberto ? 'flex' : 'none';
+            if (chatAberto) {
+                mensagensNaoLidas = 0;
+                atualizarBadgeChat();
+                const divMsgs = document.getElementById('chatMensagens');
+                divMsgs.scrollTop = divMsgs.scrollHeight;
+            }
+        }
+
+        function atualizarBadgeChat() {
+            const badge = document.getElementById('badgeUnread');
+            if (mensagensNaoLidas > 0 && !chatAberto) {
+                badge.innerText = mensagensNaoLidas;
+                badge.style.display = 'inline-block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function inserirEmoji(emoji) {
+            const inp = document.getElementById('inputChatMsg');
+            inp.value += emoji;
+            inp.focus();
+        }
+
+        function checarEnter(e) {
+            if (e.key === 'Enter') enviarMensagemChat();
+        }
+
+        function enviarMensagemChat() {
+            const cat = document.getElementById('categoria').value;
+            if (cat !== 'medico' && cat !== 'enfermagem') return;
+
+            const input = document.getElementById('inputChatMsg');
+            const texto = input.value.trim();
+            if (!texto) return;
+
+            const remetente = obterIdentificacaoSetor();
+            const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+            database.ref('chat_equipe').push({
+                remetente: remetente,
+                texto: texto,
+                hora: hora,
+                tipo: 'normal',
+                timestamp: Date.now()
+            });
+
+            input.value = "";
+        }
+
+        function dispararAlertaSeguranca() {
+            const cat = document.getElementById('categoria').value;
+            if (cat !== 'medico' && cat !== 'enfermagem') return;
+
+            const remetente = obterIdentificacaoSetor();
+            if (confirm(`🚨 Deseja DISPARAR ALERTA DE EMERGÊNCIA para a equipe médica/enfermagem a partir de: "${remetente}"?`)) {
+                const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                database.ref('chat_equipe').push({
+                    remetente: remetente,
+                    texto: "🚨 SOLICITAÇÃO DE EMERGÊNCIA / ALERTA DE SEGURANÇA!",
+                    hora: hora,
+                    tipo: 'alerta',
+                    timestamp: Date.now()
+                });
+            }
+        }
+
+        function tocarSomSirene() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(400, audioCtx.currentTime + 0.5);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.6);
+            } catch(e){}
+        }
+
+        function fecharAlertaEmergencia() {
+            document.getElementById('modalAlerta').style.display = 'none';
+        }
+
+        database.ref('chat_equipe').limitToLast(40).on('child_added', snap => {
+            const msg = snap.val();
+            const divMsgs = document.getElementById('chatMensagens');
+            const meuSetor = obterIdentificacaoSetor();
+            const cat = document.getElementById('categoria').value;
+            const eAutorizado = (cat === 'medico' || cat === 'enfermagem');
+
+            const eMinha = (msg.remetente === meuSetor);
+            const msgDiv = document.createElement('div');
+
+            if (msg.tipo === 'alerta') {
+                msgDiv.className = 'msg-bubble msg-alerta-box';
+                msgDiv.innerHTML = `<div class="msg-remetente">🚨 ${msg.remetente}</div>${msg.texto}<div class="msg-hora">${msg.hora}</div>`;
+
+                if (eAutorizado) {
+                    document.getElementById('txtAlertaOrigem').innerText = `LOCAL: ${msg.remetente.toUpperCase()}`;
+                    document.getElementById('txtAlertaMsg').innerText = msg.texto;
+                    document.getElementById('modalAlerta').style.display = 'flex';
+                    tocarSomSirene();
+                }
+            } else {
+                msgDiv.className = `msg-bubble ${eMinha ? 'msg-minha' : ''}`;
+                msgDiv.innerHTML = `<div class="msg-remetente">${msg.remetente}</div>${msg.texto}<div class="msg-hora">${msg.hora}</div>`;
+
+                if (eAutorizado && !chatAberto && !eMinha) {
+                    mensagensNaoLidas++;
+                    atualizarBadgeChat();
+                }
+            }
+
+            divMsgs.appendChild(msgDiv);
+            divMsgs.scrollTop = divMsgs.scrollHeight;
         });
-      } else {
-        registrarEnvio(payload);
-      }
-    }
-
-    function registrarEnvio(payload) {
-      ultimaChamada = payload;
-      const status = document.getElementById("msgStatus");
-      status.style.display = "block";
-      status.textContent = `Chamada enviada para a TV: ${payload.msg} → ${payload.local}`;
-
-      historicoLocal.unshift(payload);
-      if (historicoLocal.length > 6) historicoLocal.pop();
-      renderHistorico();
-    }
-
-    function enviarChamada(inputId, local, preferencial) {
-      const campo = document.getElementById(inputId);
-      const lgpd = document.getElementById("modoLgpd").checked;
-      let valor = campo.value.trim();
-
-      if (!valor) {
-        alert("Digite o nome do paciente ou a senha antes de chamar.");
-        campo.focus();
-        return;
-      }
-
-      if (preferencial && !valor.toUpperCase().startsWith("PREF.")) {
-        valor = "PREF. " + valor;
-      }
-
-      const msgExibicao = formatarNomeLGPD(valor, lgpd);
-      pushFilaTV(msgExibicao, valor, local, preferencial);
-      campo.value = "";
-      campo.focus();
-    }
-
-    function chamarSenhaRecepcao() {
-      const tipo = document.getElementById("tipoSenha").value;
-      const num = document.getElementById("numeroSenha").value.trim();
-      const rec = document.getElementById("recepcaoDestino").value;
-      const preferencial = tipo.toUpperCase().includes("PREF.");
-
-      if (!num) {
-        alert("Informe o número da senha.");
-        document.getElementById("numeroSenha").focus();
-        return;
-      }
-
-      const textoCompleto = `${tipo} ${num}`;
-      pushFilaTV(textoCompleto, textoCompleto, rec, preferencial);
-      document.getElementById("numeroSenha").value = "";
-      document.getElementById("numeroSenha").focus();
-    }
-
-    function repetirUltima() {
-      if (!ultimaChamada) {
-        alert("Nenhuma chamada realizada nesta sessão ainda.");
-        return;
-      }
-      pushFilaTV(
-        ultimaChamada.msg,
-        ultimaChamada.voz || ultimaChamada.msg,
-        ultimaChamada.local,
-        ultimaChamada.preferencial
-      );
-    }
-
-    function chamarNovamente(idx) {
-      const item = historicoLocal[idx];
-      if (!item) return;
-      pushFilaTV(item.msg, item.voz || item.msg, item.local, item.preferencial);
-    }
-
-    function renderHistorico() {
-      const ul = document.getElementById("listaHistoricoPainel");
-      ul.innerHTML = "";
-      historicoLocal.forEach((item, idx) => {
-        const li = document.createElement("li");
-        li.innerHTML = `<span><strong>${item.msg}</strong> • ${item.local}</span><button type="button" class="btn-mini" onclick="chamarNovamente(${idx})">Chamar de novo</button>`;
-        ul.appendChild(li);
-      });
-    }
-
-    renderizarSetores();
-  </script>
+    </script>
 </body>
 </html>

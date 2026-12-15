@@ -1,376 +1,236 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="UTF-8" />
-  <title>TV - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=plG04YXNm3ZdWQBLFi7YoIWfYGJZIseBQn8UcscSvTunHvdopFDuVUEq90AU9iuvTBH_VUnzMyGUohMZwzjTZUl7Y3OI0lVuRejiL_E9ahttUYUgjB0dH-Jm5WSegO_P66uI1kw43xKJVl5ZhdXrJkw4kJGqT1FXInFRmq7ei9AQTTLP6Rs_39nQwKURW30Te8YJk0l_VTn907Nxu9Oah7g7Q-Gvw9y80uIaZBZuH3oOb4U8iW6jq7W4DmKtNRQnVLJF3pxYQ2wbpP13-MCokUPmqb3ItKncmLlZypxeG6wSahmWdIiYpeyY7qUIR1tw4K0Iuo3ZwsLiCzKAq7le1g" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
-  <style>
-    body {
-      background: #002b5c;
-      color: white;
-      font-family: Arial, Helvetica, sans-serif;
-      text-align: center;
-      height: 100vh;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .topo {
-      background: #001a38;
-      padding: 15px 30px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 5px solid #ffcc00;
-    }
-    .unidade-nome {
-      font-size: 1.5rem;
-      font-weight: bold;
-      text-align: left;
-    }
-    .relogio {
-      font-size: 2.5rem;
-      color: #ffcc00;
-    }
-    .conteudo-principal {
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-    }
-    #area-chamada {
-      display: none;
-    }
-    .badge-pref {
-      display: none;
-      background: #dc2626;
-      color: #ffffff;
-      font-size: 1.6rem;
-      font-weight: bold;
-      padding: 6px 26px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-      letter-spacing: 1px;
-    }
-    .paciente {
-      font-size: 6.5rem;
-      font-weight: bold;
-      color: #ffcc00;
-      text-transform: uppercase;
-      padding: 0 20px;
-      line-height: 1.1;
-      text-shadow: 4px 4px 10px rgba(0,0,0,0.5);
-    }
-    .sala {
-      font-size: 4.2rem;
-      background: white;
-      color: #002b5c;
-      padding: 10px 60px;
-      border-radius: 20px;
-      display: inline-block;
-      margin-top: 25px;
-      font-weight: bold;
-      border: 4px solid #ffcc00;
-    }
-    #painel-informativo {
-      display: block;
-      padding: 20px;
-    }
-    .card-info {
-      background: white;
-      color: #333;
-      border-radius: 25px;
-      padding: 45px;
-      max-width: 85%;
-      margin: 0 auto;
-      border-left: 25px solid #007bff;
-      transition: all 0.5s;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    }
-    #titulo-info {
-      font-size: 2rem;
-      color: #666;
-      margin: 0;
-      text-transform: uppercase;
-    }
-    #texto-info {
-      font-size: 3.6rem;
-      margin: 25px 0;
-      font-weight: bold;
-      line-height: 1.2;
-    }
-    .barra-progresso {
-      height: 10px;
-      background: #eee;
-      border-radius: 5px;
-      margin-top: 20px;
-      overflow: hidden;
-    }
-    #progresso-fill {
-      height: 100%;
-      width: 0%;
-      background: #007bff;
-    }
-    @keyframes flash {
-      0% { background-color: #002b5c; }
-      50% { background-color: #ffcc00; }
-      100% { background-color: #002b5c; }
-    }
-    .piscar-alerta {
-      animation: flash 0.8s ease-in-out 5;
-    }
-    .historico-tv {
-      background: rgba(0,0,0,0.3);
-      padding: 15px;
-      display: flex;
-      justify-content: center;
-      gap: 40px;
-      min-height: 44px;
-    }
-    .hist-item-tv {
-      border-left: 4px solid #ffcc00;
-      padding-left: 15px;
-      text-align: left;
-    }
-    .marquee {
-      background: #ffcc00;
-      color: #002b5c;
-      padding: 10px 0;
-      font-size: 1.5rem;
-      font-weight: bold;
-    }
-    .credito-tv {
-      background: #001226;
-      color: #94a3b8;
-      font-size: 0.8rem;
-      padding: 4px 12px;
-    }
-    #aviso-inicial {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.9);
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <title>TV - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
+    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=yRoEvwwACaZ-qxyI9k1LNcF4Er-gCNsfMoykFRDqJqwxirmu4yCmolBnetq3-S4dsEnwxjRSIMzgWIiTQLImvsAr8PV1HpiK7ECgZwkvWj65SgSh11uPp4zxjuV1aCpllQlOvmijcy9YsD3jFnYsGLb4TETK1rtsiiss_oIGdWdDSCQOPe42bzxEa9TuQX2_CjeXwUxENyx6SeOWR5j5VwzKPT6_9t1u-EItzyAPolyTiTlnmA3lXXvIL9k0B9GqjVYE1adXfMFyrSBay0fzx5RWBHUKEyul4-6Dplom7zWKTgnWen3GDimR5MuSGmILnGZsZBnfiZpGegnEnsY-Amuuia0eVWDQubmtOpOXbL4" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <style>
+        body { background: #002b5c; color: white; font-family: sans-serif; text-align: center; height: 100vh; margin: 0; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+        .topo { background: #001a38; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 5px solid #ffcc00; }
+        .unidade-nome { text-align: left; }
+        .unidade-nome h1 { font-size: 1.8rem; margin: 0; color: white; letter-spacing: 1px; font-weight: 900; }
+        .unidade-nome p { font-size: 1.1rem; margin: 2px 0 0 0; color: #ffcc00; font-weight: bold; }
+        .area-relogio { text-align: right; line-height: 1.1; }
+        .relogio { font-size: 3.5rem; color: #ffcc00; font-weight: bold; font-family: 'Courier New', monospace; }
+        .data-extenso { font-size: 1.1rem; color: #ccc; text-transform: capitalize; margin-top: 5px; }
+        .conteudo-principal { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; position: relative; }
+        #area-chamada { display: none; }
+        .paciente { font-size: 8rem; font-weight: bold; color: #ffcc00; text-transform: uppercase; padding: 0 20px; text-shadow: 4px 4px 10px rgba(0,0,0,0.5); }
+        .sala { font-size: 5rem; background: white; color: #002b5c; padding: 10px 60px; border-radius: 20px; display: inline-block; margin-top: 25px; font-weight: bold; border: 4px solid #ffcc00; }
+        #painel-informativo { display: block; padding: 20px; }
+        .card-info { background: white; color: #333; border-radius: 25px; padding: 45px; max-width: 85%; margin: 0 auto; border-left: 25px solid #007bff; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        #texto-info { font-size: 4rem; margin: 25px 0; font-weight: bold; line-height: 1.2; }
+        .barra-progresso { height: 10px; background: #eee; border-radius: 5px; margin-top: 20px; overflow: hidden; }
+        #progresso-fill { height: 100%; width: 0%; background: #007bff; }
+        @keyframes flash { 0% { background-color: #002b5c; } 50% { background-color: #ffcc00; } 100% { background-color: #002b5c; } }
+        .piscar-alerta { animation: flash 0.8s ease-in-out 5; }
+        .historico-tv { background: rgba(0,0,0,0.3); padding: 15px; display: flex; justify-content: center; gap: 40px; border-top: 2px solid rgba(255,255,255,0.1); }
+        .hist-item-tv { border-left: 4px solid #ffcc00; padding-left: 15px; text-align: left; }
+        .assinatura-tv { position: absolute; bottom: 8px; right: 15px; font-size: 0.65rem; color: rgba(255,255,255,0.2); text-align: right; line-height: 1.2; }
+    </style>
 </head>
 <body id="corpo-tv">
-  <div id="aviso-inicial" onclick="this.style.display='none'">
-    <h1 style="color: #ffcc00;">SISTEMA PRONTO</h1>
-    <p>Clique em qualquer lugar para ativar o som e a voz.</p>
-  </div>
-
-  <div class="topo">
-    <div class="unidade-nome">USF JARDIM BOTAFOGO - DR. ELIZABETH WANDERLE TOBARU<br><span style="font-size: 1.05rem; opacity: 0.8;">Sistema de Atendimento • SUS</span></div>
-    <div id="relogio" class="relogio">00:00:00</div>
-  </div>
-
-  <div class="conteudo-principal">
-    <div id="area-chamada">
-      <div id="badgePref" class="badge-pref">ATENDIMENTO PREFERENCIAL</div>
-      <div id="txtPaciente" class="paciente">--</div>
-      <div id="txtSala" class="sala">AGUARDE</div>
+    <div class="assinatura-tv">
+        Desenvolvido por <b>Lucas Freitas Gomes</b> &copy; 2026<br>USF Jardim Botafogo
     </div>
 
-    <div id="painel-informativo">
-      <div class="card-info" id="card-cor">
-        <h1 id="titulo-info">INFORMATIVO</h1>
-        <div id="texto-info">Carregando avisos...</div>
-        <div class="barra-progresso">
-          <div id="progresso-fill"></div>
+    <div id="aviso-inicial" onclick="this.style.display='none'" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:999; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer;">
+        <h1 style="color:#ffcc00; font-size: 3rem;">TELA DA TV</h1>
+        <p style="color:white; font-size: 1.5rem;">CLIQUE PARA ATIVAR O SOM</p>
+    </div>
+
+    <div class="topo">
+        <div class="unidade-nome">
+            <h1>USF JARDIM BOTAFOGO</h1>
+            <p>Dr. Elizabeth Wanderle Tobaru</p>
         </div>
-      </div>
+        <div class="area-relogio">
+            <div id="relogio" class="relogio">00:00:00</div>
+            <div id="data-extenso" class="data-extenso">--/--/----</div>
+        </div>
     </div>
-  </div>
 
-  <div id="painel-historico" class="historico-tv"></div>
-  <div class="marquee"><marquee id="textoMarquee">Bem-vindo à USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru • Respeite o fluxo de atendimento • Mantenha a atenção para não perder sua chamada.</marquee></div>
-  <div class="credito-tv">Desenvolvido por Lucas Freitas Gomes © 2026 USF Jardim Botafogo</div>
+    <div class="conteudo-principal">
+        <div id="area-chamada">
+            <div id="txtPaciente" class="paciente">--</div>
+            <div id="txtSala" class="sala">AGUARDE</div>
+        </div>
+        <div id="painel-informativo">
+            <div class="card-info" id="card-cor">
+                <h2 style="color:#999; margin:0; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px;">INFORMATIVO</h2>
+                <div id="texto-info">Bem-vindo à Unidade</div>
+                <div class="barra-progresso"><div id="progresso-fill"></div></div>
+            </div>
+        </div>
+    </div>
 
-  <script>
-    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-    const firebaseConfig = {
-      apiKey: "AIzaSyBDQp8Q89Wx4p32EoFk-cVAeBwFZrXbgDg",
-      authDomain: "usf-jardim-botafogo.firebaseapp.com",
-      projectId: "usf-jardim-botafogo",
-      storageBucket: "usf-jardim-botafogo.firebasestorage.app",
-      messagingSenderId: "954783963372",
-      appId: "1:954783963372:web:090d7f02e3a1b2f84cedc9",
-      measurementId: "G-MF8CTL43FD"
-    };
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
-    const database = firebase.database();
-    const somCampainha = new Audio("https://assets.mixkit.co/active_storage/sfx/2861/2861-preview.mp3");
+    <div id="painel-historico" class="historico-tv"></div>
 
-    let filaDeEspera = [];
-    let processandoChamada = false;
-    let listaAvisos = [];
-    let indiceAviso = 0;
-    let intervaloCarrossel;
-    let histTv = [];
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBDQp8Q89Wx4p32EoFk-cVAeBwFZrXbgDg",
+            authDomain: "usf-jardim-botafogo.firebaseapp.com",
+            projectId: "usf-jardim-botafogo",
+            storageBucket: "usf-jardim-botafogo.firebasestorage.app",
+            messagingSenderId: "954783963372",
+            appId: "1:954783963372:web:090d7f02e3a1b2f84cedc9",
+            measurementId: "G-MF8CTL43FD"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+        const somCampainha = new Audio('https://assets.mixkit.co/active_storage/sfx/2861/2861-preview.mp3');
 
-    database.ref("fila_chamadas").on("child_added", (snap) => {
-      const chamada = snap.val();
-      filaDeEspera.push(chamada);
-      database.ref("fila_chamadas/" + snap.key).remove();
-      if (!processandoChamada) iniciarProcessamentoFila();
-    });
+        let filaDeEspera = [], processandoChamada = false, listaAvisos = [], indiceAviso = 0, intervaloCarrossel, histTv = [];
 
-    database.ref("config_unidade/letreiro").on("value", (snap) => {
-      const texto = snap.val();
-      if (texto && texto.trim()) {
-        document.getElementById("textoMarquee").innerText = texto;
-      }
-    });
+        database.ref('fila_chamadas').on('child_added', (snap) => {
+            filaDeEspera.push(snap.val()); database.ref('fila_chamadas/' + snap.key).remove();
+            if (!processandoChamada) iniciarFila();
+        });
 
-    database.ref("config_unidade/limpar_historico").on("value", (snap) => {
-      if (snap.val()) {
-        histTv = [];
-        document.getElementById("painel-historico").innerHTML = "";
-        database.ref("config_unidade/limpar_historico").remove();
-      }
-    });
+        database.ref('avisos_unidade').on('value', snap => {
+            listaAvisos = []; snap.forEach(child => { listaAvisos.push(child.val()); });
+            if (!processandoChamada) iniciarCarrossel();
+        });
 
-    async function iniciarProcessamentoFila() {
-      if (filaDeEspera.length === 0) {
-        processandoChamada = false;
-        voltarParaCarrossel();
-        return;
-      }
+        function abreviarNome(nomeCompleto) {
+            let partes = nomeCompleto.trim().split(/\s+/);
+            if (partes.length <= 1) return nomeCompleto;
+            if (partes[0].toUpperCase().includes("SENHA")) return nomeCompleto;
 
-      processandoChamada = true;
-      pararCarrossel();
+            let primeiroNome = partes[0];
+            let sobrenomesAbreviados = partes.slice(1).map(sobrenome => {
+                if (/^(de|da|do|dos|das|e)$/i.test(sobrenome)) {
+                    return sobrenome.toLowerCase();
+                }
+                return sobrenome.charAt(0).toUpperCase() + ".";
+            }).join(" ");
 
-      const atual = filaDeEspera.shift();
-      document.getElementById("area-chamada").style.display = "block";
-      document.getElementById("painel-informativo").style.display = "none";
-      document.getElementById("txtPaciente").innerText = atual.msg;
-      document.getElementById("txtSala").innerText = atual.local;
-
-      const isPref = atual.preferencial || (atual.msg && atual.msg.toUpperCase().startsWith("PREF."));
-      document.getElementById("badgePref").style.display = isPref ? "inline-block" : "none";
-
-      document.body.classList.remove("piscar-alerta");
-      void document.body.offsetWidth;
-      document.body.classList.add("piscar-alerta");
-
-      somCampainha.play().catch(() => {});
-      atualizarHistoricoTV(atual.msg, atual.local);
-      await falarTexto(atual.voz || atual.msg, atual.local);
-      setTimeout(iniciarProcessamentoFila, 4000);
-    }
-
-    function falarTexto(nome, local) {
-      return new Promise((resolve) => {
-        try {
-          let localLower = local.toLowerCase();
-          let prep = (
-            localLower.includes("recepção") ||
-            localLower.includes("sala") ||
-            localLower.includes("triagem") ||
-            localLower.includes("mesa") ||
-            localLower.includes("farmácia") ||
-            localLower.includes("odontologia") ||
-            localLower.includes("acolhimento")
-          ) ? "à" : "ao";
-          let nomeParaVoz = nome.replace(/^PREF\.\s*/i, "Preferencial ");
-          let texto;
-          if (nome.toUpperCase().includes("SENHA")) {
-            texto = `Atenção. ${nomeParaVoz}. Comparecer ${prep} ${local}`;
-          } else {
-            texto = `Atenção. Paciente ${nomeParaVoz}. Dirija-se ${prep} ${local}`;
-          }
-          window.speechSynthesis.cancel();
-          const fala = new SpeechSynthesisUtterance(texto);
-          fala.lang = "pt-BR";
-          fala.rate = 0.92;
-          fala.onend = () => resolve();
-          fala.onerror = () => resolve();
-          window.speechSynthesis.speak(fala);
-          setTimeout(() => resolve(), 10000);
-        } catch (e) {
-          resolve();
+            return `${primeiroNome} ${sobrenomesAbreviados}`;
         }
-      });
-    }
 
-    database.ref("avisos_unidade").on("value", (snap) => {
-      listaAvisos = [];
-      snap.forEach((child) => {
-        const val = child.val();
-        if (val && val.ativo !== false) {
-          listaAvisos.push(val);
+        async function iniciarFila() {
+            if (filaDeEspera.length === 0) {
+                processandoChamada = false; document.getElementById('area-chamada').style.display = 'none';
+                document.getElementById('painel-informativo').style.display = 'block'; iniciarCarrossel(); return;
+            }
+            processandoChamada = true; clearInterval(intervaloCarrossel);
+
+            const atual = filaDeEspera.shift();
+
+            if (atual.local === "SILENCIO") {
+                document.getElementById('area-chamada').style.display = 'block';
+                document.getElementById('painel-informativo').style.display = 'none';
+
+                let txtPacienteElem = document.getElementById('txtPaciente');
+                txtPacienteElem.style.fontSize = "5rem";
+                txtPacienteElem.innerText = "AVISO IMPORTANTE";
+                document.getElementById('txtSala').innerText = "POR FAVOR, MANTENHAM O SILÊNCIO";
+
+                document.body.classList.remove('piscar-alerta');
+                void document.body.offsetWidth;
+                document.body.classList.add('piscar-alerta');
+
+                somCampainha.play().catch(e => {});
+
+                await falarTexto("SILENCIO_CMD", "SILENCIO_CMD");
+
+                txtPacienteElem.style.fontSize = "8rem";
+                setTimeout(iniciarFila, 4000);
+                return;
+            }
+
+            let msgOriginal = atual.msg.replace("COLABORADOR: ", "");
+            let msgAbreviada = abreviarNome(msgOriginal);
+
+            document.getElementById('area-chamada').style.display = 'block';
+            document.getElementById('painel-informativo').style.display = 'none';
+            document.getElementById('txtPaciente').innerText = msgAbreviada;
+            document.getElementById('txtSala').innerText = atual.local;
+
+            document.body.classList.remove('piscar-alerta');
+            void document.body.offsetWidth;
+            document.body.classList.add('piscar-alerta');
+
+            somCampainha.play().catch(e => {});
+
+            atualizarHistTV(msgAbreviada, atual.local);
+
+            await falarTexto(atual.msg, atual.local);
+            setTimeout(iniciarFila, 4000);
         }
-      });
-      indiceAviso = 0;
-      if (!processandoChamada) iniciarCarrossel();
-    });
 
-    function iniciarCarrossel() {
-      pararCarrossel();
-      if (listaAvisos.length === 0) {
-        document.getElementById("titulo-info").innerText = "INFORMATIVO";
-        document.getElementById("texto-info").innerText = "USF JARDIM BOTAFOGO - DR. ELIZABETH WANDERLE TOBARU";
-        return;
-      }
-      rodarFrase();
-      intervaloCarrossel = setInterval(rodarFrase, 12000);
-    }
+        function falarTexto(nome, local) {
+            return new Promise((resolve) => {
+                window.speechSynthesis.cancel();
 
-    function rodarFrase() {
-      if (processandoChamada || listaAvisos.length === 0) return;
-      const aviso = listaAvisos[indiceAviso % listaAvisos.length];
-      if (!aviso) return;
-      const card = document.getElementById("card-cor");
-      const titulo = document.getElementById("titulo-info");
-      const txt = document.getElementById("texto-info");
-      const fill = document.getElementById("progresso-fill");
-      fill.style.transition = "none";
-      fill.style.width = "0%";
-      fill.style.backgroundColor = aviso.cor || "#007bff";
-      card.style.borderLeftColor = aviso.cor || "#007bff";
-      titulo.innerText = aviso.titulo || "INFORMATIVO";
-      txt.innerText = aviso.msg;
-      setTimeout(() => {
-        fill.style.transition = "width 11.5s linear";
-        fill.style.width = "100%";
-      }, 100);
-      indiceAviso = (indiceAviso + 1) % listaAvisos.length;
-    }
+                let textoFinal = "";
 
-    function pararCarrossel() { clearInterval(intervaloCarrossel); }
+                if (local === "SILENCIO_CMD") {
+                    textoFinal = "Atenção a todos. Solicitamos educadamente que mantenham o volume das conversas e dos aparelhos celulares reduzidos, para podermos garantir a qualidade do seu atendimento. Agradecemos a compreensão.";
+                } else {
+                    let loc = local.toLowerCase();
+                    let prep = "ao";
+                    if (loc.includes("recepção") || loc.includes("triagem") || loc.includes("vacina") || loc.includes("coleta") || loc.includes("sala") || loc.includes("mesa") || loc.includes("gerência") || loc.includes("odontologia") || loc.includes("acolhimento")) {
+                        prep = "à";
+                    }
+                    let nomeUpper = nome.toUpperCase();
+                    let textoParaFalar = nome;
 
-    function voltarParaCarrossel() {
-      document.getElementById("area-chamada").style.display = "none";
-      document.getElementById("painel-informativo").style.display = "block";
-      iniciarCarrossel();
-    }
+                    textoParaFalar = textoParaFalar.replace(/PREF\./gi, "PREFERENCIAL");
 
-    function atualizarHistoricoTV(msg, local) {
-      histTv.unshift({ msg, local });
-      if (histTv.length > 4) histTv.pop();
-      const painel = document.getElementById("painel-historico");
-      painel.innerHTML = "";
-      histTv.forEach((h) => {
-        painel.innerHTML += `<div class="hist-item-tv"><b>${h.msg}</b><br><span>${h.local}</span></div>`;
-      });
-    }
+                    if (nomeUpper.includes("SENHA")) {
+                        textoFinal = `Atenção. ${textoParaFalar}. Dirija-se ${prep} ${local}`;
+                    } else if (nomeUpper.includes("COLABORADOR:")) {
+                        let nomeLimpo = textoParaFalar.replace(/COLABORADOR: /gi, "");
+                        textoFinal = `Atenção. Colaborador ${nomeLimpo}. Dirija-se ${prep} ${local}`;
+                    } else {
+                        textoFinal = `Atenção. Paciente ${textoParaFalar}. Dirija-se ${prep} ${local}`;
+                    }
+                }
 
-    setInterval(() => {
-      document.getElementById("relogio").innerText = new Date().toLocaleTimeString("pt-BR");
-    }, 1000);
-  </script>
+                const fala = new SpeechSynthesisUtterance(textoFinal);
+                fala.lang = 'pt-BR';
+                fala.rate = 0.9;
+                fala.onend = () => resolve();
+                fala.onerror = () => resolve();
+
+                window.speechSynthesis.speak(fala);
+                setTimeout(resolve, local === "SILENCIO_CMD" ? 12000 : 8000);
+            });
+        }
+
+        function iniciarCarrossel() {
+            clearInterval(intervaloCarrossel);
+            if (listaAvisos.length === 0) { document.getElementById('texto-info').innerText = "USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru"; return; }
+            rodarFrase(); intervaloCarrossel = setInterval(rodarFrase, 12000);
+        }
+
+        function rodarFrase() {
+            if (processandoChamada) return;
+            const aviso = listaAvisos[indiceAviso];
+            const card = document.getElementById('card-cor');
+            const txt = document.getElementById('texto-info');
+            const fill = document.getElementById('progresso-fill');
+            fill.style.transition = 'none'; fill.style.width = '0%';
+            fill.style.backgroundColor = aviso.cor;
+            card.style.borderLeftColor = aviso.cor;
+            txt.innerText = aviso.msg;
+            setTimeout(() => { fill.style.transition = 'width 11.5s linear'; fill.style.width = '100%'; }, 100);
+            indiceAviso = (indiceAviso + 1) % listaAvisos.length;
+        }
+
+        function atualizarHistTV(msg, local) {
+            histTv.unshift({msg, local}); if(histTv.length > 4) histTv.pop();
+            const p = document.getElementById('painel-historico'); p.innerHTML = "";
+            histTv.forEach(h => { p.innerHTML += `<div class="hist-item-tv"><b>${h.msg}</b><br><small>${h.local}</small></div>`; });
+        }
+
+        setInterval(() => {
+            const agora = new Date();
+            document.getElementById('relogio').innerText = agora.toLocaleTimeString('pt-BR');
+            document.getElementById('data-extenso').innerText = agora.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        }, 1000);
+    </script>
 </body>
 </html>

@@ -1,142 +1,130 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistema de Filas - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=iN4s9dz90c2oZbhndZJVr8d_4i28UXwdNRqDMLkdQr1kO5tqA-PeSkmu-1ZaZ3E4NJS8QHuLdAJ7G8M0BfhkdaWSuxpjoRhjFyq00EZdPvgeHht9HexSqm6lSCl_bPxg8oxcez5x2blKMC_PHqXg8tf6sUlw2DaXzX0H7Qaf-mNU8MYZwYf9fNQ29mPGRBCdGpqVBC-Ng94MiYOg7oYzOnYJNa2QwNDV_W6uIglEWa3QbArXKiFHbTsI2_FvmwRakSO9Kl9osxRQNyaJ4VQbd3jTvfqL-u8nBDtav7QR48NXaDXV7HlT9kw8CzDoktd0H6XFTMJfXTDGguBEY-JHCTtbfTTfemxAv7od4E0gVzs" charset="UTF-8"></script><style>
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f0f4f8;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-    header {
-      background: #002b5c;
-      color: #ffffff;
-      padding: 24px 20px;
-      text-align: center;
-      border-bottom: 5px solid #ffcc00;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 1.7rem;
-    }
-    header p {
-      margin: 8px 0 0;
-      opacity: 0.9;
-      font-size: 1rem;
-    }
-    main {
-      flex: 1;
-      max-width: 960px;
-      width: 100%;
-      margin: 32px auto;
-      padding: 0 20px;
-      box-sizing: border-box;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-top: 5px solid #0056b3;
-    }
-    .card h2 {
-      margin: 0 0 10px;
-      font-size: 1.25rem;
-      color: #002b5c;
-    }
-    .card p {
-      margin: 0 0 20px;
-      font-size: 0.95rem;
-      color: #475569;
-      line-height: 1.45;
-    }
-    .btn {
-      display: inline-block;
-      text-align: center;
-      background: #0056b3;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 12px 16px;
-      border-radius: 8px;
-      font-weight: bold;
-      transition: background 0.2s;
-    }
-    .btn:hover {
-      background: #003d82;
-    }
-    .aviso-config {
-      margin-top: 28px;
-      background: #ecfdf5;
-      border-left: 5px solid #10b981;
-      padding: 16px 20px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      color: #065f46;
-    }
-    footer {
-      text-align: center;
-      padding: 16px;
-      font-size: 0.85rem;
-      color: #64748b;
-      background: #e2e8f0;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Chamadas - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
+    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=3lLR76sKanMmQ2NFYsnK1m-0Wog8-iWRzYoracUybqkmFLZdt_p2kh2UaP0zz50TRXLa20pAC4OlWjvsNwQc8RJb39lyjWiYlyR5nRRnUhUCajdgt_zQgymlui4MBzrjXskLUn-Nd9gxgplhaRvA4L4aEdY3S4Ch9nR6jc4qM7NtugPTkX5P5tMcsGt2dzfVNXvtdfpijOlF-_O1dcoMESOvagUQQ2Be4eMn-2dADxQ-bN6n53m5oHtjvFrqdPaUVxiTKRikTcyflFcXRPO2XONtI8azs0GxI_gduQvRVeRtPqz7MPjsOOLBgSWJAdkYOj6D9fgOAGjMRAguQn8N7snuxV7Q_fuaoKPrIBJMQgo" charset="UTF-8"></script><style>
+        :root {
+            --primary: #002b5c;
+            --secondary: #007bff;
+            --accent: #ffcc00;
+            --bg: #f4f7f9;
+            --danger: #d32f2f;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border-top: 10px solid var(--primary);
+        }
+
+        .logo-area h1 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 800;
+        }
+
+        .subtitulo-dr {
+            margin: 5px 0 35px 0;
+            color: var(--danger);
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-transform: none;
+        }
+
+        .menu-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .card-link {
+            text-decoration: none;
+            background: #fff;
+            padding: 25px;
+            border-radius: 18px;
+            border: 2px solid #eee;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card-link:hover {
+            border-color: var(--secondary);
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,123,255,0.15);
+        }
+
+        .card-link b {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .card-link span {
+            font-size: 0.95rem;
+            color: #777;
+        }
+
+        .footer-creditos {
+            margin-top: 45px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #999;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-creditos b {
+            color: #444;
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <h1>USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</h1>
-    <p>Central de Chamadas, Senhas e Avisos • Campo Grande - MS</p>
-  </header>
 
-  <main>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <h2>Painel de Chamada</h2>
-          <p>Setores separados (Médicos 01, 02, 03 e 05; Enfermagem Cons. 04, Vacina, Coleta, Curativo e Triagem; Odontologia; Acolhimento e Recepções 01, 02 e 03).</p>
+    <div class="container">
+        <div class="logo-area">
+            <h1>USF JARDIM BOTAFOGO</h1>
+            <p class="subtitulo-dr">Dr. Elizabeth Wanderle Tobaru</p>
         </div>
-        <a class="btn" href="painel.html">Abrir Painel</a>
-      </div>
 
-      <div class="card">
-        <div>
-          <h2>Tela da TV</h2>
-          <p>Exibição pública com alerta visual, síntese de voz (pt-BR), concordância por setor, proteção LGPD e carrossel de avisos.</p>
-        </div>
-        <a class="btn" href="tv.html">Abrir TV</a>
-      </div>
+        <div class="menu-grid">
+            <a href="chamador-unidades.html" class="card-link">
+                <b>🎫 PAINEL DE CONTROLE</b>
+                <span>Acesso para Equipe, Acolhimento e Recepção</span>
+            </a>
 
-      <div class="card">
-        <div>
-          <h2>Gerência e Avisos</h2>
-          <p>Cadastro, ativação/pausa de avisos da TV, configuração do letreiro rodapé e limpeza de histórico.</p>
+            <a href="tv-unidades.html" class="card-link">
+                <b>📺 MONITOR DA TV</b>
+                <span>Exibição de Chamadas e Avisos</span>
+            </a>
         </div>
-        <a class="btn" href="gerencia.html">Abrir Gerência</a>
-      </div>
     </div>
 
-    <div class="aviso-config">
-      <strong>Versão Atualizada (v3):</strong> Conectada ao Firebase <code>usf-jardim-botafogo</code> com setores organizados para não confundir, senhas no Acolhimento, Recepção 01/02/03 e gerência no padrão da unidade.
+    <div class="footer-creditos">
+        Desenvolvido por <b>Lucas Freitas Gomes</b> &copy; 2026<br>USF Jardim Botafogo - Unidade de Saúde da Família
     </div>
-  </main>
 
-  <footer>
-    Desenvolvido por Lucas Freitas Gomes © 2026 USF Jardim Botafogo
-  </footer>
 </body>
 </html>
