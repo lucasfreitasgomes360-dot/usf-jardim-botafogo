@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Chamador - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=3v4jAzMnIFyYft2cFDoVIAXtRHwqpOYSLJY6tF-YBRDwlZCjML5mvmIeMw-0wBZgXcRjWbAPZUFmKMI6-u_w11L0uv8mYXsla_FEUhWmn96p1ceJ4uE36ZoaMGiMJtT4kKFGkdOtmD6RR7rdSGszeonYUnKDydBKjXu3OVHGMaeNcsPtjiv72S99hV6YyjjB_eOFDBWTEa_MWwBOB-qbBMV_DofJ5u4WbN9DZtWtDX_-nN8IdjYt9ezL9HotbTC1H0WTA4700RvfWo-ewL-h2_sklA85BJ1D4UNbZtGFDX38anobwWrl9KdJr_uf7MqOU8WFmt9QrJ7l-8WRe5yTyzVRsuhFkEOoHLNIITHuw1Q" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=YaakYyRAABIw1S9SHyG4SoSsCppy-rF9HeK8Mx-pcoDE7w6Ud1Y78R7-cjc2z0cEJhdgIBVAK3PxeJzh9IhyjsZu3kdBn5OoX7x84pQ6I7BF_sr-HX6BFxpPHrac99rBSNP134RaYtPlv2UF_9AECetGtFIoD9IY3Z9cZnnqBtLYqaYJU51iP7tmNf9gunV0sbLEOJXMDGiXuryznfytz3fkc7UVUEdkBXkCttgD0iKHWvl5egHCoPSMvPQq7BjajfdgInAzpcaTTWagiBKFinA8uj46aQ8293SLGpi_XQuYCokbrKK9SOXo4Hb8SbuKXf9KxUKZyHhko18Hu8fMub3po7ZBf5xijotQ7rEfoZg" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
     <style>
         :root {
@@ -36,10 +36,6 @@
         .btn-danger { background: var(--danger); }
         .flex-row { display: flex; gap: 10px; }
         .flex-row .btn { width: 50%; }
-        .abas-recepcao { display: flex; gap: 8px; margin-bottom: 14px; background: #eef2f7; padding: 6px; border-radius: 10px; }
-        .aba-rec-btn { flex: 1; border: none; border-radius: 8px; padding: 10px 8px; font-weight: 800; font-size: 0.82rem; text-transform: uppercase; cursor: pointer; background: transparent; color: var(--primary); transition: all 0.2s; }
-        .aba-rec-btn.ativa { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(0, 51, 102, 0.25); }
-        .bloco-rec-nome { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #cbd5e1; }
         .status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #fff3cd; padding: 14px; border-radius: 12px; margin-bottom: 18px; border: 1px solid #ffeeba; text-align: center; }
         .status-item { font-size: 0.85rem; color: #856404; }
         .status-item b { font-size: 1.1rem; color: #000; }
@@ -357,24 +353,11 @@
             </div>
 
             <div id="interfaceRecepcao" style="display:none; margin-top: 15px;">
-                <div class="abas-recepcao" role="tablist">
-                    <button type="button" id="abaRecSenha" class="aba-rec-btn ativa" onclick="alternarModoRecepcao('senha')">🔢 Por Senha</button>
-                    <button type="button" id="abaRecNome" class="aba-rec-btn" onclick="alternarModoRecepcao('nome')">👤 Por Nome</button>
+                <div class="flex-row">
+                    <button class="btn btn-blue" onclick="gerarSenha('NORMAL', 'SENHA')">🟦 NORMAL</button>
+                    <button class="btn btn-orange" onclick="gerarSenha('PREFERENCIAL', 'SENHA PREF.')">🟧 PREF.</button>
                 </div>
-
-                <div id="blocoRecepcaoSenha">
-                    <div class="flex-row">
-                        <button class="btn btn-blue" onclick="gerarSenha('NORMAL', 'SENHA')">🟦 NORMAL</button>
-                        <button class="btn btn-orange" onclick="gerarSenha('PREFERENCIAL', 'SENHA PREF.')">🟧 PREF.</button>
-                    </div>
-                    <button class="btn btn-info" onclick="gerarSenha('ODONTO', 'SENHA ODONTO')">🦷 ODONTOLOGIA</button>
-                </div>
-
-                <div id="blocoRecepcaoNome" class="bloco-rec-nome" style="display:none;">
-                    <label for="nomePacienteRecepcao">Nome do Paciente na Recepção</label>
-                    <input type="text" id="nomePacienteRecepcao" placeholder="Digite o nome do paciente..." onkeypress="if(event.key==='Enter') enviarChamadaNome('nomePacienteRecepcao')">
-                    <button class="btn btn-green" onclick="enviarChamadaNome('nomePacienteRecepcao')">📣 CHAMAR PACIENTE NA TV</button>
-                </div>
+                <button class="btn btn-info" onclick="gerarSenha('ODONTO', 'SENHA ODONTO')">🦷 ODONTOLOGIA</button>
             </div>
 
             <div id="interfaceColeta" style="display:none; margin-top:15px;">
@@ -432,7 +415,7 @@
     </div>
 
     <div class="footer-creditos">
-        Desenvolvido por <b>Lucas Freitas Gomes</b> © 2026<br>USF Jardim Botafogo
+        Desenvolvido por <b>Lucas Freitas Gomes</b> &copy; 2026<br>USF Jardim Botafogo
     </div>
 
     <script>
@@ -452,7 +435,6 @@
         let historicosPorSala = {};
         let chatAberto = false;
         let mensagensNaoLidas = 0;
-        let modoRecepcao = 'senha';
 
         const config = {
             acolhimento: { salas: ["Acolhimento"], tipo: 'acolhimento' },
@@ -469,11 +451,11 @@
 
         function escaparHtml(str) {
             return String(str || "")
-                .replace(/&/g, "&")
-                .replace(/</g, "<")
-                .replace(/>/g, ">")
-                .replace(/"/g, """)
-                .replace(/'/g, "'");
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
         }
 
         database.ref('acolhimento').on('value', snap => {
@@ -495,27 +477,7 @@
             if(cat === 'gerencia') { lbl.innerText = "Nome do Colaborador"; inp.placeholder = "Digite o nome do colaborador..."; }
             else if(cat === 'auditorio') { lbl.innerText = "Nome / Grupo / Palestra"; inp.placeholder = "Digite o nome ou grupo..."; }
             else { lbl.innerText = "Nome do Paciente"; inp.placeholder = "Digite o nome..."; }
-            if (cat === 'recepcao') alternarModoRecepcao('senha');
             configurarTela();
-        }
-
-        function alternarModoRecepcao(modo) {
-            modoRecepcao = (modo === 'nome') ? 'nome' : 'senha';
-            const btnSenha = document.getElementById('abaRecSenha');
-            const btnNome = document.getElementById('abaRecNome');
-            const blocoSenha = document.getElementById('blocoRecepcaoSenha');
-            const blocoNome = document.getElementById('blocoRecepcaoNome');
-
-            if (btnSenha && btnNome && blocoSenha && blocoNome) {
-                btnSenha.classList.toggle('ativa', modoRecepcao === 'senha');
-                btnNome.classList.toggle('ativa', modoRecepcao === 'nome');
-                blocoSenha.style.display = (modoRecepcao === 'senha') ? 'block' : 'none';
-                blocoNome.style.display = (modoRecepcao === 'nome') ? 'block' : 'none';
-                if (modoRecepcao === 'nome') {
-                    const inp = document.getElementById('nomePacienteRecepcao');
-                    if (inp) inp.focus();
-                }
-            }
         }
 
         function configurarTela() {
@@ -553,15 +515,13 @@
             });
         }
 
-        function enviarChamadaNome(idInput) {
-            const input = document.getElementById(idInput || 'nomePaciente');
+        function enviarChamadaNome() {
+            const input = document.getElementById('nomePaciente');
             const cat = document.getElementById('categoria').value;
-            let texto = input ? input.value.trim() : "";
+            let texto = input.value.trim();
             if(texto !== "") {
                 if(cat === 'gerencia') { texto = "COLABORADOR: " + texto; }
-                enviarParaFirebase(texto);
-                if (input) input.value = "";
-                mostrarToast("Enviado!");
+                enviarParaFirebase(texto); input.value = ""; mostrarToast("Enviado!");
             }
         }
 
