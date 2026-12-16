@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Chamador - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=YaakYyRAABIw1S9SHyG4SoSsCppy-rF9HeK8Mx-pcoDE7w6Ud1Y78R7-cjc2z0cEJhdgIBVAK3PxeJzh9IhyjsZu3kdBn5OoX7x84pQ6I7BF_sr-HX6BFxpPHrac99rBSNP134RaYtPlv2UF_9AECetGtFIoD9IY3Z9cZnnqBtLYqaYJU51iP7tmNf9gunV0sbLEOJXMDGiXuryznfytz3fkc7UVUEdkBXkCttgD0iKHWvl5egHCoPSMvPQq7BjajfdgInAzpcaTTWagiBKFinA8uj46aQ8293SLGpi_XQuYCokbrKK9SOXo4Hb8SbuKXf9KxUKZyHhko18Hu8fMub3po7ZBf5xijotQ7rEfoZg" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=D6JCxal2mtsPE5gfCcYy9_WB5EgGVlTjK-gg0eVHjUIiqs3eDaIo-d8xJ2GrIUUeqN9Gau8OCnJep-nuJYAevOZieQTA5AFuYx5r5mXyj0V7tH5K0nvwlM5-5MOVDnTHRtV5T23gpyRduC_gj9drDoMozX6j2jhs7l2-YbiKJ7j6bpe9zoqY4sivVQpvNQ7AqYb8wIzhZtnmldaiDn67DD9K8sKoBqGoWj7V_3EtC8k__FJRK8KU5MZG7ZYfTP73TUBU8IurpQCu_TGfpeaPh71cMY3ZquNHwZy9zP0Y1VBGeETAlfCONRI1V0tn_ZM0" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=3v4jAzMnIFyYft2cFDoVIAXtRHwqpOYSLJY6tF-YBRDwlZCjML5mvmIeMw-0wBZgXcRjWbAPZUFmKMI6-u_w11L0uv8mYXsla_FEUhWmn96p1ceJ4uE36ZoaMGiMJtT4kKFGkdOtmD6RR7rdSGszeonYUnKDydBKjXu3OVHGMaeNcsPtjiv72S99hV6YyjjB_eOFDBWTEa_MWwBOB-qbBMV_DofJ5u4WbN9DZtWtDX_-nN8IdjYt9ezL9HotbTC1H0WTA4700RvfWo-ewL-h2_sklA85BJ1D4UNbZtGFDX38anobwWrl9KdJr_uf7MqOU8WFmt9QrJ7l-8WRe5yTyzVRsuhFkEOoHLNIITHuw1Q" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
     <style>
         :root {
@@ -36,6 +36,7 @@
         .btn-danger { background: var(--danger); }
         .flex-row { display: flex; gap: 10px; }
         .flex-row .btn { width: 50%; }
+        .bloco-rec-nome { margin-top: 14px; padding-top: 14px; border-top: 2px dashed #cbd5e1; }
         .status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #fff3cd; padding: 14px; border-radius: 12px; margin-bottom: 18px; border: 1px solid #ffeeba; text-align: center; }
         .status-item { font-size: 0.85rem; color: #856404; }
         .status-item b { font-size: 1.1rem; color: #000; }
@@ -358,6 +359,12 @@
                     <button class="btn btn-orange" onclick="gerarSenha('PREFERENCIAL', 'SENHA PREF.')">🟧 PREF.</button>
                 </div>
                 <button class="btn btn-info" onclick="gerarSenha('ODONTO', 'SENHA ODONTO')">🦷 ODONTOLOGIA</button>
+
+                <div class="bloco-rec-nome">
+                    <label for="nomePacienteRecepcao">Chamar Paciente por Nome</label>
+                    <input type="text" id="nomePacienteRecepcao" placeholder="Digite o nome do paciente..." onkeypress="if(event.key==='Enter') enviarChamadaNome('nomePacienteRecepcao')">
+                    <button class="btn btn-green" onclick="enviarChamadaNome('nomePacienteRecepcao')">📣 CHAMAR PACIENTE NA TV</button>
+                </div>
             </div>
 
             <div id="interfaceColeta" style="display:none; margin-top:15px;">
@@ -515,13 +522,15 @@
             });
         }
 
-        function enviarChamadaNome() {
-            const input = document.getElementById('nomePaciente');
+        function enviarChamadaNome(idInput) {
+            const input = document.getElementById(idInput || 'nomePaciente');
             const cat = document.getElementById('categoria').value;
-            let texto = input.value.trim();
+            let texto = input ? input.value.trim() : "";
             if(texto !== "") {
                 if(cat === 'gerencia') { texto = "COLABORADOR: " + texto; }
-                enviarParaFirebase(texto); input.value = ""; mostrarToast("Enviado!");
+                enviarParaFirebase(texto);
+                if (input) input.value = "";
+                mostrarToast("Enviado!");
             }
         }
 
