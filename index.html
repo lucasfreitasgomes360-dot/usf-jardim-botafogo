@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Chamadas - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=Tq_S8RZA6DRvhF1IPneRmvKWJ7rEybaKV0_ea9F1HVXR9dDBCunlAHAR63u8V6Z0m6OeSVOkSSBb-aGLcvTPtUvtAVs2xzhKzyJsIOEfafaTGn69auD2vT1jSDcUkmmSaUlaqsg8OCkfSX9Ox8fL5r4_hgr9aC30c4HIPzUxQTloZ84KqZVnCIqWOLqRs35rj3PzZOAPXm_WZqrgdn-BZrCwIwd_I0sCby-EltAfwA3rHWKuxR9unnexd4654qC7gh2WtMIYD4II_LnCEyJvHqGgFCHQdIffDyut1-x07wupKm8fOh3_UBc6tE6uxWPI2KRa2clYUbA4sbBScazWbOszQpEdtj4edo7pQwAAHXQ" charset="UTF-8"></script><style>
+    <style>
         :root {
             --primary: #002b5c;
             --secondary: #007bff;
@@ -23,6 +23,8 @@
             justify-content: center;
             min-height: 100vh;
             color: #333;
+            transition: background 0.5s ease;
+            overflow-x: hidden;
         }
 
         .container {
@@ -34,6 +36,17 @@
             max-width: 520px;
             width: 90%;
             border-top: 10px solid var(--primary);
+            position: relative;
+            z-index: 2;
+        }
+
+        .banner-sazonal {
+            display: none;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-bottom: 18px;
         }
 
         .logo-area h1 {
@@ -46,17 +59,14 @@
         }
 
         .subtitulo-dr {
-            margin: 5px 0 35px 0;
+            margin: 5px 0 30px 0;
             color: var(--danger);
             font-weight: bold;
             font-size: 1.1rem;
             text-transform: none;
         }
 
-        .menu-grid {
-            display: grid;
-            gap: 18px;
-        }
+        .menu-grid { display: grid; gap: 18px; }
 
         .card-link {
             text-decoration: none;
@@ -76,16 +86,8 @@
             box-shadow: 0 8px 20px rgba(0,123,255,0.15);
         }
 
-        .card-link b {
-            font-size: 1.2rem;
-            color: var(--primary);
-            margin-bottom: 5px;
-        }
-
-        .card-link span {
-            font-size: 0.92rem;
-            color: #777;
-        }
+        .card-link b { font-size: 1.2rem; color: var(--primary); margin-bottom: 5px; }
+        .card-link span { font-size: 0.92rem; color: #777; }
 
         .footer-creditos {
             margin-top: 40px;
@@ -94,16 +96,42 @@
             color: #999;
             line-height: 1.6;
             letter-spacing: 0.5px;
+            position: relative;
+            z-index: 2;
         }
 
-        .footer-creditos b {
-            color: #444;
+        .footer-creditos b { color: #444; }
+
+        /* TEMA NATALINO (01/12 a 30/12) */
+        body.tema-natal {
+            --primary: #991b1b;
+            --secondary: #15803d;
+            --danger: #15803d;
+            background: linear-gradient(135deg, #7f1d1d 0%, #14532d 100%);
         }
+        body.tema-natal .container { border: 3px solid #facc15; border-top: 10px solid #991b1b; }
+        body.tema-natal .banner-sazonal { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #f87171; }
+        body.tema-natal .footer-creditos, body.tema-natal .footer-creditos b { color: #fef08a; }
+
+        /* TEMA ANO NOVO (31/12 a 02/01) */
+        body.tema-anonovo {
+            --primary: #0f172a;
+            --secondary: #ca8a04;
+            --danger: #b45309;
+            background: linear-gradient(135deg, #020617 0%, #1e3a8a 100%);
+        }
+        body.tema-anonovo .container { border: 3px solid #eab308; border-top: 10px solid #eab308; }
+        body.tema-anonovo .banner-sazonal { display: block; background: #fefce8; color: #854d0e; border: 1px solid #fde047; }
+        body.tema-anonovo .footer-creditos, body.tema-anonovo .footer-creditos b { color: #fef08a; }
+
+        .snowflake { position: fixed; top: -15px; color: rgba(255,255,255,0.7); pointer-events: none; z-index: 1; animation: cair linear infinite; }
+        @keyframes cair { to { transform: translateY(105vh); } }
     </style>
 </head>
 <body>
 
     <div class="container">
+        <div id="bannerSazonal" class="banner-sazonal"></div>
         <div class="logo-area">
             <h1>USF JARDIM BOTAFOGO</h1>
             <p class="subtitulo-dr">Dr. Elizabeth Wanderle Tobaru</p>
@@ -128,8 +156,40 @@
     </div>
 
     <div class="footer-creditos">
-        Desenvolvido por <b>Lucas Freitas Gomes</b> &copy; 2026<br>USF Jardim Botafogo - Unidade de Saúde da Família
+        Desenvolvido por <b>Lucas Freitas Gomes</b> © 2026<br>USF Jardim Botafogo - Unidade de Saúde da Família
     </div>
 
+    <script>
+        (function aplicarTemaSazonal() {
+            const hoje = new Date();
+            const mes = hoje.getMonth() + 1;
+            const dia = hoje.getDate();
+            const ano = hoje.getFullYear();
+            const banner = document.getElementById('bannerSazonal');
+
+            document.body.classList.remove('tema-natal', 'tema-anonovo');
+
+            if ((mes === 12 && dia === 31) || (mes === 1 && dia <= 2)) {
+                const anoAlvo = (mes === 12) ? ano + 1 : ano;
+                document.body.classList.add('tema-anonovo');
+                banner.innerText = `✨ Feliz Ano Novo! Que ${anoAlvo} seja repleto de saúde e paz!`;
+            } else if (mes === 12) {
+                document.body.classList.add('tema-natal');
+                banner.innerText = (dia === 24 || dia === 25)
+                    ? '🎄 Feliz Natal a todos os pacientes e profissionais!'
+                    : '🎄 Boas Festas! Edição Especial de Natal';
+                for (let i = 0; i < 18; i++) {
+                    const f = document.createElement('div');
+                    f.className = 'snowflake';
+                    f.innerText = '❄';
+                    f.style.left = Math.random() * 100 + 'vw';
+                    f.style.fontSize = (Math.random() * 14 + 10) + 'px';
+                    f.style.animationDuration = (Math.random() * 6 + 5) + 's';
+                    f.style.animationDelay = Math.random() * 5 + 's';
+                    document.body.appendChild(f);
+                }
+            }
+        })();
+    </script>
 </body>
 </html>

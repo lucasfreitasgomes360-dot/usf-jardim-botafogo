@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Chamador - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=D6JCxal2mtsPE5gfCcYy9_WB5EgGVlTjK-gg0eVHjUIiqs3eDaIo-d8xJ2GrIUUeqN9Gau8OCnJep-nuJYAevOZieQTA5AFuYx5r5mXyj0V7tH5K0nvwlM5-5MOVDnTHRtV5T23gpyRduC_gj9drDoMozX6j2jhs7l2-YbiKJ7j6bpe9zoqY4sivVQpvNQ7AqYb8wIzhZtnmldaiDn67DD9K8sKoBqGoWj7V_3EtC8k__FJRK8KU5MZG7ZYfTP73TUBU8IurpQCu_TGfpeaPh71cMY3ZquNHwZy9zP0Y1VBGeETAlfCONRI1V0tn_ZM0" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=3v4jAzMnIFyYft2cFDoVIAXtRHwqpOYSLJY6tF-YBRDwlZCjML5mvmIeMw-0wBZgXcRjWbAPZUFmKMI6-u_w11L0uv8mYXsla_FEUhWmn96p1ceJ4uE36ZoaMGiMJtT4kKFGkdOtmD6RR7rdSGszeonYUnKDydBKjXu3OVHGMaeNcsPtjiv72S99hV6YyjjB_eOFDBWTEa_MWwBOB-qbBMV_DofJ5u4WbN9DZtWtDX_-nN8IdjYt9ezL9HotbTC1H0WTA4700RvfWo-ewL-h2_sklA85BJ1D4UNbZtGFDX38anobwWrl9KdJr_uf7MqOU8WFmt9QrJ7l-8WRe5yTyzVRsuhFkEOoHLNIITHuw1Q" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
     <style>
         :root {
@@ -15,7 +15,8 @@
             --danger: #d32f2f;
             --light: #f8f9fa;
         }
-        body { font-family: 'Segoe UI', sans-serif; background: #eef2f7; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; min-height: 100vh; position: relative; }
+        body { font-family: 'Segoe UI', sans-serif; background: #eef2f7; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; min-height: 100vh; position: relative; transition: background 0.5s; }
+        .banner-sazonal { display: none; width: 100%; max-width: 480px; padding: 10px 14px; border-radius: 12px; font-size: 0.9rem; font-weight: 800; text-align: center; margin-bottom: 14px; box-sizing: border-box; }
         .container { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 480px; border-top: 10px solid var(--primary); }
         .header-unidade { text-align: center; margin-bottom: 14px; }
         .header-unidade h2 { color: var(--primary); margin: 0; font-size: 1.6rem; text-transform: uppercase; font-weight: 800; }
@@ -40,45 +41,15 @@
         .status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #fff3cd; padding: 14px; border-radius: 12px; margin-bottom: 18px; border: 1px solid #ffeeba; text-align: center; }
         .status-item { font-size: 0.85rem; color: #856404; }
         .status-item b { font-size: 1.1rem; color: #000; }
-        .hist-container { margin-top: 22px; border-top: 2px dashed #ddd; padding-top: 18px; }
         .hist-item { background: #fff; border: 1px solid #eee; padding: 12px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
         .btn-rechamada { background: #f1f3f5; border: none; padding: 8px 12px; border-radius: 6px; font-weight: bold; color: var(--secondary); cursor: pointer; }
 
-        /* --- LISTAS SUSPENSAS (DETAILS/SUMMARY) --- */
-        .secao-suspensa {
-            background: #f8f9fa;
-            border: 1px solid #dee2e6;
-            border-radius: 12px;
-            margin-top: 14px;
-            overflow: hidden;
-        }
-        .secao-suspensa summary {
-            list-style: none;
-            cursor: pointer;
-            padding: 13px 16px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            color: var(--primary);
-            background: #eef2f7;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            user-select: none;
-        }
+        .secao-suspensa { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 12px; margin-top: 14px; overflow: hidden; }
+        .secao-suspensa summary { list-style: none; cursor: pointer; padding: 13px 16px; font-weight: 700; font-size: 0.9rem; color: var(--primary); background: #eef2f7; display: flex; justify-content: space-between; align-items: center; user-select: none; }
         .secao-suspensa summary::-webkit-details-marker { display: none; }
-        .secao-suspensa summary::after {
-            content: "▾";
-            font-size: 1rem;
-            color: var(--primary);
-            transition: transform 0.2s;
-        }
-        .secao-suspensa[open] summary::after {
-            transform: rotate(180deg);
-        }
-        .secao-suspensa-conteudo {
-            padding: 14px 16px;
-            background: #fff;
-        }
+        .secao-suspensa summary::after { content: "▾"; font-size: 1rem; color: var(--primary); transition: transform 0.2s; }
+        .secao-suspensa[open] summary::after { transform: rotate(180deg); }
+        .secao-suspensa-conteudo { padding: 14px 16px; background: #fff; }
 
         .aviso-item-gerencia { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #eee; background: #fafafa; border-radius: 8px; margin-top: 6px; }
         .aviso-acoes { display: flex; gap: 6px; flex-shrink: 0; }
@@ -87,170 +58,46 @@
         #toast.show { visibility: visible; opacity: 1; top: 50px; }
         .footer-creditos { margin-top: 30px; text-align: center; font-size: 0.75rem; color: #777; line-height: 1.4; border-top: 1px solid #ddd; padding-top: 15px; width: 100%; max-width: 480px; }
 
-        /* --- BOTÃO FLUTUANTE DE CHAT (OCULTO POR PADRÃO) --- */
-        #btnAbrirChat {
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 30px;
-            padding: 14px 22px;
-            font-size: 1rem;
-            font-weight: bold;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-            cursor: pointer;
-            z-index: 99;
-            display: none;
-            align-items: center;
-            gap: 10px;
-            transition: transform 0.2s;
-        }
+        #btnAbrirChat { position: fixed; bottom: 25px; right: 25px; background: var(--primary); color: white; border: none; border-radius: 30px; padding: 14px 22px; font-size: 1rem; font-weight: bold; box-shadow: 0 5px 20px rgba(0,0,0,0.3); cursor: pointer; z-index: 99; display: none; align-items: center; gap: 10px; transition: transform 0.2s; }
         #btnAbrirChat:hover { transform: scale(1.05); }
-        .badge-chat {
-            background: var(--danger);
-            color: white;
-            border-radius: 50%;
-            padding: 3px 8px;
-            font-size: 0.8rem;
-            display: none;
-        }
+        .badge-chat { background: var(--danger); color: white; border-radius: 50%; padding: 3px 8px; font-size: 0.8rem; display: none; }
 
-        /* --- PAINEL DO CHAT INTERNO --- */
-        #boxChat {
-            display: none;
-            position: fixed;
-            bottom: 85px;
-            right: 25px;
-            width: 360px;
-            height: 520px;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            z-index: 100;
-            flex-direction: column;
-            overflow: hidden;
-            border: 2px solid var(--primary);
-        }
-        .chat-header {
-            background: var(--primary);
-            color: white;
-            padding: 12px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: bold;
-        }
-        .chat-messages {
-            flex: 1;
-            padding: 15px;
-            overflow-y: auto;
-            background: #f0f2f5;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .msg-bubble {
-            background: white;
-            padding: 10px 14px;
-            border-radius: 12px;
-            max-width: 85%;
-            font-size: 0.9rem;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-            align-self: flex-start;
-        }
-        .msg-minha {
-            background: #dcf8c6;
-            align-self: flex-end;
-        }
-        .msg-alerta-box {
-            background: #ffdddd;
-            border: 2px solid var(--danger);
-            color: var(--danger);
-            font-weight: bold;
-            align-self: center;
-            width: 90%;
-            text-align: center;
-        }
-        .msg-remetente {
-            font-size: 0.75rem;
-            font-weight: bold;
-            color: var(--primary);
-            margin-bottom: 3px;
-        }
-        .msg-hora {
-            font-size: 0.65rem;
-            color: #888;
-            text-align: right;
-            margin-top: 4px;
-        }
-        .emoji-bar {
-            display: flex;
-            gap: 5px;
-            padding: 5px 10px;
-            background: #eee;
-            overflow-x: auto;
-        }
-        .emoji-btn {
-            background: none;
-            border: none;
-            font-size: 1.2rem;
-            cursor: pointer;
-            padding: 2px 5px;
-        }
-        .chat-footer {
-            padding: 10px;
-            background: white;
-            display: flex;
-            gap: 5px;
-            border-top: 1px solid #ddd;
-        }
-        .chat-footer input {
-            margin-bottom: 0;
-            padding: 8px 12px;
-            font-size: 0.9rem;
-        }
+        #boxChat { display: none; position: fixed; bottom: 85px; right: 25px; width: 360px; height: 520px; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 100; flex-direction: column; overflow: hidden; border: 2px solid var(--primary); }
+        .chat-header { background: var(--primary); color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+        .chat-messages { flex: 1; padding: 15px; overflow-y: auto; background: #f0f2f5; display: flex; flex-direction: column; gap: 10px; }
+        .msg-bubble { background: white; padding: 10px 14px; border-radius: 12px; max-width: 85%; font-size: 0.9rem; box-shadow: 0 2px 5px rgba(0,0,0,0.05); align-self: flex-start; }
+        .msg-minha { background: #dcf8c6; align-self: flex-end; }
+        .msg-alerta-box { background: #ffdddd; border: 2px solid var(--danger); color: var(--danger); font-weight: bold; align-self: center; width: 90%; text-align: center; }
+        .msg-remetente { font-size: 0.75rem; font-weight: bold; color: var(--primary); margin-bottom: 3px; }
+        .msg-hora { font-size: 0.65rem; color: #888; text-align: right; margin-top: 4px; }
+        .emoji-bar { display: flex; gap: 5px; padding: 5px 10px; background: #eee; overflow-x: auto; }
+        .emoji-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; padding: 2px 5px; }
+        .chat-footer { padding: 10px; background: white; display: flex; gap: 5px; border-top: 1px solid #ddd; }
+        .chat-footer input { margin-bottom: 0; padding: 8px 12px; font-size: 0.9rem; }
 
-        /* --- POPUP DE ALERTA DE EMERGÊNCIA (TELA TODA) --- */
-        #modalAlerta {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(211, 47, 47, 0.95);
-            z-index: 9999;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            box-sizing: border-box;
-            animation: piscarVermelho 0.6s infinite alternate;
-        }
-        @keyframes piscarVermelho {
-            from { background: rgba(211, 47, 47, 0.95); }
-            to { background: rgba(128, 0, 0, 0.98); }
-        }
-        .alerta-box-inner {
-            background: white;
-            color: #333;
-            padding: 30px;
-            border-radius: 25px;
-            max-width: 500px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-        }
+        #modalAlerta { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(211, 47, 47, 0.95); z-index: 9999; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; padding: 20px; box-sizing: border-box; animation: piscarVermelho 0.6s infinite alternate; }
+        @keyframes piscarVermelho { from { background: rgba(211, 47, 47, 0.95); } to { background: rgba(128, 0, 0, 0.98); } }
+        .alerta-box-inner { background: white; color: #333; padding: 30px; border-radius: 25px; max-width: 500px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
         .alerta-box-inner h1 { color: var(--danger); margin-top: 0; font-size: 2rem; }
+
+        /* TEMA NATALINO (01/12 a 30/12) */
+        body.tema-natal { --primary: #991b1b; --secondary: #15803d; background: linear-gradient(180deg, #7f1d1d 0%, #14532d 100%); }
+        body.tema-natal .container { border: 2px solid #facc15; border-top: 10px solid #991b1b; }
+        body.tema-natal .banner-sazonal { display: block; background: #fef2f2; color: #991b1b; border: 2px solid #facc15; }
+        body.tema-natal .footer-creditos { color: #fef08a; border-top-color: rgba(254,240,138,0.4); }
+
+        /* TEMA ANO NOVO (31/12 a 02/01) */
+        body.tema-anonovo { --primary: #0f172a; --secondary: #ca8a04; background: linear-gradient(180deg, #020617 0%, #1e3a8a 100%); }
+        body.tema-anonovo .container { border: 2px solid #eab308; border-top: 10px solid #eab308; }
+        body.tema-anonovo .banner-sazonal { display: block; background: #fefce8; color: #854d0e; border: 2px solid #eab308; }
+        body.tema-anonovo .footer-creditos { color: #fef08a; border-top-color: rgba(254,240,138,0.4); }
     </style>
 </head>
 <body>
 
     <div id="toast">Operação realizada!</div>
+    <div id="bannerSazonal" class="banner-sazonal"></div>
 
-    <!-- POPUP DE EMERGÊNCIA/ALERTA -->
     <div id="modalAlerta">
         <div class="alerta-box-inner">
             <h1>🚨 ALERTA DE SEGURANÇA!</h1>
@@ -260,12 +107,10 @@
         </div>
     </div>
 
-    <!-- BOTÃO FLUTUANTE DO CHAT -->
     <button id="btnAbrirChat" onclick="alternarChat()">
         💬 CHAT MÉDICO / ENFERMAGEM <span id="badgeUnread" class="badge-chat">0</span>
     </button>
 
-    <!-- CAIXA DO CHAT FLUTUANTE -->
     <div id="boxChat">
         <div class="chat-header">
             <span>💬 Chat Médico / Enfermagem</span>
@@ -274,9 +119,7 @@
                 <button style="background: transparent; color: white; border: none; font-size: 1.2rem; cursor: pointer;" onclick="alternarChat()">✖</button>
             </div>
         </div>
-
         <div id="chatMensagens" class="chat-messages"></div>
-
         <div class="emoji-bar">
             <button class="emoji-btn" onclick="inserirEmoji('👍')">👍</button>
             <button class="emoji-btn" onclick="inserirEmoji('🆗')">🆗</button>
@@ -288,7 +131,6 @@
             <button class="emoji-btn" onclick="inserirEmoji('🔒')">🔒</button>
             <button class="emoji-btn" onclick="inserirEmoji('😊')">😊</button>
         </div>
-
         <div class="chat-footer">
             <input type="text" id="inputChatMsg" placeholder="Digite uma mensagem..." onkeypress="checarEnter(event)">
             <button class="btn btn-blue" style="width: auto; padding: 8px 15px; margin-bottom: 0;" onclick="enviarMensagemChat()">Enviar</button>
@@ -387,7 +229,6 @@
                         <input type="color" id="corAviso" value="#007bff">
                         <input type="hidden" id="editAvisoKey">
                         <button id="btnSalvarAviso" class="btn btn-blue" onclick="salvarAvisoTV()">💾 SALVAR AVISO</button>
-
                         <button class="btn" style="background-color: #ffcc00; color: #002b5c; margin-top: 8px; margin-bottom: 0;" onclick="enviarAlertaSilencio()">🤫 SOLICITAR SILÊNCIO NO SAGUÃO</button>
                     </div>
                 </details>
@@ -422,10 +263,30 @@
     </div>
 
     <div class="footer-creditos">
-        Desenvolvido por <b>Lucas Freitas Gomes</b> &copy; 2026<br>USF Jardim Botafogo
+        Desenvolvido por <b>Lucas Freitas Gomes</b> © 2026<br>USF Jardim Botafogo
     </div>
 
     <script>
+        (function aplicarTemaSazonal() {
+            const hoje = new Date();
+            const mes = hoje.getMonth() + 1;
+            const dia = hoje.getDate();
+            const ano = hoje.getFullYear();
+            const banner = document.getElementById('bannerSazonal');
+
+            document.body.classList.remove('tema-natal', 'tema-anonovo');
+            if ((mes === 12 && dia === 31) || (mes === 1 && dia <= 2)) {
+                const anoAlvo = (mes === 12) ? ano + 1 : ano;
+                document.body.classList.add('tema-anonovo');
+                banner.innerText = `✨ Feliz Ano Novo! Que ${anoAlvo} traga muita saúde e paz a toda a equipe!`;
+            } else if (mes === 12) {
+                document.body.classList.add('tema-natal');
+                banner.innerText = (dia === 24 || dia === 25)
+                    ? '🎄 Feliz Natal! Obrigado pelo seu cuidado neste dia especial!'
+                    : '🎄 Dezembro Especial • Boas Festas a todos!';
+            }
+        })();
+
         const firebaseConfig = {
             apiKey: "AIzaSyBDQp8Q89Wx4p32EoFk-cVAeBwFZrXbgDg",
             authDomain: "usf-jardim-botafogo.firebaseapp.com",
@@ -435,13 +296,9 @@
             appId: "1:954783963372:web:090d7f02e3a1b2f84cedc9",
             measurementId: "G-MF8CTL43FD"
         };
-        if (!firebase.apps.length) {
-            firebase.initializeApp(firebaseConfig);
-        }
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         const database = firebase.database();
-        let historicosPorSala = {};
-        let chatAberto = false;
-        let mensagensNaoLidas = 0;
+        let historicosPorSala = {}, chatAberto = false, mensagensNaoLidas = 0;
 
         const config = {
             acolhimento: { salas: ["Acolhimento"], tipo: 'acolhimento' },
@@ -455,15 +312,7 @@
         };
 
         function mostrarToast(msg) { const t = document.getElementById("toast"); t.innerText = msg; t.className = "show"; setTimeout(() => { t.className = ""; }, 3000); }
-
-        function escaparHtml(str) {
-            return String(str || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#39;");
-        }
+        function escaparHtml(str) { return String(str || "").replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """).replace(/'/g, "'"); }
 
         database.ref('acolhimento').on('value', snap => {
             const d = snap.val() || {normal:0, pref:0, coleta:0, odonto:0};
@@ -490,18 +339,9 @@
         function configurarTela() {
             const cat = document.getElementById('categoria').value;
             const salaAtual = document.getElementById('minhaSala').value;
-
             const temAcessoChat = (cat === 'medico' || cat === 'enfermagem');
-            const btnChat = document.getElementById('btnAbrirChat');
-            const boxChat = document.getElementById('boxChat');
-
-            if (temAcessoChat) {
-                btnChat.style.display = 'flex';
-            } else {
-                btnChat.style.display = 'none';
-                boxChat.style.display = 'none';
-                chatAberto = false;
-            }
+            document.getElementById('btnAbrirChat').style.display = temAcessoChat ? 'flex' : 'none';
+            if (!temAcessoChat) { document.getElementById('boxChat').style.display = 'none'; chatAberto = false; }
 
             document.getElementById('interfaceAcolhimento').style.display = (cat === 'acolhimento') ? 'block' : 'none';
             document.getElementById('interfaceRecepcao').style.display = (cat === 'recepcao') ? 'block' : 'none';
@@ -527,7 +367,7 @@
             const cat = document.getElementById('categoria').value;
             let texto = input ? input.value.trim() : "";
             if(texto !== "") {
-                if(cat === 'gerencia') { texto = "COLABORADOR: " + texto; }
+                if(cat === 'gerencia') texto = "COLABORADOR: " + texto;
                 enviarParaFirebase(texto);
                 if (input) input.value = "";
                 mostrarToast("Enviado!");
@@ -535,11 +375,7 @@
         }
 
         function enviarAlertaSilencio() {
-            database.ref('fila_chamadas').push({
-                msg: "AVISO GERAL",
-                local: "SILENCIO",
-                hora: Date.now()
-            });
+            database.ref('fila_chamadas').push({ msg: "AVISO GERAL", local: "SILENCIO", hora: Date.now() });
             mostrarToast("Alerta de silêncio enviado!");
         }
 
@@ -559,37 +395,25 @@
             document.getElementById('nomeSalaHistorico').innerText = sala;
             if (historicosPorSala[sala]) {
                 historicosPorSala[sala].forEach(item => {
-                    const divItem = document.createElement('div');
-                    divItem.className = 'hist-item';
-
+                    const divItem = document.createElement('div'); divItem.className = 'hist-item';
                     const infoDiv = document.createElement('div');
-                    const b = document.createElement('b');
-                    b.textContent = item.texto;
-                    const small = document.createElement('small');
-                    small.textContent = ` (${item.hora})`;
-                    infoDiv.appendChild(b);
-                    infoDiv.appendChild(small);
-
-                    const btn = document.createElement('button');
-                    btn.className = 'btn-rechamada';
-                    btn.textContent = 'RECHAMAR';
+                    const b = document.createElement('b'); b.textContent = item.texto;
+                    const small = document.createElement('small'); small.textContent = ` (${item.hora})`;
+                    infoDiv.appendChild(b); infoDiv.appendChild(small);
+                    const btn = document.createElement('button'); btn.className = 'btn-rechamada'; btn.textContent = 'RECHAMAR';
                     btn.onclick = () => enviarParaFirebase(item.texto);
-
-                    divItem.appendChild(infoDiv);
-                    divItem.appendChild(btn);
-                    lista.appendChild(divItem);
+                    divItem.appendChild(infoDiv); divItem.appendChild(btn); lista.appendChild(divItem);
                 });
             }
         }
 
         function atualizarEntregues() {
-            const d = {
+            database.ref('acolhimento').set({
                 normal: parseInt(document.getElementById('inputNormal').value) || 0,
                 pref: parseInt(document.getElementById('inputPref').value) || 0,
                 coleta: parseInt(document.getElementById('inputColeta').value) || 0,
                 odonto: parseInt(document.getElementById('inputOdonto').value) || 0
-            };
-            database.ref('acolhimento').set(d).then(() => mostrarToast("Sincronizado!"));
+            }).then(() => mostrarToast("Sincronizado!"));
         }
 
         function salvarAvisoTV() {
@@ -616,44 +440,19 @@
                 let count = 0;
                 snap.forEach(child => {
                     count++;
-                    const data = child.val() || {};
-                    const corVal = data.cor || "#007bff";
-                    const msgVal = data.msg || "";
-                    const key = child.key;
-
-                    const row = document.createElement('div');
-                    row.className = 'aviso-item-gerencia';
-
+                    const data = child.val() || {}, corVal = data.cor || "#007bff", msgVal = data.msg || "", key = child.key;
+                    const row = document.createElement('div'); row.className = 'aviso-item-gerencia';
                     const left = document.createElement('div');
-                    const dot = document.createElement('span');
-                    dot.style.color = corVal;
-                    dot.textContent = "● ";
-                    const txt = document.createElement('span');
-                    txt.textContent = msgVal;
-                    left.appendChild(dot);
-                    left.appendChild(txt);
-
-                    const acoes = document.createElement('div');
-                    acoes.className = 'aviso-acoes';
-
-                    const btnEdit = document.createElement('button');
-                    btnEdit.textContent = "✏️";
-                    btnEdit.onclick = () => prepararEdicao(key, msgVal, corVal);
-
-                    const btnDel = document.createElement('button');
-                    btnDel.textContent = "❌";
-                    btnDel.onclick = () => excluirAviso(key);
-
-                    acoes.appendChild(btnEdit);
-                    acoes.appendChild(btnDel);
-
-                    row.appendChild(left);
-                    row.appendChild(acoes);
-                    container.appendChild(row);
+                    const dot = document.createElement('span'); dot.style.color = corVal; dot.textContent = "● ";
+                    const txt = document.createElement('span'); txt.textContent = msgVal;
+                    left.appendChild(dot); left.appendChild(txt);
+                    const acoes = document.createElement('div'); acoes.className = 'aviso-acoes';
+                    const btnEdit = document.createElement('button'); btnEdit.textContent = "✏️"; btnEdit.onclick = () => prepararEdicao(key, msgVal, corVal);
+                    const btnDel = document.createElement('button'); btnDel.textContent = "❌"; btnDel.onclick = () => excluirAviso(key);
+                    acoes.appendChild(btnEdit); acoes.appendChild(btnDel);
+                    row.appendChild(left); row.appendChild(acoes); container.appendChild(row);
                 });
-                if (count === 0) {
-                    container.innerHTML = "<small style='color:#777;'>Nenhum aviso ativo no momento.</small>";
-                }
+                if (count === 0) container.innerHTML = "<small style='color:#777;'>Nenhum aviso ativo no momento.</small>";
             });
         }
         function prepararEdicao(key, msg, cor) { document.getElementById('inputAvisoUnidade').value = msg; document.getElementById('corAviso').value = cor; document.getElementById('editAvisoKey').value = key; document.getElementById('btnSalvarAviso').innerText = "💾 SALVAR ALTERAÇÃO"; }
@@ -664,119 +463,56 @@
         function obterIdentificacaoSetor() {
             const cat = document.getElementById('categoria').value;
             const sala = document.getElementById('minhaSala').value;
-            if (sala) return sala;
-            if (cat) return cat.toUpperCase();
-            return "EQUIPE SAÚDE";
+            return sala || (cat ? cat.toUpperCase() : "EQUIPE SAÚDE");
         }
-
         function alternarChat() {
             const cat = document.getElementById('categoria').value;
             if (cat !== 'medico' && cat !== 'enfermagem') return;
-
-            const box = document.getElementById('boxChat');
             chatAberto = !chatAberto;
-            box.style.display = chatAberto ? 'flex' : 'none';
-            if (chatAberto) {
-                mensagensNaoLidas = 0;
-                atualizarBadgeChat();
-                const divMsgs = document.getElementById('chatMensagens');
-                divMsgs.scrollTop = divMsgs.scrollHeight;
-            }
+            document.getElementById('boxChat').style.display = chatAberto ? 'flex' : 'none';
+            if (chatAberto) { mensagensNaoLidas = 0; atualizarBadgeChat(); const d = document.getElementById('chatMensagens'); d.scrollTop = d.scrollHeight; }
         }
-
         function atualizarBadgeChat() {
-            const badge = document.getElementById('badgeUnread');
-            if (mensagensNaoLidas > 0 && !chatAberto) {
-                badge.innerText = mensagensNaoLidas;
-                badge.style.display = 'inline-block';
-            } else {
-                badge.style.display = 'none';
-            }
+            const b = document.getElementById('badgeUnread');
+            if (mensagensNaoLidas > 0 && !chatAberto) { b.innerText = mensagensNaoLidas; b.style.display = 'inline-block'; }
+            else { b.style.display = 'none'; }
         }
-
-        function inserirEmoji(emoji) {
-            const inp = document.getElementById('inputChatMsg');
-            inp.value += emoji;
-            inp.focus();
-        }
-
-        function checarEnter(e) {
-            if (e.key === 'Enter') enviarMensagemChat();
-        }
-
+        function inserirEmoji(e) { const inp = document.getElementById('inputChatMsg'); inp.value += e; inp.focus(); }
+        function checarEnter(e) { if (e.key === 'Enter') enviarMensagemChat(); }
         function enviarMensagemChat() {
             const cat = document.getElementById('categoria').value;
             if (cat !== 'medico' && cat !== 'enfermagem') return;
-
-            const input = document.getElementById('inputChatMsg');
-            const texto = input.value.trim();
+            const input = document.getElementById('inputChatMsg'), texto = input.value.trim();
             if (!texto) return;
-
-            const remetente = obterIdentificacaoSetor();
-            const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-
-            database.ref('chat_equipe').push({
-                remetente: remetente,
-                texto: texto,
-                hora: hora,
-                tipo: 'normal',
-                timestamp: Date.now()
-            });
-
+            database.ref('chat_equipe').push({ remetente: obterIdentificacaoSetor(), texto, hora: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), tipo: 'normal', timestamp: Date.now() });
             input.value = "";
         }
-
         function dispararAlertaSeguranca() {
             const cat = document.getElementById('categoria').value;
             if (cat !== 'medico' && cat !== 'enfermagem') return;
-
             const remetente = obterIdentificacaoSetor();
-            if (confirm(`🚨 Deseja DISPARAR ALERTA DE EMERGÊNCIA para a equipe médica/enfermagem a partir de: "${remetente}"?`)) {
-                const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-                database.ref('chat_equipe').push({
-                    remetente: remetente,
-                    texto: "🚨 SOLICITAÇÃO DE EMERGÊNCIA / ALERTA DE SEGURANÇA!",
-                    hora: hora,
-                    tipo: 'alerta',
-                    timestamp: Date.now()
-                });
+            if (confirm(`🚨 Deseja DISPARAR ALERTA DE EMERGÊNCIA a partir de: "${remetente}"?`)) {
+                database.ref('chat_equipe').push({ remetente, texto: "🚨 SOLICITAÇÃO DE EMERGÊNCIA / ALERTA DE SEGURANÇA!", hora: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), tipo: 'alerta', timestamp: Date.now() });
             }
         }
-
         function tocarSomSirene() {
             try {
                 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(800, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(400, audioCtx.currentTime + 0.5);
-                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.6);
+                const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(800, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(400, audioCtx.currentTime + 0.5);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime); osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.6);
             } catch(e){}
         }
-
-        function fecharAlertaEmergencia() {
-            document.getElementById('modalAlerta').style.display = 'none';
-        }
+        function fecharAlertaEmergencia() { document.getElementById('modalAlerta').style.display = 'none'; }
 
         database.ref('chat_equipe').limitToLast(40).on('child_added', snap => {
-            const msg = snap.val();
-            const divMsgs = document.getElementById('chatMensagens');
-            const meuSetor = obterIdentificacaoSetor();
-            const cat = document.getElementById('categoria').value;
-            const eAutorizado = (cat === 'medico' || cat === 'enfermagem');
-
-            const eMinha = (msg.remetente === meuSetor);
-            const msgDiv = document.createElement('div');
-
+            const msg = snap.val(), divMsgs = document.getElementById('chatMensagens'), meuSetor = obterIdentificacaoSetor();
+            const cat = document.getElementById('categoria').value, eAutorizado = (cat === 'medico' || cat === 'enfermagem');
+            const eMinha = (msg.remetente === meuSetor), msgDiv = document.createElement('div');
             if (msg.tipo === 'alerta') {
                 msgDiv.className = 'msg-bubble msg-alerta-box';
                 msgDiv.innerHTML = `<div class="msg-remetente">🚨 ${escaparHtml(msg.remetente)}</div>${escaparHtml(msg.texto)}<div class="msg-hora">${escaparHtml(msg.hora)}</div>`;
-
                 if (eAutorizado) {
                     document.getElementById('txtAlertaOrigem').innerText = `LOCAL: ${msg.remetente.toUpperCase()}`;
                     document.getElementById('txtAlertaMsg').innerText = msg.texto;
@@ -786,15 +522,9 @@
             } else {
                 msgDiv.className = `msg-bubble ${eMinha ? 'msg-minha' : ''}`;
                 msgDiv.innerHTML = `<div class="msg-remetente">${escaparHtml(msg.remetente)}</div>${escaparHtml(msg.texto)}<div class="msg-hora">${escaparHtml(msg.hora)}</div>`;
-
-                if (eAutorizado && !chatAberto && !eMinha) {
-                    mensagensNaoLidas++;
-                    atualizarBadgeChat();
-                }
+                if (eAutorizado && !chatAberto && !eMinha) { mensagensNaoLidas++; atualizarBadgeChat(); }
             }
-
-            divMsgs.appendChild(msgDiv);
-            divMsgs.scrollTop = divMsgs.scrollHeight;
+            divMsgs.appendChild(msgDiv); divMsgs.scrollTop = divMsgs.scrollHeight;
         });
     </script>
 </body>

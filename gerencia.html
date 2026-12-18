@@ -4,140 +4,47 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gerência e Avisos - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=J5TaoREfBEQ_tpIkXoKxmtRuS44-JBTXvXtFf6IVmJo8DigJzGrRaFW-BtPH1-V69fn0JkLFkyapHSLcGJfm6EkkqZDkgLAR_tw1dbhxQ0hFmp_k4lkHYfyK2kbc-FiQW3dwLeWovf6VGfKw2t3QqdMl11fGIyTzEf7XGKzVfonOzBZLz53ZrkROYjOINADGpE72NlzEhKK-BK6xaplwAif83eWHrTGEcS7qkU4DXgGgpLXyb7yUZA_TgS2KqY95G4o_0i2CkjJPdjmvPyd1ZlRpvIZo69p5zpbMhAvg3fIBVz3nMhPRyuJ3eEvvTJiwO2gC5-Y9Eev6dOTy_lXxKIoLFpgoToQumqlo4RQX7S8" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
   <style>
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      margin: 0;
-      padding: 20px;
-    }
-    .container {
-      max-width: 840px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    }
-    .topo {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 3px solid #002b5c;
-      padding-bottom: 12px;
-      margin-bottom: 20px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .topo h1 {
-      margin: 0;
-      font-size: 1.2rem;
-      color: #002b5c;
-    }
-    .topo .nav-links {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-    }
-    .topo a {
-      color: #0056b3;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 0.9rem;
-      white-space: nowrap;
-    }
-    h2 {
-      font-size: 1.05rem;
-      color: #002b5c;
-      margin: 22px 0 10px;
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 180px 1fr 170px 120px;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .letreiro-row {
-      display: grid;
-      grid-template-columns: 1fr 160px 170px;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    @media (max-width: 720px) {
-      .form-grid, .letreiro-row {
-        grid-template-columns: 1fr;
-      }
-    }
-    input, select, button {
-      padding: 11px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      font-size: 0.95rem;
-      box-sizing: border-box;
-    }
-    button {
-      background: #002b5c;
-      color: #ffffff;
-      font-weight: bold;
-      border: none;
-      cursor: pointer;
-    }
-    button.secundario {
-      background: #475569;
-    }
-    button.pausar {
-      background: #d97706;
-      padding: 6px 10px;
-      font-size: 0.82rem;
-    }
-    button.ativar {
-      background: #16a34a;
-      padding: 6px 10px;
-      font-size: 0.82rem;
-    }
-    button.excluir {
-      background: #dc2626;
-      padding: 6px 10px;
-      font-size: 0.82rem;
-    }
-    ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border: 1px solid #e2e8f0;
-      border-left: 6px solid #007bff;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      background: #f8fafc;
-    }
-    li.inativo {
-      opacity: 0.55;
-    }
-    .item-acoes {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .rodape {
-      margin-top: 24px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: #64748b;
-    }
+    :root { --primary: #002b5c; --link: #0056b3; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 20px; transition: background 0.5s; }
+    .container { max-width: 840px; margin: 0 auto; background: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); }
+    .banner-sazonal { display: none; padding: 10px 14px; border-radius: 8px; font-weight: bold; font-size: 0.9rem; margin-bottom: 16px; text-align: center; }
+    .topo { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--primary); padding-bottom: 12px; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
+    .topo h1 { margin: 0; font-size: 1.2rem; color: var(--primary); }
+    .topo .nav-links { display: flex; gap: 14px; align-items: center; }
+    .topo a { color: var(--link); text-decoration: none; font-weight: bold; font-size: 0.9rem; white-space: nowrap; }
+    h2 { font-size: 1.05rem; color: var(--primary); margin: 22px 0 10px; }
+    .form-grid { display: grid; grid-template-columns: 180px 1fr 170px 120px; gap: 10px; margin-bottom: 20px; }
+    .letreiro-row { display: grid; grid-template-columns: 1fr 160px 170px; gap: 10px; margin-bottom: 20px; }
+    @media (max-width: 720px) { .form-grid, .letreiro-row { grid-template-columns: 1fr; } }
+    input, select, button { padding: 11px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; box-sizing: border-box; }
+    button { background: var(--primary); color: #ffffff; font-weight: bold; border: none; cursor: pointer; }
+    button.secundario { background: #475569; }
+    button.pausar { background: #d97706; padding: 6px 10px; font-size: 0.82rem; }
+    button.ativar { background: #16a34a; padding: 6px 10px; font-size: 0.82rem; }
+    button.excluir { background: #dc2626; padding: 6px 10px; font-size: 0.82rem; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #e2e8f0; border-left: 6px solid #007bff; border-radius: 8px; margin-bottom: 10px; background: #f8fafc; }
+    li.inativo { opacity: 0.55; }
+    .item-acoes { display: flex; gap: 6px; flex-shrink: 0; }
+    .rodape { margin-top: 24px; text-align: center; font-size: 0.8rem; color: #64748b; }
+
+    /* TEMA NATALINO (01/12 a 30/12) */
+    body.tema-natal { --primary: #991b1b; --link: #15803d; background: linear-gradient(135deg, #7f1d1d 0%, #14532d 100%); min-height: 100vh; }
+    body.tema-natal .container { border: 3px solid #facc15; }
+    body.tema-natal .banner-sazonal { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #f87171; }
+
+    /* TEMA ANO NOVO (31/12 a 02/01) */
+    body.tema-anonovo { --primary: #0f172a; --link: #b45309; background: linear-gradient(135deg, #020617 0%, #1e3a8a 100%); min-height: 100vh; }
+    body.tema-anonovo .container { border: 3px solid #eab308; }
+    body.tema-anonovo .banner-sazonal { display: block; background: #fefce8; color: #854d0e; border: 1px solid #fde047; }
   </style>
 </head>
 <body>
   <div class="container">
+    <div id="bannerSazonal" class="banner-sazonal"></div>
     <div class="topo">
       <h1>Gerência de Avisos • USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</h1>
       <div class="nav-links">
@@ -173,28 +80,37 @@
   </div>
 
   <script>
-    const firebaseConfig = {
-            apiKey: "AIzaSyBDQp8Q89Wx4p32EoFk-cVAeBwFZrXbgDg",
-            authDomain: "usf-jardim-botafogo.firebaseapp.com",
-            projectId: "usf-jardim-botafogo",
-            storageBucket: "usf-jardim-botafogo.firebasestorage.app",
-            messagingSenderId: "954783963372",
-            appId: "1:954783963372:web:090d7f02e3a1b2f84cedc9",
-            measurementId: "G-MF8CTL43FD"
-        };
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
-    const database = firebase.database();
+    (function aplicarTemaSazonal() {
+      const hoje = new Date();
+      const mes = hoje.getMonth() + 1;
+      const dia = hoje.getDate();
+      const ano = hoje.getFullYear();
+      const banner = document.getElementById("bannerSazonal");
 
-    function escaparHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
+      document.body.classList.remove("tema-natal", "tema-anonovo");
+      if ((mes === 12 && dia === 31) || (mes === 1 && dia <= 2)) {
+        const anoAlvo = (mes === 12) ? ano + 1 : ano;
+        document.body.classList.add("tema-anonovo");
+        banner.innerText = `✨ Feliz Ano Novo! Tema de ${anoAlvo} ativo (volta ao padrão em 03/01).`;
+      } else if (mes === 12) {
+        document.body.classList.add("tema-natal");
+        banner.innerText = (dia === 24 || dia === 25)
+          ? "🎄 Feliz Natal! Tema natalino ativo."
+          : "🎄 Tema Natalino ativo durante o mês de dezembro.";
+      }
+    })();
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBDQp8Q89Wx4p32EoFk-cVAeBwFZrXbgDg",
+      authDomain: "usf-jardim-botafogo.firebaseapp.com",
+      projectId: "usf-jardim-botafogo",
+      storageBucket: "usf-jardim-botafogo.firebasestorage.app",
+      messagingSenderId: "954783963372",
+      appId: "1:954783963372:web:090d7f02e3a1b2f84cedc9",
+      measurementId: "G-MF8CTL43FD"
+    };
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
 
     function adicionarAviso() {
       const tituloInput = document.getElementById("tituloAviso");
@@ -204,44 +120,26 @@
       const msg = msgInput.value.trim();
       if (!msg) return;
 
-      database.ref("avisos_unidade").push({
-        titulo,
-        msg,
-        cor,
-        ativo: true
-      }).then(() => {
-        tituloInput.value = "";
-        msgInput.value = "";
-        msgInput.focus();
+      database.ref("avisos_unidade").push({ titulo, msg, cor, ativo: true }).then(() => {
+        tituloInput.value = ""; msgInput.value = ""; msgInput.focus();
       });
     }
 
-    function alternarAviso(key, estadoAtual) {
-      database.ref("avisos_unidade/" + key + "/ativo").set(!estadoAtual);
-    }
-
-    function removerAviso(key) {
-      database.ref("avisos_unidade/" + key).remove();
-    }
+    function alternarAviso(key, estadoAtual) { database.ref("avisos_unidade/" + key + "/ativo").set(!estadoAtual); }
+    function removerAviso(key) { database.ref("avisos_unidade/" + key).remove(); }
 
     function salvarLetreiro() {
       const texto = document.getElementById("inputLetreiro").value.trim();
       if (!texto) return;
-      database.ref("config_unidade/letreiro").set(texto).then(() => {
-        alert("Letreiro atualizado na TV!");
-      });
+      database.ref("config_unidade/letreiro").set(texto).then(() => alert("Letreiro atualizado na TV!"));
     }
 
     function limparHistoricoTV() {
-      database.ref("config_unidade/limpar_historico").set(Date.now()).then(() => {
-        alert("Comando enviado para limpar o histórico da TV.");
-      });
+      database.ref("config_unidade/limpar_historico").set(Date.now()).then(() => alert("Comando enviado para limpar o histórico da TV."));
     }
 
     database.ref("config_unidade/letreiro").once("value").then((snap) => {
-      if (snap.val()) {
-        document.getElementById("inputLetreiro").value = snap.val();
-      }
+      if (snap.val()) document.getElementById("inputLetreiro").value = snap.val();
     });
 
     database.ref("avisos_unidade").on("value", (snap) => {
@@ -260,30 +158,23 @@
         strong.textContent = `[${val.titulo || "INFORMATIVO"}] `;
         const spanMsg = document.createElement("span");
         spanMsg.textContent = val.msg || "";
-        infoDiv.appendChild(strong);
-        infoDiv.appendChild(spanMsg);
+        infoDiv.appendChild(strong); infoDiv.appendChild(spanMsg);
 
         const acoesDiv = document.createElement("div");
         acoesDiv.className = "item-acoes";
-
         const btnToggle = document.createElement("button");
         btnToggle.type = "button";
         btnToggle.className = ativo ? "pausar" : "ativar";
         btnToggle.textContent = ativo ? "Pausar" : "Ativar";
         btnToggle.onclick = () => alternarAviso(key, ativo);
-
         const btnDel = document.createElement("button");
         btnDel.type = "button";
         btnDel.className = "excluir";
         btnDel.textContent = "Remover";
         btnDel.onclick = () => removerAviso(key);
+        acoesDiv.appendChild(btnToggle); acoesDiv.appendChild(btnDel);
 
-        acoesDiv.appendChild(btnToggle);
-        acoesDiv.appendChild(btnDel);
-
-        li.appendChild(infoDiv);
-        li.appendChild(acoesDiv);
-        ul.appendChild(li);
+        li.appendChild(infoDiv); li.appendChild(acoesDiv); ul.appendChild(li);
       });
     });
   </script>
