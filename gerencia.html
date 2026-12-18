@@ -1,182 +1,79 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gerência e Avisos - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
-  <style>
-    :root { --primary: #002b5c; --link: #0056b3; }
-    body { font-family: Arial, Helvetica, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 20px; transition: background 0.5s; }
-    .container { max-width: 840px; margin: 0 auto; background: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); }
-    .banner-sazonal { display: none; padding: 10px 14px; border-radius: 8px; font-weight: bold; font-size: 0.9rem; margin-bottom: 16px; text-align: center; }
-    .topo { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--primary); padding-bottom: 12px; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
-    .topo h1 { margin: 0; font-size: 1.2rem; color: var(--primary); }
-    .topo .nav-links { display: flex; gap: 14px; align-items: center; }
-    .topo a { color: var(--link); text-decoration: none; font-weight: bold; font-size: 0.9rem; white-space: nowrap; }
-    h2 { font-size: 1.05rem; color: var(--primary); margin: 22px 0 10px; }
-    .form-grid { display: grid; grid-template-columns: 180px 1fr 170px 120px; gap: 10px; margin-bottom: 20px; }
-    .letreiro-row { display: grid; grid-template-columns: 1fr 160px 170px; gap: 10px; margin-bottom: 20px; }
-    @media (max-width: 720px) { .form-grid, .letreiro-row { grid-template-columns: 1fr; } }
-    input, select, button { padding: 11px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; box-sizing: border-box; }
-    button { background: var(--primary); color: #ffffff; font-weight: bold; border: none; cursor: pointer; }
-    button.secundario { background: #475569; }
-    button.pausar { background: #d97706; padding: 6px 10px; font-size: 0.82rem; }
-    button.ativar { background: #16a34a; padding: 6px 10px; font-size: 0.82rem; }
-    button.excluir { background: #dc2626; padding: 6px 10px; font-size: 0.82rem; }
-    ul { list-style: none; padding: 0; margin: 0; }
-    li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #e2e8f0; border-left: 6px solid #007bff; border-radius: 8px; margin-bottom: 10px; background: #f8fafc; }
-    li.inativo { opacity: 0.55; }
-    .item-acoes { display: flex; gap: 6px; flex-shrink: 0; }
-    .rodape { margin-top: 24px; text-align: center; font-size: 0.8rem; color: #64748b; }
-
-    /* TEMA NATALINO (01/12 a 30/12) */
-    body.tema-natal { --primary: #991b1b; --link: #15803d; background: linear-gradient(135deg, #7f1d1d 0%, #14532d 100%); min-height: 100vh; }
-    body.tema-natal .container { border: 3px solid #facc15; }
-    body.tema-natal .banner-sazonal { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #f87171; }
-
-    /* TEMA ANO NOVO (31/12 a 02/01) */
-    body.tema-anonovo { --primary: #0f172a; --link: #b45309; background: linear-gradient(135deg, #020617 0%, #1e3a8a 100%); min-height: 100vh; }
-    body.tema-anonovo .container { border: 3px solid #eab308; }
-    body.tema-anonovo .banner-sazonal { display: block; background: #fefce8; color: #854d0e; border: 1px solid #fde047; }
-  </style>
+    <meta charset="UTF-8">
+    <title>Gerência 2027 - Controle SESAU</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+    <style>
+        :root { --primary: #0f172a; --accent: #6366f1; --bg: #f8fafc; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); margin: 0; padding: 20px; color: var(--primary); }
+        .container { max-width: 800px; margin: 0 auto; }
+        .card { background: white; padding: 30px; border-radius: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.03); border: 1px solid #f1f5f9; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .full { grid-column: span 2; }
+        label { font-size: 0.8rem; font-weight: 800; color: #64748b; text-transform: uppercase; margin-bottom: 5px; display: block; }
+        input, select { width: 100%; padding: 15px; border-radius: 15px; border: 2px solid #f1f5f9; font-family: inherit; font-weight: 600; box-sizing: border-box; }
+        .unidades-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .u-item { background: #f8fafc; padding: 15px; border-radius: 15px; display: flex; align-items: center; gap: 10px; cursor: pointer; border: 2px solid transparent; }
+        .u-item:has(input:checked) { border-color: var(--accent); background: #eff6ff; }
+        .btn-save { width: 100%; padding: 20px; background: var(--primary); color: white; border: none; border-radius: 20px; font-weight: 800; cursor: pointer; margin-top: 30px; transition: 0.3s; }
+        .btn-save:hover { background: var(--accent); transform: translateY(-2px); }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <div id="bannerSazonal" class="banner-sazonal"></div>
-    <div class="topo">
-      <h1>Gerência de Avisos • USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</h1>
-      <div class="nav-links">
-        <a href="index.html">Início</a>
-        <a href="painel.html">Painel</a>
-        <a href="tv.html" target="_blank">TV</a>
-      </div>
+<div class="container">
+    <div style="margin-bottom: 30px;">
+        <h1 style="margin:0; font-weight:800;">Gestão de Profissionais (2027)</h1>
+        <p style="color:#64748b; margin:5px 0;">Cadastre e gerencie acessos às unidades</p>
     </div>
 
-    <h2>Novo Aviso no Carrossel da TV</h2>
-    <div class="form-grid">
-      <input type="text" id="tituloAviso" placeholder="Título (ex: VACINAÇÃO)" />
-      <input type="text" id="novoAviso" placeholder="Mensagem completa exibida na TV..." onkeydown="if(event.key==='Enter') adicionarAviso()" />
-      <select id="corAviso">
-        <option value="#007bff">Azul (Informativo)</option>
-        <option value="#16a34a">Verde (Saúde / Prevenção)</option>
-        <option value="#d97706">Âmbar (Atenção)</option>
-        <option value="#dc2626">Vermelho (Urgente)</option>
-      </select>
-      <button type="button" onclick="adicionarAviso()">Adicionar</button>
+    <div class="card">
+        <div class="form-grid">
+            <div><label>Login (Usuário)</label><input type="text" id="reg-user" placeholder="ex: joao.med"></div>
+            <div><label>Senha Inicial</label><input type="text" id="reg-pass" placeholder="Senha provisória"></div>
+            <div class="full"><label>Nome Completo</label><input type="text" id="reg-nome" placeholder="Nome do profissional"></div>
+            <div class="full"><label>Cargo</label>
+                <select id="reg-cargo">
+                    <option value="Médico">Médico</option><option value="Médica">Médica</option>
+                    <option value="Enfermeiro">Enfermeiro</option><option value="Enfermeira">Enfermeira</option>
+                </select>
+            </div>
+        </div>
+        
+        <label style="margin-top: 25px;">Unidades de Atuação</label>
+        <div class="unidades-grid">
+            <label class="u-item"><input type="checkbox" value="aero" data-n="CRS Aero Rancho"> Aero Rancho</label>
+            <label class="u-item"><input type="checkbox" value="tira" data-n="CRS - Dr. Waldeck Fletner de Castro Maia - Coophavila II"> Coophavila II</label>
+            <label class="u-item"><input type="checkbox" value="nb" data-n="CRS Nova Bahia"> Nova Bahia</label>
+            <label class="u-item"><input type="checkbox" value="uni" data-n="UPA Universitário"> Universitário</label>
+        </div>
+
+        <button class="btn-save" onclick="salvar()">CADASTRAR E SOLICITAR TROCA DE SENHA</button>
     </div>
+</div>
 
-    <ul id="listaAvisosUI"></ul>
+<script>
+    const firebaseConfig = { apiKey: "AIzaSyBRe3t7YCWUkggxBjE6d4OS4on4MrJ5J1A", databaseURL: "https://sistema-crs-aero-rancho-default-rtdb.firebaseio.com" };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
 
-    <h2>Letreiro Rodapé e Controles da TV</h2>
-    <div class="letreiro-row">
-      <input type="text" id="inputLetreiro" placeholder="Texto rolante no rodapé da TV..." />
-      <button type="button" onclick="salvarLetreiro()">Salvar Letreiro</button>
-      <button type="button" class="secundario" onclick="limparHistoricoTV()">Limpar Histórico TV</button>
-    </div>
+    function salvar() {
+        const user = document.getElementById('reg-user').value.toLowerCase().trim();
+        const nome = document.getElementById('reg-nome').value.trim();
+        const pass = document.getElementById('reg-pass').value.trim();
+        const cargo = document.getElementById('reg-cargo').value;
+        const boxes = document.querySelectorAll('.unidades-grid input:checked');
+        const unidades = Array.from(boxes).map(cb => ({ id: cb.value, n: cb.getAttribute('data-n') }));
 
-    <div class="rodape">Desenvolvido por Lucas Freitas Gomes © 2026 USF Jardim Botafogo</div>
-  </div>
+        if(!user || !nome || !pass || unidades.length === 0) return alert("Preencha todos os campos!");
 
-  <script>
-    (function aplicarTemaSazonal() {
-      const hoje = new Date();
-      const mes = hoje.getMonth() + 1;
-      const dia = hoje.getDate();
-      const ano = hoje.getFullYear();
-      const banner = document.getElementById("bannerSazonal");
-
-      document.body.classList.remove("tema-natal", "tema-anonovo");
-      if ((mes === 12 && dia === 31) || (mes === 1 && dia <= 2)) {
-        const anoAlvo = (mes === 12) ? ano + 1 : ano;
-        document.body.classList.add("tema-anonovo");
-        banner.innerText = `✨ Feliz Ano Novo! Tema de ${anoAlvo} ativo (volta ao padrão em 03/01).`;
-      } else if (mes === 12) {
-        document.body.classList.add("tema-natal");
-        banner.innerText = (dia === 24 || dia === 25)
-          ? "🎄 Feliz Natal! Tema natalino ativo."
-          : "🎄 Tema Natalino ativo durante o mês de dezembro.";
-      }
-    })();
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBDQp8Q89Wx4p32EoFk-cVAeBwFZrXbgDg",
-      authDomain: "usf-jardim-botafogo.firebaseapp.com",
-      projectId: "usf-jardim-botafogo",
-      storageBucket: "usf-jardim-botafogo.firebasestorage.app",
-      messagingSenderId: "954783963372",
-      appId: "1:954783963372:web:090d7f02e3a1b2f84cedc9",
-      measurementId: "G-MF8CTL43FD"
-    };
-    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-    const database = firebase.database();
-
-    function adicionarAviso() {
-      const tituloInput = document.getElementById("tituloAviso");
-      const msgInput = document.getElementById("novoAviso");
-      const cor = document.getElementById("corAviso").value;
-      const titulo = tituloInput.value.trim() || "INFORMATIVO";
-      const msg = msgInput.value.trim();
-      if (!msg) return;
-
-      database.ref("avisos_unidade").push({ titulo, msg, cor, ativo: true }).then(() => {
-        tituloInput.value = ""; msgInput.value = ""; msgInput.focus();
-      });
+        db.ref('profissionais/' + user).set({
+            nome, pass, cargo, multi: true, unidades, trocarSenha: true
+        }).then(() => { alert("Profissional cadastrado com sucesso!"); location.reload(); });
     }
-
-    function alternarAviso(key, estadoAtual) { database.ref("avisos_unidade/" + key + "/ativo").set(!estadoAtual); }
-    function removerAviso(key) { database.ref("avisos_unidade/" + key).remove(); }
-
-    function salvarLetreiro() {
-      const texto = document.getElementById("inputLetreiro").value.trim();
-      if (!texto) return;
-      database.ref("config_unidade/letreiro").set(texto).then(() => alert("Letreiro atualizado na TV!"));
-    }
-
-    function limparHistoricoTV() {
-      database.ref("config_unidade/limpar_historico").set(Date.now()).then(() => alert("Comando enviado para limpar o histórico da TV."));
-    }
-
-    database.ref("config_unidade/letreiro").once("value").then((snap) => {
-      if (snap.val()) document.getElementById("inputLetreiro").value = snap.val();
-    });
-
-    database.ref("avisos_unidade").on("value", (snap) => {
-      const ul = document.getElementById("listaAvisosUI");
-      ul.innerHTML = "";
-      snap.forEach((child) => {
-        const val = child.val() || {};
-        const ativo = val.ativo !== false;
-        const key = child.key;
-        const li = document.createElement("li");
-        if (!ativo) li.classList.add("inativo");
-        li.style.borderLeftColor = val.cor || "#007bff";
-
-        const infoDiv = document.createElement("div");
-        const strong = document.createElement("strong");
-        strong.textContent = `[${val.titulo || "INFORMATIVO"}] `;
-        const spanMsg = document.createElement("span");
-        spanMsg.textContent = val.msg || "";
-        infoDiv.appendChild(strong); infoDiv.appendChild(spanMsg);
-
-        const acoesDiv = document.createElement("div");
-        acoesDiv.className = "item-acoes";
-        const btnToggle = document.createElement("button");
-        btnToggle.type = "button";
-        btnToggle.className = ativo ? "pausar" : "ativar";
-        btnToggle.textContent = ativo ? "Pausar" : "Ativar";
-        btnToggle.onclick = () => alternarAviso(key, ativo);
-        const btnDel = document.createElement("button");
-        btnDel.type = "button";
-        btnDel.className = "excluir";
-        btnDel.textContent = "Remover";
-        btnDel.onclick = () => removerAviso(key);
-        acoesDiv.appendChild(btnToggle); acoesDiv.appendChild(btnDel);
-
-        li.appendChild(infoDiv); li.appendChild(acoesDiv); ul.appendChild(li);
-      });
-    });
-  </script>
+</script>
 </body>
 </html>

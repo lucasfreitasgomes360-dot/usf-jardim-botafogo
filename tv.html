@@ -2,344 +2,251 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>TV - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
-    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <title>TV Recepção 2027 - Rede Municipal de Urgência</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
     <style>
-        body { background: #002b5c; color: white; font-family: sans-serif; text-align: center; height: 100vh; margin: 0; display: flex; flex-direction: column; overflow: hidden; position: relative; transition: background 0.5s ease; }
-        .topo { background: #001a38; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 5px solid #ffcc00; position: relative; z-index: 2; }
-        .unidade-nome { text-align: left; }
-        .unidade-nome h1 { font-size: 1.8rem; margin: 0; color: white; letter-spacing: 1px; font-weight: 900; }
-        .unidade-nome p { font-size: 1.1rem; margin: 2px 0 0 0; color: #ffcc00; font-weight: bold; }
-        .area-relogio { text-align: right; line-height: 1.1; }
-        .relogio { font-size: 3.5rem; color: #ffcc00; font-weight: bold; font-family: 'Courier New', monospace; }
-        .data-extenso { font-size: 1.1rem; color: #ccc; text-transform: capitalize; margin-top: 5px; }
-        .conteudo-principal { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; }
-        #area-chamada { display: none; }
-        .paciente { font-size: 8rem; font-weight: bold; color: #ffcc00; text-transform: uppercase; padding: 0 20px; text-shadow: 4px 4px 10px rgba(0,0,0,0.5); }
-        .sala { font-size: 5rem; background: white; color: #002b5c; padding: 10px 60px; border-radius: 20px; display: inline-block; margin-top: 25px; font-weight: bold; border: 4px solid #ffcc00; }
-        #painel-informativo { display: block; padding: 20px; }
-        .card-info { background: white; color: #333; border-radius: 25px; padding: 45px; max-width: 85%; margin: 0 auto; border-left: 25px solid #007bff; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .titulo-info { color:#777; margin:0; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 800; }
-        #texto-info { font-size: 4rem; margin: 25px 0; font-weight: bold; line-height: 1.2; }
-        .barra-progresso { height: 10px; background: #eee; border-radius: 5px; margin-top: 20px; overflow: hidden; }
-        #progresso-fill { height: 100%; width: 0%; background: #007bff; }
-        @keyframes flash { 0% { background-color: #002b5c; } 50% { background-color: #ffcc00; } 100% { background-color: #002b5c; } }
-        .piscar-alerta { animation: flash 0.8s ease-in-out 5; }
-        .historico-tv { background: rgba(0,0,0,0.3); padding: 15px; display: flex; justify-content: center; gap: 40px; border-top: 2px solid rgba(255,255,255,0.1); position: relative; z-index: 2; }
-        .hist-item-tv { border-left: 4px solid #ffcc00; padding-left: 15px; text-align: left; }
-        .letreiro-rodape { background: #001329; color: #ffcc00; font-size: 1.15rem; font-weight: bold; padding: 8px 20px; border-top: 2px solid rgba(255, 204, 0, 0.35); white-space: nowrap; overflow: hidden; display: none; position: relative; z-index: 2; }
-        .letreiro-texto { display: inline-block; padding-left: 100%; animation: rolarLetreiro 22s linear infinite; }
-        @keyframes rolarLetreiro { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-        .assinatura-tv { position: absolute; bottom: 8px; right: 15px; font-size: 0.65rem; color: rgba(255,255,255,0.25); text-align: right; line-height: 1.2; z-index: 3; }
+        :root { --primary: #020617; --accent: #facc15; --text: #f8fafc; --card-bg: #0f172a; --footer-bg: #e11d48; }
+        body { margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; background: var(--primary); color: var(--text); overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
 
-        /* TEMA NATALINO (01/12 a 30/12) */
-        body.tema-natal { background: radial-gradient(circle at center, #7f1d1d 0%, #450a0a 100%); }
-        body.tema-natal .topo { background: #14532d; border-bottom-color: #facc15; }
-        body.tema-natal .sala { color: #7f1d1d; border-color: #facc15; }
-        body.tema-natal .letreiro-rodape { background: #991b1b; color: #fef08a; }
+        #bloqueio-som { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--primary); z-index: 9999; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+        .btn-ativar { padding: 30px 60px; background: var(--accent); color: var(--primary); border: none; border-radius: 30px; font-size: 2rem; font-weight: 800; cursor: pointer; }
 
-        /* TEMA ANO NOVO (31/12 a 02/01) */
-        body.tema-anonovo { background: radial-gradient(circle at center, #1e3a8a 0%, #020617 100%); }
-        body.tema-anonovo .topo { background: #0f172a; border-bottom-color: #fde047; }
-        body.tema-anonovo .sala { color: #0f172a; border-color: #fde047; }
-        body.tema-anonovo .letreiro-rodape { background: #854d0e; color: #fef9c3; }
+        header { background: rgba(15, 23, 42, 0.95); padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--accent); position: relative; z-index: 2; }
+        .relogio { font-size: 2.2rem; font-weight: 700; color: var(--accent); }
 
-        .snowflake { position: fixed; top: -15px; color: rgba(255,255,255,0.65); pointer-events: none; z-index: 1; animation: cair linear infinite; }
-        @keyframes cair { to { transform: translateY(105vh); } }
+        .main-content { flex: 1; display: flex; overflow: hidden; position: relative; z-index: 2; }
+        .chamada-foco { flex: 3; display: flex; flex-direction: column; justify-content: center; align-items: center; background: radial-gradient(circle at center, #1e293b 0%, #020617 100%); transition: all 0.5s ease; position: relative; padding: 20px; text-align: center; }
+
+        #senha-atual { font-size: clamp(3rem, 12vw, 15vw); font-weight: 800; color: #fff; line-height: 1.1; width: 90%; margin: 0 auto; word-wrap: break-word; overflow-wrap: break-word; }
+        #local-atual { font-size: clamp(2rem, 5vw, 6vw); color: var(--accent); font-weight: 700; text-transform: uppercase; margin-top: 20px; }
+
+        .modo-espera #senha-atual { font-size: clamp(2.5rem, 6vw, 7vw); color: var(--accent); opacity: 0.9; }
+        .modo-espera #local-atual { display: none; }
+        .modo-espera #txt-status { font-size: 1.5rem; color: #94a3b8; margin-bottom: 20px; }
+
+        .historico { flex: 1; background: rgba(0,0,0,0.3); padding: 30px; display: flex; flex-direction: column; gap: 15px; border-left: 1px solid rgba(255,255,255,0.1); }
+        .hist-title { font-size: 1.2rem; font-weight: 800; color: #64748b; margin-bottom: 10px; text-transform: uppercase; }
+        .hist-item { background: var(--card-bg); padding: 15px; border-radius: 18px; border-left: 6px solid var(--accent); animation: slideIn 0.5s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+
+        footer { background: var(--footer-bg); height: 60px; display: flex; align-items: center; position: relative; overflow: hidden; z-index: 2; }
+        .marquee-text { display: inline-block; font-size: 1.8rem; font-weight: 800; color: white; white-space: nowrap; padding-left: 100%; animation: marquee 32s linear infinite; }
+        @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+
+        /* TEMA NATALINO (DEZEMBRO) */
+        body.tema-natal { --primary: #450a0a; --accent: #facc15; --card-bg: #14532d; --footer-bg: #b91c1c; }
+        body.tema-natal header { background: #14532d; }
+        body.tema-natal .chamada-foco { background: radial-gradient(circle at center, #7f1d1d 0%, #450a0a 100%); }
+
+        /* TEMA ANO NOVO (31/12 e 01/01) */
+        body.tema-anonovo { --primary: #020617; --accent: #fde047; --card-bg: #1e293b; --footer-bg: #ca8a04; }
+        body.tema-anonovo header { background: #0f172a; }
+        body.tema-anonovo .chamada-foco { background: radial-gradient(circle at center, #1e3a8a 0%, #020617 100%); }
+
+        .snowflake { position: fixed; top: -15px; color: rgba(255,255,255,0.65); pointer-events: none; z-index: 1; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(105vh); } }
     </style>
 </head>
-<body id="corpo-tv">
-    <div class="assinatura-tv">
-        Desenvolvido por <b>Lucas Freitas Gomes</b> © 2026<br>USF Jardim Botafogo
-    </div>
+<body>
 
-    <div id="aviso-inicial" onclick="this.style.display='none'" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:999; display:flex; flex-direction:column; justify-content:center; align-items:center; cursor:pointer;">
-        <h1 style="color:#ffcc00; font-size: 3rem;">TELA DA TV</h1>
-        <p style="color:white; font-size: 1.5rem;">CLIQUE PARA ATIVAR O SOM</p>
-    </div>
+    <div id="bloqueio-som" onclick="iniciarTV()"><button class="btn-ativar">ATIVAR SOM E INICIAR</button></div>
 
-    <div class="topo">
-        <div class="unidade-nome">
-            <h1>USF JARDIM BOTAFOGO</h1>
-            <p>Dr. Elizabeth Wanderle Tobaru</p>
+    <header>
+        <div class="logo-area">
+            <h1 id="unidade-nome" style="margin:0">Carregando...</h1>
+            <p style="color:#e2e8f0;margin:0; font-weight: 700;">SECRETARIA MUNICIPAL DE SAÚDE</p>
         </div>
-        <div class="area-relogio">
-            <div id="relogio" class="relogio">00:00:00</div>
-            <div id="data-extenso" class="data-extenso">--/--/----</div>
-        </div>
-    </div>
+        <div class="relogio" id="relogio">00:00</div>
+    </header>
 
-    <div class="conteudo-principal">
-        <div id="area-chamada">
-            <div id="txtPaciente" class="paciente">--</div>
-            <div id="txtSala" class="sala">AGUARDE</div>
+    <div class="main-content">
+        <div class="chamada-foco" id="area-foco">
+            <div id="txt-status" style="font-weight: 800;">AGUARDE</div>
+            <div id="senha-atual">SINCRONIZANDO...</div>
+            <div id="local-atual">---</div>
         </div>
-        <div id="painel-informativo">
-            <div class="card-info" id="card-cor">
-                <h2 id="titulo-info" class="titulo-info">INFORMATIVO</h2>
-                <div id="texto-info">Bem-vindo à Unidade</div>
-                <div class="barra-progresso"><div id="progresso-fill"></div></div>
-            </div>
+        <div class="historico">
+            <div class="hist-title">Últimos Chamados</div>
+            <div id="lista-historico"></div>
         </div>
     </div>
 
-    <div id="painel-historico" class="historico-tv"></div>
-    <div id="letreiro-rodape" class="letreiro-rodape"><span id="letreiro-texto" class="letreiro-texto"></span></div>
+    <footer>
+        <div class="marquee-text" id="marquee-txt">Bem-vindo(a)! Sua saúde é nossa prioridade. • Reduza o volume das conversas e dos aparelhos celulares. • Mantenha seus documentos em mãos • Atendimento prioritário para idosos e gestantes.</div>
+        <div style="position: absolute; right: 20px; bottom: 5px; font-size: 0.6rem; color: rgba(255,255,255,0.75); font-weight: 800; letter-spacing: 1px;">
+            DESENVOLVIDO POR LUCAS FREITAS GOMES © 2027
+        </div>
+    </footer>
 
-    <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyBDQp8Q89Wx4p32EoFk-cVAeBwFZrXbgDg",
-            authDomain: "usf-jardim-botafogo.firebaseapp.com",
-            projectId: "usf-jardim-botafogo",
-            storageBucket: "usf-jardim-botafogo.firebasestorage.app",
-            messagingSenderId: "954783963372",
-            appId: "1:954783963372:web:090d7f02e3a1b2f84cedc9",
-            measurementId: "G-MF8CTL43FD"
+<script>
+    window.speechSynthesis.getVoices();
+    if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+
+    const uID = sessionStorage.getItem('u_id');
+    const uNome = sessionStorage.getItem('u_nome');
+    document.getElementById('unidade-nome').innerText = uNome || "Unidade de Saúde";
+
+    const firebaseConfig = { apiKey: "AIzaSyBRe3t7YCWUkggxBjE6d4OS4on4MrJ5J1A", databaseURL: "https://sistema-crs-aero-rancho-default-rtdb.firebaseio.com" };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    let fila = [], processando = false, historico = [], timeoutEspera;
+    const horaLigouTV = Date.now();
+    let indexInfo = 0;
+
+    const informativosBase = [
+        "AGUARDE SEU NOME NA TELA",
+        "ESTEJA COM O CARTÃO DO SUS",
+        "REDUZA O VOLUME DO CELULAR E DAS CONVERSAS",
+        "O ruído excessivo atrapalha o atendimento médico e a triagem.",
+        "Beba água! Hidratação é essencial para o corpo.",
+        "Combate à Dengue: Não deixe água parada no seu quintal."
+    ];
+
+    let informativos = [...informativosBase];
+    let ultimoDiaChecado = null;
+
+    function atualizarTemaEData() {
+        const hoje = new Date();
+        const mes = hoje.getMonth() + 1;
+        const dia = hoje.getDate();
+        const ano = hoje.getFullYear();
+        const chaveDia = `${ano}-${mes}-${dia}`;
+        if (chaveDia === ultimoDiaChecado) return;
+        ultimoDiaChecado = chaveDia;
+
+        document.body.classList.remove('tema-natal', 'tema-anonovo');
+        const marquee = document.getElementById('marquee-txt');
+        informativos = [...informativosBase];
+
+        if ((mes === 12 && dia === 31) || (mes === 1 && dia === 1)) {
+            const proximoAno = (mes === 12) ? ano + 1 : ano;
+            document.body.classList.add('tema-anonovo');
+            informativos.unshift(`✨ FELIZ ANO NOVO! DESEJAMOS UM ${proximoAno} DE MUITA SAÚDE E PAZ!`);
+            marquee.innerText = `✨ Feliz Ano Novo! Que ${proximoAno} seja repleto de saúde, paz e realizações para você e sua família! • ` + marquee.innerText;
+        } else if (mes === 12) {
+            document.body.classList.add('tema-natal');
+            if (dia === 24 || dia === 25) {
+                informativos.unshift("🎄 FELIZ NATAL! MUITA PAZ, SAÚDE E UNIÃO A TODOS!");
+                marquee.innerText = "🎄 Feliz Natal! Desejamos a todos os pacientes e colaboradores um Natal de paz, saúde e esperança! • " + marquee.innerText;
+            } else {
+                informativos.unshift("🎄 BOAS FESTAS! DEZEMBRO ESPECIAL");
+            }
+            if (!document.querySelector('.snowflake')) criarNeve();
+        }
+    }
+
+    function criarNeve() {
+        for (let i = 0; i < 25; i++) {
+            const f = document.createElement('div');
+            f.className = 'snowflake';
+            f.innerText = '❄';
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.fontSize = (Math.random() * 16 + 10) + 'px';
+            f.style.animationDuration = (Math.random() * 7 + 5) + 's';
+            f.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(f);
+        }
+    }
+
+    atualizarTemaEData();
+
+    function aplicarLGPD(textoOriginal) {
+        if (!textoOriginal) return "";
+        let textoLimpo = textoOriginal.trim();
+        if (textoLimpo.toUpperCase().includes("SENHA") || !textoLimpo.includes(" ")) return textoLimpo;
+        let partes = textoLimpo.split(/\s+/);
+        let primeiroNome = partes[0];
+        let sobrenomesAbreviados = partes.slice(1).map(s => /^(de|da|do|dos|das|e)$/i.test(s) ? s.toLowerCase() : s.charAt(0).toUpperCase() + ".").join(" ");
+        return `${primeiroNome} ${sobrenomesAbreviados}`;
+    }
+
+    function iniciarTV() {
+        document.getElementById('bloqueio-som').style.display = 'none';
+        iniciarModoEspera();
+
+        db.ref(uID + '/chamada').on('value', snap => {
+            const d = snap.val();
+            if (d && d.time > horaLigouTV && (!fila.length || fila[fila.length-1].time !== d.time)) {
+                fila.push(d);
+                if(!processando) processarFila();
+            }
+        });
+    }
+
+    async function processarFila() {
+        if (fila.length === 0) return;
+        processando = true;
+        clearTimeout(timeoutEspera);
+        const c = fila.shift();
+        new Audio('https://assets.mixkit.co/active_storage/sfx/2861/2861-preview.mp3').play();
+        document.getElementById('area-foco').classList.remove('modo-espera');
+
+        const elSenha = document.getElementById('senha-atual');
+        const elLocal = document.getElementById('local-atual');
+        const elStatus = document.getElementById('txt-status');
+        let mensagem = "";
+
+        if (c.tipoAviso === "silencio") {
+            elStatus.innerText = "AVISO DE SILÊNCIO E RESPEITO";
+            elStatus.style.color = "#facc15";
+            elSenha.innerText = c.senha;
+            elSenha.style.fontSize = 'clamp(1.8rem, 4.5vw, 6vw)';
+            elLocal.innerText = "ATRAPALHA ATENDIMENTOS, TRIAGEM, AUTISTAS E DEFICIENTES AUDITIVOS";
+            elLocal.style.fontSize = 'clamp(1.2rem, 2.5vw, 3.5vw)';
+            mensagem = "Atenção a todos na recepção. Pedimos por favor que reduzam o volume das conversas e dos aparelhos celulares.";
+        } else {
+            elStatus.innerText = "PACIENTE";
+            elStatus.style.color = "";
+            const nomeFormatado = aplicarLGPD(c.senha);
+            elSenha.innerText = nomeFormatado;
+            elSenha.style.fontSize = nomeFormatado.length > 25 ? 'clamp(2.2rem, 6vw, 7vw)' : '';
+            elLocal.innerText = c.consultorio;
+            elLocal.style.fontSize = '';
+            const l = c.consultorio.toLowerCase();
+            const preposicao = ["triagem", "sala", "recepção", "medicação", "sutura", "emergência", "reidratação", "observação"].some(t => l.includes(t)) ? "à" : "ao";
+            mensagem = `Atenção. Paciente, ${c.senha.replace(/PREF\./gi, "PREFERENCIAL")}. Dirija-se ${preposicao} ${c.consultorio}`;
+        }
+
+        const fala = new SpeechSynthesisUtterance(mensagem);
+        const vozes = window.speechSynthesis.getVoices();
+        fala.voice = vozes.find(v => v.lang === 'pt-BR' && (v.name.includes('Google') || v.name.includes('Antonio'))) || vozes.find(v => v.lang === 'pt-BR');
+        fala.lang = 'pt-BR';
+        fala.onend = () => {
+            atualizarHistorico({ senha: c.tipoAviso === "silencio" ? "AVISO DE SILÊNCIO" : aplicarLGPD(c.senha), consultorio: c.consultorio });
+            timeoutEspera = setTimeout(() => iniciarModoEspera(), 4000);
+            processando = false;
+            if (fila.length > 0) processarFila();
         };
-        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-        const database = firebase.database();
-        const somCampainha = new Audio('https://assets.mixkit.co/active_storage/sfx/2861/2861-preview.mp3');
+        window.speechSynthesis.speak(fala);
+    }
 
-        let filaDeEspera = [], processandoChamada = false, listaAvisos = [], indiceAviso = 0, intervaloCarrossel, histTv = [];
-        let ultimoDiaChecado = null, letreiroFirebase = "", avisoSazonalCarrossel = null;
+    function iniciarModoEspera() {
+        if(processando) return;
+        document.getElementById('area-foco').classList.add('modo-espera');
+        document.getElementById('txt-status').innerText = "INFORMATIVO";
+        const elSenha = document.getElementById('senha-atual');
+        const texto = informativos[indexInfo];
+        elSenha.innerText = texto;
+        elSenha.style.fontSize = texto.length > 45 ? 'clamp(1.8rem, 4.5vw, 5.5vw)' : '';
+        indexInfo = (indexInfo + 1) % informativos.length;
+        timeoutEspera = setTimeout(() => iniciarModoEspera(), 6000);
+    }
 
-        function removerNeve() {
-            document.querySelectorAll('.snowflake').forEach(el => el.remove());
-        }
+    function atualizarHistorico(c) {
+        historico.unshift(c);
+        if(historico.length > 5) historico.pop();
+        document.getElementById('lista-historico').innerHTML = historico.map(h => `
+            <div class="hist-item"><b style="font-size:1.6rem;display:block;color:white">${h.senha}</b>
+            <small style="color:var(--accent);font-weight:800; text-transform:uppercase">${h.consultorio}</small></div>`).join('');
+    }
 
-        function criarNeve() {
-            if (document.querySelector('.snowflake')) return;
-            for (let i = 0; i < 24; i++) {
-                const f = document.createElement('div');
-                f.className = 'snowflake';
-                f.innerText = '❄';
-                f.style.left = Math.random() * 100 + 'vw';
-                f.style.fontSize = (Math.random() * 16 + 10) + 'px';
-                f.style.animationDuration = (Math.random() * 7 + 5) + 's';
-                f.style.animationDelay = Math.random() * 5 + 's';
-                document.body.appendChild(f);
-            }
-        }
-
-        function aplicarLetreiro() {
-            const barra = document.getElementById('letreiro-rodape');
-            const spanTexto = document.getElementById('letreiro-texto');
-            const hoje = new Date();
-            const mes = hoje.getMonth() + 1;
-            const dia = hoje.getDate();
-            const ano = hoje.getFullYear();
-
-            let prefixo = "";
-            if ((mes === 12 && dia === 31) || (mes === 1 && dia <= 2)) {
-                const anoAlvo = (mes === 12) ? ano + 1 : ano;
-                prefixo = `✨ Feliz Ano Novo! Que ${anoAlvo} seja repleto de saúde, paz e realizações a todos! `;
-            } else if (mes === 12 && (dia === 24 || dia === 25)) {
-                prefixo = "🎄 Feliz Natal! Desejamos muita paz, saúde e união a todos os pacientes e colaboradores! ";
-            }
-
-            const textoFinal = (prefixo + (letreiroFirebase ? (prefixo ? "• " : "") + letreiroFirebase : "")).trim();
-            if (textoFinal) {
-                spanTexto.innerText = textoFinal;
-                barra.style.display = 'block';
-            } else {
-                barra.style.display = 'none';
-            }
-        }
-
-        function atualizarTemaSazonal() {
-            const hoje = new Date();
-            const mes = hoje.getMonth() + 1;
-            const dia = hoje.getDate();
-            const ano = hoje.getFullYear();
-            const chave = `${ano}-${mes}-${dia}`;
-            if (chave === ultimoDiaChecado) return;
-            ultimoDiaChecado = chave;
-
-            document.body.classList.remove('tema-natal', 'tema-anonovo');
-            avisoSazonalCarrossel = null;
-
-            if ((mes === 12 && dia === 31) || (mes === 1 && dia <= 2)) {
-                const anoAlvo = (mes === 12) ? ano + 1 : ano;
-                document.body.classList.add('tema-anonovo');
-                removerNeve();
-                avisoSazonalCarrossel = {
-                    titulo: `✨ FELIZ ANO NOVO • ${anoAlvo}`,
-                    msg: `Desejamos a todos os pacientes e profissionais um ${anoAlvo} repleto de saúde e paz!`,
-                    cor: "#ca8a04"
-                };
-            } else if (mes === 12) {
-                document.body.classList.add('tema-natal');
-                criarNeve();
-                if (dia === 24 || dia === 25) {
-                    avisoSazonalCarrossel = {
-                        titulo: "🎄 FELIZ NATAL",
-                        msg: "A USF Jardim Botafogo deseja um Natal de paz, saúde e união a todos!",
-                        cor: "#dc2626"
-                    };
-                }
-            } else {
-                // Após 02/01 até 30/11: tema padrão
-                removerNeve();
-            }
-
-            aplicarLetreiro();
-        }
-
-        atualizarTemaSazonal();
-
-        database.ref('fila_chamadas').on('child_added', (snap) => {
-            filaDeEspera.push(snap.val()); database.ref('fila_chamadas/' + snap.key).remove();
-            if (!processandoChamada) iniciarFila();
-        });
-
-        database.ref('avisos_unidade').on('value', snap => {
-            listaAvisos = [];
-            snap.forEach(child => {
-                const item = child.val() || {};
-                if (item.ativo !== false) listaAvisos.push(item);
-            });
-            indiceAviso = 0;
-            if (!processandoChamada) iniciarCarrossel();
-        });
-
-        database.ref('config_unidade/letreiro').on('value', snap => {
-            letreiroFirebase = (snap.val() || "").trim();
-            aplicarLetreiro();
-        });
-
-        database.ref('config_unidade/limpar_historico').on('value', snap => {
-            if (snap.val()) {
-                histTv = [];
-                document.getElementById('painel-historico').innerHTML = "";
-                database.ref('config_unidade/limpar_historico').remove();
-            }
-        });
-
-        function abreviarNome(nomeCompleto) {
-            let partes = nomeCompleto.trim().split(/\s+/);
-            if (partes.length <= 1 || partes[0].toUpperCase().includes("SENHA")) return nomeCompleto;
-            let primeiroNome = partes[0];
-            let sobrenomesAbreviados = partes.slice(1).map(s => /^(de|da|do|dos|das|e)$/i.test(s) ? s.toLowerCase() : s.charAt(0).toUpperCase() + ".").join(" ");
-            return `${primeiroNome} ${sobrenomesAbreviados}`;
-        }
-
-        async function iniciarFila() {
-            if (filaDeEspera.length === 0) {
-                processandoChamada = false;
-                document.getElementById('area-chamada').style.display = 'none';
-                document.getElementById('painel-informativo').style.display = 'block';
-                iniciarCarrossel();
-                return;
-            }
-            processandoChamada = true; clearInterval(intervaloCarrossel);
-            const atual = filaDeEspera.shift();
-
-            if (atual.local === "SILENCIO") {
-                document.getElementById('area-chamada').style.display = 'block';
-                document.getElementById('painel-informativo').style.display = 'none';
-                let txtPacienteElem = document.getElementById('txtPaciente');
-                txtPacienteElem.style.fontSize = "5rem";
-                txtPacienteElem.innerText = "AVISO IMPORTANTE";
-                document.getElementById('txtSala').innerText = "POR FAVOR, MANTENHAM O SILÊNCIO";
-                document.body.classList.remove('piscar-alerta'); void document.body.offsetWidth; document.body.classList.add('piscar-alerta');
-                somCampainha.play().catch(() => {});
-                await falarTexto("SILENCIO_CMD", "SILENCIO_CMD");
-                txtPacienteElem.style.fontSize = "8rem";
-                setTimeout(iniciarFila, 4000);
-                return;
-            }
-
-            let msgAbreviada = abreviarNome(atual.msg.replace("COLABORADOR: ", ""));
-            document.getElementById('area-chamada').style.display = 'block';
-            document.getElementById('painel-informativo').style.display = 'none';
-            document.getElementById('txtPaciente').innerText = msgAbreviada;
-            document.getElementById('txtSala').innerText = atual.local;
-            document.body.classList.remove('piscar-alerta'); void document.body.offsetWidth; document.body.classList.add('piscar-alerta');
-            somCampainha.play().catch(() => {});
-            atualizarHistTV(msgAbreviada, atual.local);
-            await falarTexto(atual.msg, atual.local);
-            setTimeout(iniciarFila, 4000);
-        }
-
-        function formatarDestinoFala(local) {
-            const limpo = (local || "").trim();
-            const matchConsultorio = limpo.match(/^consult[óo]rio\s*(.+)$/i);
-            if (matchConsultorio) return { prep: "ao", destino: `consultório ${matchConsultorio[1].trim()}` };
-            const locLower = limpo.toLowerCase();
-            const prep = ["recepção", "triagem", "vacina", "coleta", "sala", "mesa", "gerência", "odontologia", "acolhimento"].some(t => locLower.includes(t)) ? "à" : "ao";
-            return { prep, destino: limpo };
-        }
-
-        function falarTexto(nome, local) {
-            return new Promise((resolve) => {
-                window.speechSynthesis.cancel();
-                let textoFinal = "";
-                if (local === "SILENCIO_CMD") {
-                    textoFinal = "Atenção a todos. Solicitamos educadamente que mantenham o volume das conversas e dos aparelhos celulares reduzidos, para podermos garantir a qualidade do seu atendimento. Agradecemos a compreensão.";
-                } else {
-                    const { prep, destino } = formatarDestinoFala(local);
-                    let nomeUpper = nome.toUpperCase();
-                    let textoParaFalar = nome.replace(/PREF\./gi, "PREFERENCIAL");
-                    if (nomeUpper.includes("SENHA")) textoFinal = `Atenção. ${textoParaFalar}. Dirija-se ${prep} ${destino}`;
-                    else if (nomeUpper.includes("COLABORADOR:")) textoFinal = `Atenção. Colaborador ${textoParaFalar.replace(/COLABORADOR: /gi, "")}. Dirija-se ${prep} ${destino}`;
-                    else textoFinal = `Atenção. Paciente ${textoParaFalar}. Dirija-se ${prep} ${destino}`;
-                }
-                const fala = new SpeechSynthesisUtterance(textoFinal);
-                fala.lang = 'pt-BR'; fala.rate = 0.9;
-                fala.onend = () => resolve(); fala.onerror = () => resolve();
-                window.speechSynthesis.speak(fala);
-                setTimeout(resolve, local === "SILENCIO_CMD" ? 12000 : 8000);
-            });
-        }
-
-        function obterAvisosExibicao() {
-            return avisoSazonalCarrossel ? [avisoSazonalCarrossel, ...listaAvisos] : [...listaAvisos];
-        }
-
-        function iniciarCarrossel() {
-            clearInterval(intervaloCarrossel);
-            if (obterAvisosExibicao().length === 0) {
-                document.getElementById('titulo-info').innerText = "INFORMATIVO";
-                document.getElementById('texto-info').innerText = "USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru";
-                return;
-            }
-            rodarFrase(); intervaloCarrossel = setInterval(rodarFrase, 12000);
-        }
-
-        function rodarFrase() {
-            const todos = obterAvisosExibicao();
-            if (processandoChamada || todos.length === 0) return;
-            const aviso = todos[indiceAviso % todos.length];
-            const card = document.getElementById('card-cor');
-            const fill = document.getElementById('progresso-fill');
-            const cor = aviso.cor || "#007bff";
-            fill.style.transition = 'none'; fill.style.width = '0%'; fill.style.backgroundColor = cor;
-            card.style.borderLeftColor = cor;
-            document.getElementById('titulo-info').innerText = aviso.titulo || "INFORMATIVO";
-            document.getElementById('texto-info').innerText = aviso.msg || "";
-            setTimeout(() => { fill.style.transition = 'width 11.5s linear'; fill.style.width = '100%'; }, 100);
-            indiceAviso = (indiceAviso + 1) % todos.length;
-        }
-
-        function atualizarHistTV(msg, local) {
-            histTv.unshift({msg, local}); if(histTv.length > 4) histTv.pop();
-            const p = document.getElementById('painel-historico'); p.innerHTML = "";
-            histTv.forEach(h => {
-                const item = document.createElement('div'); item.className = 'hist-item-tv';
-                const b = document.createElement('b'); b.textContent = h.msg;
-                const small = document.createElement('small'); small.textContent = h.local;
-                item.appendChild(b); item.appendChild(document.createElement('br')); item.appendChild(small);
-                p.appendChild(item);
-            });
-        }
-
-        setInterval(() => {
-            const agora = new Date();
-            document.getElementById('relogio').innerText = agora.toLocaleTimeString('pt-BR');
-            document.getElementById('data-extenso').innerText = agora.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-            atualizarTemaSazonal();
-        }, 1000);
-    </script>
+    setInterval(() => {
+        document.getElementById('relogio').innerText = new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+        atualizarTemaEData();
+    }, 1000);
+</script>
 </body>
 </html>

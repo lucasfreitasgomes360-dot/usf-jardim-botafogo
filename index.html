@@ -2,194 +2,261 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <title>Sistema Integrado de Chamadas 2027 - Login</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Chamadas - USF Jardim Botafogo - Dr. Elizabeth Wanderle Tobaru</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <style>
-        :root {
-            --primary: #002b5c;
-            --secondary: #007bff;
-            --accent: #ffcc00;
-            --bg: #f4f7f9;
-            --danger: #d32f2f;
-        }
+        :root { --primary: #0f172a; --accent: #3b82f6; --bg: #f8fafc; --error: #ef4444; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; transition: background 0.5s; }
+        .login-card { background: white; width: 100%; max-width: 400px; padding: 45px 35px; border-radius: 40px; box-shadow: 0 30px 60px rgba(0,0,0,0.05); text-align: center; border: 1px solid rgba(0,0,0,0.03); animation: fadeIn 0.5s ease; position: relative; z-index: 2; }
+        .icon-box { width: 65px; height: 65px; background: #eff6ff; color: var(--accent); border-radius: 22px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+        h1 { font-size: 1.7rem; font-weight: 800; color: var(--primary); margin: 0 0 5px 0; }
+        .sub { color: #94a3b8; font-size: 0.9rem; margin-bottom: 30px; font-weight: 600; display: block; }
+        .banner-festivo { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 10px 14px; border-radius: 14px; font-size: 0.8rem; font-weight: 800; margin-bottom: 20px; display: none; }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg);
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            color: #333;
-            transition: background 0.5s ease;
-            overflow-x: hidden;
-        }
+        .input-group { margin-bottom: 15px; width: 100%; position: relative; }
+        input { width: 100%; padding: 18px 20px; border-radius: 20px; border: 2px solid #f1f5f9; font-size: 1rem; font-family: inherit; font-weight: 600; box-sizing: border-box; outline: none; transition: 0.3s; }
+        input:focus { border-color: var(--accent); background: #fff; }
+        .toggle-pass { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8; user-select: none; }
+        .toggle-pass:hover { color: var(--accent); }
 
-        .container {
-            background: white;
-            padding: 40px;
-            border-radius: 25px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-            text-align: center;
-            max-width: 520px;
-            width: 90%;
-            border-top: 10px solid var(--primary);
-            position: relative;
-            z-index: 2;
-        }
+        .btn-entrar { width: 100%; padding: 20px; background: var(--primary); color: white; border: none; border-radius: 20px; font-size: 1rem; font-weight: 800; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        .btn-entrar:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2); }
 
-        .banner-sazonal {
-            display: none;
-            padding: 10px 14px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            font-weight: 800;
-            margin-bottom: 18px;
-        }
+        .unidade-grid { display: grid; gap: 12px; margin-top: 20px; }
+        .btn-unidade { padding: 20px; background: #f8fafc; border: 2px solid #f1f5f9; border-radius: 20px; cursor: pointer; font-weight: 700; color: #475569; transition: 0.3s; }
+        .btn-unidade:hover { border-color: var(--accent); color: var(--accent); background: #eff6ff; }
 
-        .logo-area h1 {
-            margin: 0;
-            color: var(--primary);
-            font-size: 1.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 800;
-        }
+        .hidden { display: none !important; }
+        .signature { margin-top: 30px; font-size: 0.6rem; font-weight: 800; color: #cbd5e1; letter-spacing: 2px; text-transform: uppercase; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        .subtitulo-dr {
-            margin: 5px 0 30px 0;
-            color: var(--danger);
-            font-weight: bold;
-            font-size: 1.1rem;
-            text-transform: none;
-        }
+        /* TEMA NATALINO (DEZEMBRO) */
+        body.tema-natal { background: linear-gradient(135deg, #7f1d1d 0%, #14532d 100%); --primary: #991b1b; --accent: #16a34a; }
+        body.tema-natal .login-card { border: 3px solid #facc15; box-shadow: 0 25px 60px rgba(0,0,0,0.3); }
+        body.tema-natal .icon-box { background: #fef2f2; color: #dc2626; }
+        body.tema-natal .banner-festivo { display: block; background: #fef2f2; color: #991b1b; border-color: #f87171; }
 
-        .menu-grid { display: grid; gap: 18px; }
+        /* TEMA ANO NOVO (31/12 e 01/01) */
+        body.tema-anonovo { background: linear-gradient(135deg, #020617 0%, #1e3a8a 100%); --primary: #0f172a; --accent: #eab308; }
+        body.tema-anonovo .login-card { border: 3px solid #eab308; box-shadow: 0 25px 60px rgba(234,179,8,0.2); }
+        body.tema-anonovo .banner-festivo { display: block; background: #fefce8; color: #854d0e; border-color: #fde047; }
 
-        .card-link {
-            text-decoration: none;
-            background: #fff;
-            padding: 22px;
-            border-radius: 18px;
-            border: 2px solid #eee;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .card-link:hover {
-            border-color: var(--secondary);
-            transform: translateY(-6px);
-            box-shadow: 0 8px 20px rgba(0,123,255,0.15);
-        }
-
-        .card-link b { font-size: 1.2rem; color: var(--primary); margin-bottom: 5px; }
-        .card-link span { font-size: 0.92rem; color: #777; }
-
-        .footer-creditos {
-            margin-top: 40px;
-            text-align: center;
-            font-size: 0.8rem;
-            color: #999;
-            line-height: 1.6;
-            letter-spacing: 0.5px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .footer-creditos b { color: #444; }
-
-        /* TEMA NATALINO (01/12 a 30/12) */
-        body.tema-natal {
-            --primary: #991b1b;
-            --secondary: #15803d;
-            --danger: #15803d;
-            background: linear-gradient(135deg, #7f1d1d 0%, #14532d 100%);
-        }
-        body.tema-natal .container { border: 3px solid #facc15; border-top: 10px solid #991b1b; }
-        body.tema-natal .banner-sazonal { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #f87171; }
-        body.tema-natal .footer-creditos, body.tema-natal .footer-creditos b { color: #fef08a; }
-
-        /* TEMA ANO NOVO (31/12 a 02/01) */
-        body.tema-anonovo {
-            --primary: #0f172a;
-            --secondary: #ca8a04;
-            --danger: #b45309;
-            background: linear-gradient(135deg, #020617 0%, #1e3a8a 100%);
-        }
-        body.tema-anonovo .container { border: 3px solid #eab308; border-top: 10px solid #eab308; }
-        body.tema-anonovo .banner-sazonal { display: block; background: #fefce8; color: #854d0e; border: 1px solid #fde047; }
-        body.tema-anonovo .footer-creditos, body.tema-anonovo .footer-creditos b { color: #fef08a; }
-
-        .snowflake { position: fixed; top: -15px; color: rgba(255,255,255,0.7); pointer-events: none; z-index: 1; animation: cair linear infinite; }
-        @keyframes cair { to { transform: translateY(105vh); } }
+        .snowflake { position: fixed; top: -10px; color: rgba(255,255,255,0.75); user-select: none; pointer-events: none; z-index: 1; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(105vh); } }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <div id="bannerSazonal" class="banner-sazonal"></div>
-        <div class="logo-area">
-            <h1>USF JARDIM BOTAFOGO</h1>
-            <p class="subtitulo-dr">Dr. Elizabeth Wanderle Tobaru</p>
+    <div class="login-card" id="card-login">
+        <div class="banner-festivo" id="banner-festivo"></div>
+        <div class="icon-box"><span class="material-symbols-rounded" id="login-icon">shield_person</span></div>
+        <h1>Sistema Integrado de Chamadas</h1>
+        <span class="sub">Acesso Identificado • Versão 2027</span>
+
+        <div class="input-group">
+            <input type="text" id="user" placeholder="Usuário">
         </div>
 
-        <div class="menu-grid">
-            <a href="painel.html" class="card-link">
-                <b>🎫 PAINEL DE CONTROLE</b>
-                <span>Acesso para Equipe, Acolhimento e Recepção</span>
-            </a>
-
-            <a href="gerencia.html" class="card-link">
-                <b>⚙️ GERÊNCIA E AVISOS</b>
-                <span>Gerenciamento de Avisos, Letreiro e Controles da TV</span>
-            </a>
-
-            <a href="tv.html" class="card-link">
-                <b>📺 MONITOR DA TV</b>
-                <span>Exibição de Chamadas e Avisos</span>
-            </a>
+        <div class="input-group">
+            <input type="password" id="pass" placeholder="Senha">
+            <span class="material-symbols-rounded toggle-pass" onclick="toggleSenha()">visibility</span>
         </div>
+
+        <button class="btn-entrar" onclick="validar()">Acessar Sistema</button>
+        <div id="msg-erro" style="color:var(--error); font-size:0.8rem; margin-top:15px; display:none; font-weight: 700;">Usuário ou senha incorretos.</div>
+        <div class="signature">Designed by Lucas Freitas Gomes © 2027</div>
     </div>
 
-    <div class="footer-creditos">
-        Desenvolvido por <b>Lucas Freitas Gomes</b> © 2026<br>USF Jardim Botafogo - Unidade de Saúde da Família
+    <div class="login-card hidden" id="card-unidades">
+        <div class="icon-box" style="background:#fff7ed; color:#f97316;"><span class="material-symbols-rounded">location_on</span></div>
+        <h1 id="welcome">Olá!</h1>
+        <span class="sub">Selecione a unidade de hoje</span>
+        <div class="unidade-grid" id="grid-unidades"></div>
+        <div class="signature">Designed by Lucas Freitas Gomes © 2027</div>
     </div>
 
-    <script>
-        (function aplicarTemaSazonal() {
-            const hoje = new Date();
-            const mes = hoje.getMonth() + 1;
-            const dia = hoje.getDate();
-            const ano = hoje.getFullYear();
-            const banner = document.getElementById('bannerSazonal');
+<script>
+    // --- DETECÇÃO AUTOMÁTICA DE DATAS COMEMORATIVAS ---
+    (function aplicarTemaSazonal() {
+        const hoje = new Date();
+        const mes = hoje.getMonth() + 1; // 1-12
+        const dia = hoje.getDate();
+        const ano = hoje.getFullYear();
+        const banner = document.getElementById('banner-festivo');
+        const icon = document.getElementById('login-icon');
 
-            document.body.classList.remove('tema-natal', 'tema-anonovo');
-
-            if ((mes === 12 && dia === 31) || (mes === 1 && dia <= 2)) {
-                const anoAlvo = (mes === 12) ? ano + 1 : ano;
-                document.body.classList.add('tema-anonovo');
-                banner.innerText = `✨ Feliz Ano Novo! Que ${anoAlvo} seja repleto de saúde e paz!`;
-            } else if (mes === 12) {
-                document.body.classList.add('tema-natal');
-                banner.innerText = (dia === 24 || dia === 25)
-                    ? '🎄 Feliz Natal a todos os pacientes e profissionais!'
-                    : '🎄 Boas Festas! Edição Especial de Natal';
-                for (let i = 0; i < 18; i++) {
-                    const f = document.createElement('div');
-                    f.className = 'snowflake';
-                    f.innerText = '❄';
-                    f.style.left = Math.random() * 100 + 'vw';
-                    f.style.fontSize = (Math.random() * 14 + 10) + 'px';
-                    f.style.animationDuration = (Math.random() * 6 + 5) + 's';
-                    f.style.animationDelay = Math.random() * 5 + 's';
-                    document.body.appendChild(f);
-                }
+        if ((mes === 12 && dia === 31) || (mes === 1 && dia === 1)) {
+            const proximoAno = (mes === 12) ? ano + 1 : ano;
+            document.body.classList.add('tema-anonovo');
+            banner.innerText = `✨ Feliz Ano Novo! Que ${proximoAno} seja repleto de saúde e paz!`;
+            icon.innerText = 'celebration';
+        } else if (mes === 12) {
+            document.body.classList.add('tema-natal');
+            if (dia === 24 || dia === 25) {
+                banner.innerText = '🎄 Feliz Natal a todos os pacientes e profissionais!';
+            } else {
+                banner.innerText = '🎄 Boas Festas! Edição Especial de Natal';
             }
-        })();
-    </script>
+            icon.innerText = 'park';
+            criarNeve();
+        }
+    })();
+
+    function criarNeve() {
+        for (let i = 0; i < 20; i++) {
+            const f = document.createElement('div');
+            f.className = 'snowflake';
+            f.innerText = '❄';
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.fontSize = (Math.random() * 14 + 10) + 'px';
+            f.style.animationDuration = (Math.random() * 6 + 5) + 's';
+            f.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(f);
+        }
+    }
+
+    const PROFISSIONAIS = {
+        "julianapaz.med": { pass: "@2026", nome: "Drª. Juliana Paz de Bravo", cargo: "Médica", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "abdelhafes.med": { pass: "@2026", nome: "Drº. Abdel Hafes Kaed Ibayrat", cargo: "Médico", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "walterviniciuso.med": { pass: "@2026", nome: "Drº. Walter Vinicius Morandi", cargo: "Médico", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "carolineogeda.med": { pass: "@2026", nome: "Drª. Caroline Ogeda Darc da Silva", cargo: "Médica", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "victoryukio.med": { pass: "@2026", nome: "Drº. Victor Yukio Iwata Seraphim", cargo: "Médico", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "cosmovieira.med": { pass: "@2026", nome: "Drº. Cosmo Vieira da Rocha Neto", cargo: "Médico", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "jessicaandrade.med": { pass: "@2026", nome: "Drª. Jessica Andrade Filgueiras", cargo: "Médico", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "medicos.med": { pass: "@2026", nome: "Olá, bem-vindo/a tenha um ótimo plantão", cargo: "Médico", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "medicoscoop.med": { pass: "@2026", nome: "Drº/Drª Plantonista", cargo: "Médico", multi: true, unidades: [{id:"coop", n:"CRS - Dr. Waldeck Fletner de Castro Maia - Coophavila II"}]},
+        "lucas.med": { pass: "@2026", nome: "Drº Lucas Freitas Gomes", cargo: "Médico", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}, {id:"tira", n:"CRS Tiradentes"}, {id:"nb", n:"CRS Nova Bahia"}, {id:"uni", n:"UPA Universitário"}, {id:"leblon", n:"UPA Leblon"}]},
+        "lucasfreitas.enf": { pass: "@2026", nome: "Enfª Lucas Freitas Gomes", cargo: "Enfermeiro", multi: true, unidades: [{id:"leblon", n:"UPA Leblon"}]},
+        "talysmedeiros.med": { pass: "@2026", nome: "Drº. Talys Medeiros", cargo: "Médico", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}, {id:"tira", n:"CRS Tiradentes"}, {id:"nb", n:"CRS Nova Bahia"}, {id:"uni", n:"UPA Universitário"}]},
+        "normasouza.tec": { pass: "@2026", nome: "Tec. Norma Aparecida Vieira de Souza", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}, {id:"tira", n:"CRS Tiradentes"}, {id:"nb", n:"CRS Nova Bahia"}, {id:"uni", n:"UPA Universitário"}]},
+        "lucas.tec": { pass: "@2026", nome: "Tec. Lucas Freitas", cargo: "Técnico de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}, {id:"tira", n:"CRS Tiradentes"}, {id:"nb", n:"CRS Nova Bahia"}, {id:"uni", n:"UPA Universitário"}]},
+        "yngrid.enf": { pass: "@2026", nome: "Enf. Yngrid Pereira Silva", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}, {id:"tira", n:"CRS Tiradentes"}, {id:"nb", n:"CRS Nova Bahia"}, {id:"uni", n:"UPA Universitário"}]},
+        "lucas.enf": { pass: "@2026", nome: "Enf. Lucas Freitas", cargo: "Enfermeiro", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}, {id:"leblon", n:"UPA Leblon"}, {id:"tira", n:"CRS Tiradentes"}, {id:"nb", n:"CRS Nova Bahia"}, {id:"uni", n:"UPA Universitário"}]},
+        "liviadosreis.enf": { pass: "@2026", nome: "Enf. Lívia dos Reis Silva Terêncio", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "jessicaisabel.enf": { pass: "@2026", nome: "Enf. Jéssica Isabel Espinoza da Silva", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "lucyanaconceicao.enf": { pass: "@2026", nome: "Enf. Lucyana Conceição Lemes Justino", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}, {id:"tira", n:"CRS Tiradentes"}, {id:"nb", n:"CRS Nova Bahia"}, {id:"uni", n:"UPA Universitário"}]},
+        "emersonkonstansky.enf": { pass: "@2026", nome: "Enf. Emerson Konstansky Medeiros", cargo: "Enfermeiro", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "patriciaweyand.enf": { pass: "@2026", nome: "Enf. Patricia Weyand Gonçalves Rodrigues", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "camiladamaia.enf": { pass: "@2026", nome: "Enf. Camila da Maia Cunha", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "patriciadossantos.enf": { pass: "@2026", nome: "Enf. Patricia dos Santos Machado", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "claudiadematos.enf": { pass: "@2026", nome: "Enf. Claudia de Matos Gonçalves", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "stephanievalencuela.enf": { pass: "@2026", nome: "Enf. Stephanie Valencuela Schmitt", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "joyceborges.enf": { pass: "@2026", nome: "Enf. Joyce Borges Ceballos", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "raysamuriel.enf": { pass: "@2026", nome: "Enf. Raysa Muriel Silva", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "jackelinadelima.enf": { pass: "@2026", nome: "Enf. Jackelina de Lima Rodrigues", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "alessandradasilva.enf": { pass: "@2026", nome: "Enf. Alessandra da Silva Calado Garcia", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "denicerodrigues.enf": { pass: "@2026", nome: "Enf. Denice Rodrigues de Queiroz Jacob", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "fernandadoespirito.enf": { pass: "@2026", nome: "Enf. Fernanda do Espírito Santo Costa", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "evelynfabrini.enf": { pass: "@2026", nome: "Enf. Evelyn Fabrini Gaspar", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "michaelwilian.enf": { pass: "@2026", nome: "Enf. Michael Wilian da Costa Cabanha", cargo: "Enfermeiro", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "isabellysouza.enf": { pass: "@2026", nome: "Enf. Isabelly Souza Vigabriel", cargo: "Enfermeira", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "whandersonwesckley.enf": { pass: "@2026", nome: "Enf. Whanderson Wesckley da Silva Pinheiro", cargo: "Enfermeiro", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "janicemoreno.tec": { pass: "@2026", nome: "Tec. Janice de Souza Moreno", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "rosemeirebarbosa.tec": { pass: "@2026", nome: "Tec. Rosemeire Barbosa de Mendonça", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "jonildamaria.tec": { pass: "@2026", nome: "Tec. Jonilda Maria Rodrigues", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "normaaparecida.tec": { pass: "@2026", nome: "Tec. Norma Aparecida Vieira de Souza", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "veralucia.tec": { pass: "@2026", nome: "Tec. Vera Lucia Ribeira", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "carolinaqueiroz.tec": { pass: "@2026", nome: "Tec. Carolina Queiroz Vieira", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "mariangeladefigueiredo.tec": { pass: "@2026", nome: "Tec. Mariangela de Figueiredo Oliviera", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "izabeljara.tec": { pass: "@2026", nome: "Tec. Izabel Jara", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "vanessafreitas.tec": { pass: "@2026", nome: "Tec. Vanessa Freitas Paes", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "inezquevedo.tec": { pass: "@2026", nome: "Tec. Inez Quevedo do Nascimento Nobre da Silva", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "edinadasilva.tec": { pass: "@2026", nome: "Tec. Edina da Silva Ferreira", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "vivianealbrecht.tec": { pass: "@2026", nome: "Tec. Viviane Albrecht dos Santos", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "adrianalacerda.tec": { pass: "@2026", nome: "Tec. Adriana Lacerda Villamil", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "andreiadesouza.tec": { pass: "@2026", nome: "Tec. Andreia de Souza Lacerda da Silva", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "thaisdayana.tec": { pass: "@2026", nome: "Tec. Thais Dayane Avalos Martins da Silva", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "lilianeferreira.tec": { pass: "@2026", nome: "Tec. Liliane Ferreira da Silva", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "helenaleandra.tec": { pass: "@2026", nome: "Tec. Helena Leandra Alves da Silva", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "josianerodrigues.tec": { pass: "@2026", nome: "Tec. Josiane Rodrigues Medeiros", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "alinecaetano.tec": { pass: "@2026", nome: "Tec. Aline Caetano Tissiani", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "monicadosreis.tec": { pass: "@2026", nome: "Tec. Mônica dos Reis Origuela", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "nataliedemelo.tec": { pass: "@2026", nome: "Tec. Natalie de Melo Nunes Ramalho", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "elisetecristina.tec": { pass: "@2026", nome: "Tec. Elisete Cristina de Souza Bacelar", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "cristianebrito.tec": { pass: "@2026", nome: "Tec. Cristiane Brito da Silva", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "glauciadaiane.tec": { pass: "@2026", nome: "Tec. Glaucia Daiane Nobres Graciose", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "waldecyrgoncalves.tec": { pass: "@2026", nome: "Tec. Waldecyr Goncalves", cargo: "Técnico de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "katyucecristina.tec": { pass: "@2026", nome: "Tec. Katyuce Cristina Mota", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "rosimeirealmeida.tec": { pass: "@2026", nome: "Tec. Rosimeire Almeida dos Santos", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "marilenedacosta.tec": { pass: "@2026", nome: "Tec. Marilene da Costa Filho Gouveia", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "andreiaxavier.tec": { pass: "@2026", nome: "Tec. Andreia Xavier Peres", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "marciaregina.tec": { pass: "@2026", nome: "Tec. Marcia Regina Anhaia", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "deisythielly.tec": { pass: "@2026", nome: "Tec. Deisy Thielly Barbosa da Silva", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "claudiajuliana.tec": { pass: "@2026", nome: "Tec. Claudia Juliana Monteiro Silva Souza", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "monicalima.tec": { pass: "@2026", nome: "Tec. Monica Lima dos Santos", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "rosanaclaudia.tec": { pass: "@2026", nome: "Tec. Rosana Claudia da Silva", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "celinadasilva.tec": { pass: "@2026", nome: "Tec. Celina da Silva Caetano dos Santos", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "pollyannacardoso.tec": { pass: "@2026", nome: "Tec. Pollyanna Cardoso de Almeida", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "kellychristian.tec": { pass: "@2026", nome: "Tec. Kelly Christian Duarte", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "carolinavenancio.tec": { pass: "@2026", nome: "Tec. Carolina Venancio Barros", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "aparecidodejesus.tec": { pass: "@2026", nome: "Tec. Aparecido de Jesus da Silva", cargo: "Técnico de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "anacarolina.tec": { pass: "@2026", nome: "Tec. Ana Carolina Ciecelski de Souza", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "lucilaraalbuquerque.tec": { pass: "@2026", nome: "Tec. Luciara Albuquerque Ribeiro de França", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "joseleapires.tec": { pass: "@2026", nome: "Tec. Joselea Pires Ferreira Bueno", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "julianadasilva.tec": { pass: "@2026", nome: "Tec. Juliana da Silva Evangelista", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "ivonetemendes.tec": { pass: "@2026", nome: "Tec. Ivonete Mendes Raimundo", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "marcelanarciso.tec": { pass: "@2026", nome: "Tec. Marcela Narciso da Silva", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "anacaroline.tec": { pass: "@2026", nome: "Tec. Ana Caroline Queiroz Brites", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "lorendesouza.tec": { pass: "@2026", nome: "Tec. Loren de Souza Soares", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "anapaula.tec": { pass: "@2026", nome: "Tec. Ana Paula da Silva", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
+        "juliana.tec": { pass: "@2026", nome: "Tec. Juliana", cargo: "Técnica de Enf.", multi: true, unidades: [{id:"coop", n:"CRS - Dr. Waldeck Fletner de Castro Maia - Coophavila II"}]},
+        "doutura.med": { pass: "@2026", nome: "Drª", cargo: "Médica", multi: true, unidades: [{id:"coop", n:"CRS - Dr. Waldeck Fletner de Castro Maia - Coophavila II"}]},
+        "doutor.med": { pass: "@2026", nome: "Dr°", cargo: "Médico", multi: true, unidades: [{id:"coop", n:"CRS - Dr. Waldeck Fletner de Castro Maia - Coophavila II"}]},
+        "nelida.enf": { pass: "@2026", nome: "Enfª Nélida Dias", cargo: "Enfermeira", multi: true, unidades: [{id:"coop", n:"CRS - Dr. Waldeck Fletner de Castro Maia - Coophavila II"}]},
+        "vitor.med": { pass: "@2026", nome: "Dr. Vitor", cargo: "Médico", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}, {id:"nb", n:"CRS Nova Bahia"}]},
+        "tv.aero": { pass: "@tv2026", nome: "TV", cargo: "TV", multi: false, id: "aero", un: "CRS Aero Rancho", tipo: "tv" },
+        "tv.leblon": { pass: "@tv2026", nome: "TV", cargo: "TV", multi: false, id: "leblon", un: "UPA Leblon", tipo: "tv" },
+        "tv.coop": { pass: "@tv2026", nome: "TV", cargo: "TV", multi: false, id: "coop", un: "CRS Coophavila II", tipo: "tv" },
+        "tv.uni": { pass: "@tv2026", nome: "TV", cargo: "TV", multi: false, id: "uni", un: "UPA Universitário", tipo: "tv" },
+        "tv.nb": { pass: "@tv2026", nome: "TV", cargo: "TV", multi: false, id: "nb", un: "CRS Nova Bahia", tipo: "tv" }, 
+        "admin": { pass: "@admin", nome: "Gestor", cargo: "Gerência", multi: true, tipo: "gerencia", unidades: [{id:"aero", n:"CRS Aero Rancho"}, {id:"tira", n:"CRS Tiradentes"}, {id:"nb", n:"CRS Nova Bahia"}, {id:"uni", n:"UPA Universitário"}]}
+    };
+
+    function toggleSenha() {
+        const p = document.getElementById('pass');
+        const icon = document.querySelector('.toggle-pass');
+        if(p.type === "password") { p.type = "text"; icon.innerText = "visibility_off"; }
+        else { p.type = "password"; icon.innerText = "visibility"; }
+    }
+
+    function validar() {
+        const u = document.getElementById('user').value.toLowerCase().trim();
+        const p = document.getElementById('pass').value;
+        const user = PROFISSIONAIS[u];
+
+        if(user && user.pass === p) {
+            if(user.multi) {
+                document.getElementById('card-login').classList.add('hidden');
+                document.getElementById('card-unidades').classList.remove('hidden');
+                document.getElementById('welcome').innerText = "Olá, " + user.nome.split(' ')[0];
+                document.getElementById('grid-unidades').innerHTML = user.unidades.map(un => 
+                    `<div class="btn-unidade" onclick="entrar('${un.id}','${un.n}','${user.nome}','${user.cargo}', '${user.tipo || "painel"}')">${un.n}</div>`
+                ).join('');
+            } else { 
+                entrar(user.id, user.un, user.nome, user.cargo, user.tipo || "painel"); 
+            }
+        } else { 
+            document.getElementById('msg-erro').style.display="block"; 
+        }
+    }
+
+    function entrar(id, un, nome, cargo, tipo) {
+        sessionStorage.clear();
+        sessionStorage.setItem('logado', 'true');
+        sessionStorage.setItem('u_id', id); 
+        sessionStorage.setItem('u_nome', un);
+        sessionStorage.setItem('p_nome', nome); 
+        sessionStorage.setItem('p_cargo', cargo);
+
+        if(tipo === "gerencia") {
+            const escolha = confirm("Deseja abrir a TV desta unidade?\n\n[OK] para ver a TV\n[Cancelar] para Gestão");
+            window.location.href = escolha ? "tv.html" : "gerencia.html";
+            return;
+        }
+        window.location.href = (tipo === "tv") ? "tv.html" : "painel.html";
+    }
+</script>
 </body>
 </html>
